@@ -4955,7 +4955,8 @@ var EXAM_MINUTES = 60;
 window.M37_SUBJECT_MATLAB.modules = MODULES;
 
 </script>
-<script>/* Mechanical Design II (ME 414) - skeleton: modules and lesson names only.
+<script>
+/* Mechanical Design II (ME 414) - skeleton: modules and lesson names only.
    Every lesson has three slots (detailed explanation, quiz questions, additional questions), all marked coming soon,
    to be filled one by one. The subject draws its own views through render(parts). */
 window.M37_SUBJECT_ENGINEERING_DESIGN_2 = (function(){
@@ -5039,11 +5040,23 @@ window.M37_SUBJECT_ENGINEERING_DESIGN_2 = (function(){
       el.className = 'badge ' + (nd === 3 ? 'ready' : 'wait');
     });
   }
+  /* one plain explanation paragraph per question (no labels) */
+  function expl(q){ return '<div class="ar" dir="rtl" lang="ar" style="margin-top:6px">' + (q.mm ? q.mm + ' ' : '') + q.w + '</div>'; }
+  function revItem(q, yours, pos){
+    var ok = yours === q.a;
+    var opts = q.o.map(function(o, j){
+      var mark = j === q.a ? ' <strong style="color:var(--ok)">✓ correct</strong>' : (j === yours ? ' <strong style="color:var(--bad)">✗ your answer</strong>' : '');
+      return '<div style="margin-inline-start:14px">' + esc(o) + mark + '</div>';
+    }).join('');
+    return '<div class="item"><strong>' + (ok ? '✓' : '✗') + ' ' + (pos + 1) + '. ' + esc(q.q) + '</strong>' + opts +
+      (yours == null ? '<div style="margin-inline-start:14px;color:var(--warn)">— not answered</div>' : '') +
+      expl(q) + (q.f ? '<div class="qflag" dir="rtl" lang="ar">⚠ ' + q.f + '</div>' : '') + '</div>';
+  }
   /* ----- interactive practice inside a lesson: right/wrong only, no explanation ----- */
   function runIntro(m, i, part){
     var c = cont(m, i), n = c[part].length, sc = loadP()['S' + m.id + '-' + i + '-' + part];
     return '<div class="ed2-run" data-m="' + m.id + '" data-l="' + i + '" data-part="' + part + '">' +
-      '<p class="note">' + n + ' questions · you get right or wrong straight after each answer' + (sc ? ' · best ' + sc.score + '/' + sc.total : '') + '</p>' +
+      '<p class="note">' + n + ' questions · right or wrong straight after each answer, full review at the end' + (sc ? ' · best ' + sc.score + '/' + sc.total : '') + '</p>' +
       '<button class="btn ed2-start" type="button">' + (sc ? 'Practice again' : 'Start') + '</button></div>';
   }
   function runQuestion(box, st){
@@ -5063,7 +5076,8 @@ window.M37_SUBJECT_ENGINEERING_DESIGN_2 = (function(){
     p[key] = true; saveP(p);
     box.innerHTML = '<div class="q-result"><div class="q-score">' + st.score + ' / ' + st.qs.length + '</div><p>' + Math.round(st.score / st.qs.length * 100) + '%</p><div style="margin-top:10px">' +
       (st.wrong.length ? '<button class="btn ed2-redo" type="button">Redo the ' + st.wrong.length + ' you missed</button> ' : '') +
-      '<button class="btn ghost ed2-start" type="button">Start over</button></div></div>';
+      '<button class="btn ghost ed2-start" type="button">Start over</button></div></div>' +
+      '<h3 style="text-align:left;margin-top:14px">Review</h3><div class="q-review">' + (st.log || []).map(function(e, n){ return revItem(e.q, e.pick, n); }).join('') + '</div>';
     refreshUI(st.m);
   }
   var runs = new WeakMap();
@@ -5163,19 +5177,7 @@ window.M37_SUBJECT_ENGINEERING_DESIGN_2 = (function(){
       var rows = Object.keys(per).sort().map(function(i){
         return '<div class="progress-row"><span class="lbl">Lesson ' + (parseInt(i, 10) + 1) + ': ' + esc(m.lessons[i].en) + '</span><span class="p-bar"><div style="width:' + Math.round(per[i].ok / per[i].n * 100) + '%"></div></span><span class="pct">' + per[i].ok + '/' + per[i].n + '</span></div>';
       }).join('');
-      var review = attempt.order.map(function(qi, pos){
-        var q = bank[qi], yours = attempt.answers[pos], ok = yours === q.a;
-        var opts = q.o.map(function(o, j){
-          var mark = j === q.a ? ' <strong style="color:var(--ok)">✓ correct</strong>' : (j === yours ? ' <strong style="color:var(--bad)">✗ your answer</strong>' : '');
-          return '<div style="margin-inline-start:14px">' + esc(o) + mark + '</div>';
-        }).join('');
-        return '<div class="item"><strong>' + (ok ? '✓' : '✗') + ' ' + (pos + 1) + '. ' + esc(q.q) + '</strong>' + opts +
-          (yours == null ? '<div style="margin-inline-start:14px;color:var(--warn)">— not answered</div>' : '') +
-          (q.mm ? '<div class="ar" dir="rtl" lang="ar" style="margin-top:6px"><b>معنى السؤال:</b> ' + q.mm + '</div>' : '') +
-          '<div class="ar" dir="rtl" lang="ar" style="margin-top:4px"><b>الإجابة الصحيحة:</b> ' + esc(q.tf ? (q.a === 0 ? 'صح (True)' : 'خطأ (False)') : q.o[q.a]) + '</div>' +
-          '<div class="ar" dir="rtl" lang="ar" style="color:var(--muted);margin-top:2px"><b>ليه:</b> ' + q.w + '</div>' +
-          (q.f ? '<div class="qflag" dir="rtl" lang="ar">⚠ ' + q.f + '</div>' : '') + '</div>';
-      }).join('');
+      var review = attempt.order.map(function(qi, pos){ return revItem(bank[qi], attempt.answers[pos], pos); }).join('');
       document.querySelector('.fq-bar').style.display = 'none'; strip.style.display = 'none';
       body.innerHTML = '<div class="q-result"><div class="q-score">' + score + ' / ' + FQ_N + '</div><p>' + pct + '%</p><p>' + (pct >= 80 ? 'Excellent.' : pct >= 50 ? 'Good, review below.' : 'Go back through the lessons, then retake.') + '</p></div>' +
         '<h3 style="text-align:left">Report by lesson</h3>' + rows +
@@ -5200,16 +5202,16 @@ window.M37_SUBJECT_ENGINEERING_DESIGN_2 = (function(){
     if (t.closest('.ed2-start')){
       var mm = parseInt(box.getAttribute('data-m'), 10), l = parseInt(box.getAttribute('data-l'), 10), part = box.getAttribute('data-part');
       var qs = shuf(cont(byId(mm), l)[part].map(norm));
-      st = {m: mm, l: l, part: part, qs: qs, i: 0, score: 0, score0: 0, wrong: [], total: qs.length};
+      st = {m: mm, l: l, part: part, qs: qs, i: 0, score: 0, score0: 0, wrong: [], total: qs.length, log: []};
       runs.set(box, st); runQuestion(box, st); return;
     }
     if (!st) return;
-    if (t.closest('.ed2-redo')){ st.qs = st.wrong.slice(); st.wrong = []; st.i = 0; st.score = 0; runQuestion(box, st); return; }
+    if (t.closest('.ed2-redo')){ st.qs = st.wrong.slice(); st.wrong = []; st.i = 0; st.score = 0; st.log = []; runQuestion(box, st); return; }
     var opt = t.closest('.q-opt');
     if (opt && !st.answered){
       st.answered = true;
       var q = st.qs[st.i], pick = parseInt(opt.getAttribute('data-orig'), 10), ok = pick === q.a;
-      if (ok){ st.score++; if (st.qs.length === st.total) st.score0++; } else st.wrong.push(q);
+      st.log.push({q: q, pick: pick}); if (ok){ st.score++; if (st.qs.length === st.total) st.score0++; } else st.wrong.push(q);
       box.querySelectorAll('.q-opt').forEach(function(x){
         x.disabled = true; var o = parseInt(x.getAttribute('data-orig'), 10);
         if (o === q.a) x.classList.add('correct'); else if (o === pick) x.classList.add('wrong');
@@ -5312,7 +5314,8 @@ window.M37_SUBJECT_ENGINEERING_DESIGN_2 = (function(){
   };
 })();
 </script>
-<script>/* Mechanical Design II, Module 2 (Power Screws) content: explanations, quiz questions with answers, extra questions.
+<script>
+/* Mechanical Design II, Module 2 (Power Screws) content: explanations, quiz questions with answers, extra questions.
    Answers were derived from the lecture notes and the textbook chapter and recomputed. A flag marks any answer that needs a second look. */
 window.M37_ED2_CONTENT = window.M37_ED2_CONTENT || {};
 window.M37_ED2_CONTENT[2] = [
@@ -5324,6 +5327,7 @@ window.M37_ED2_CONTENT[2] = [
    "طريقتين للتشغيل: البرغي بيدور والصامولة بتتحرك محورياً (lead screw المخرطة). أو الصامولة ثابتة والبرغي بيتحرك محورياً (الجاك والملزمة).",
    "المزايا: سعة تحميل كبيرة، حجم صغير، تصميم سهل وتصنيع بسيط، ميزة ميكانيكية كبيرة (<span dir=\"ltr\">15 kN</span> بقوة <span dir=\"ltr\">400 N</span>)، حركة دقيقة، تشغيل هادي بدون صيانة، أجزاء قليلة، وممكن يكون ذاتي القفل.",
    "العيوب: كفاءة ضعيفة جداً (حتى <span dir=\"ltr\">40%</span>)، فبيستخدم للحركة المتقطعة مش المستمرة. والاحتكاك العالي بيسبب تآكل: الصامولة من مادة أنعم وبتتبدّل.",
+   "لما التآكل يزيد بنبدّل الصامولة (أو نضبطها لو كانت مشقوقة split nut)، والبرغي نفسو بيفضل سليم لأنو أقوى.",
    "تطبيقات كفاءة عالية: lead screw والمكابس. تطبيقات كفاءة منخفضة مقصودة (للقفل الذاتي): الجاك والمشابك والملازم.",
    "الكفاءة بتزيد لو استبدلنا الاحتكاك الانزلاقي بالدحرجي، وده مبدأ الـ recirculating ball screw."
   ],
@@ -5660,6 +5664,37 @@ window.M37_ED2_CONTENT[2] = [
     "a": 1,
     "w": "15000 ÷ 400 = 37.5.",
     "m": "السؤال بيسأل: حمل 15 kN بنرفعو بقوة 400 N، الميزة الميكانيكية (mechanical advantage) كم؟"
+   },
+   {
+    "q": "Which of the following machines uses a power screw to apply heavy test loads on material specimens?",
+    "o": [
+     "CNC milling machine",
+     "Universal testing machine (UTM)",
+     "Shaping machine",
+     "Lathe tailstock"
+    ],
+    "a": 1,
+    "w": "الـ UTM بتستخدم البرغي عشان تدي حمل شد أو ضغط كبير ودقيق على العينة.",
+    "m": "السؤال بيسأل: أي ماكينة بتستخدم power screw عشان تحمّل العينة بحمل كبير؟"
+   },
+   {
+    "q": "To reduce wear of a power screw assembly, the nut is commonly made of:",
+    "o": [
+     "Hardened alloy steel",
+     "A softer material such as bronze or cast iron",
+     "Aluminum alloy",
+     "High speed steel (HSS)"
+    ],
+    "a": 1,
+    "w": "الصامولة بتتصنع من مادة أطرى عشان التآكل يحصل فيها هي، وتبديلها أرخص وأسهل من تبديل البرغي.",
+    "m": "السؤال بيسأل: الصامولة في الـ power screw بتتصنع من شنو عشان نقلل التآكل؟"
+   },
+   {
+    "q": "Power screws are recommended for continuous high-speed drives.",
+    "tf": true,
+    "a": false,
+    "w": "الاحتكاك الانزلاقي بيولّد حرارة وتآكل، فالـ power screws بتناسب الحمل الكبير والسرعة البطيئة.",
+    "m": "السؤال بيقول: الـ power screws مناسبة للتشغيل المستمر بسرعة عالية. صح ولا خطأ؟"
    }
   ]
  },
@@ -5667,6 +5702,7 @@ window.M37_ED2_CONTENT[2] = [
   "exp": [
    "سنون التثبيت (V) هدفها احتكاك عالي عشان ما تفك. سنون القدرة هدفها تقليل الاحتكاك، فسنون V غير مناسبة.",
    "الأشهر: المربعة (square) وشبه المنحرفة (ISO trapezoidal). وفي كمان Acme والمنشارية (buttress).",
+   "زاوية السن في المربعة <span dir=\"ltr\">0°</span> (وجه السن عمودي على المحور)، وده سبب إنها ما بتدي ضغط جانبي.",
    "<b>المربعة:</b> كفاءة أعلى، وما فيها ضغط جانبي (side thrust) على الصامولة. عيوبها: صعبة التصنيع (أداة قطع واحدة على المخرطة)، سماكتها عند الـ core أقل (أضعف)، والتآكل ما بيتعوّض (بتتبدّل الصامولة).",
    "<b>شبه المنحرفة:</b> اقتصادية (thread milling بأداة متعددة الأسنان)، أقوى (سماكة أكبر عند الـ core)، والتآكل المحوري بيتعوّض بصامولة مشقوقة (split nut). عيوبها: كفاءة أقل وضغط جانبي (bursting pressure).",
    "<b>Acme:</b> نفس شبه المنحرفة تماماً، الفرق في زاوية السن: <span dir=\"ltr\">29°</span> بدل <span dir=\"ltr\">30°</span>.",
@@ -6015,6 +6051,31 @@ window.M37_ED2_CONTENT[2] = [
     "a": 3,
     "w": "المنشارية.",
     "m": "السؤال بيسأل: أي شكل سنون بينقل القدرة في اتجاه واحد بس؟"
+   },
+   {
+    "q": "Which designation represents a single-start right-hand square thread with a 24 mm nominal diameter and a 5 mm pitch?",
+    "o": [
+     "Tr 24 x 5",
+     "Sq 24 x 5",
+     "Sq 24 x 5 LH",
+     "Tr 24 x 10 (P 5)"
+    ],
+    "a": 1,
+    "w": "Sq معناها سنون مربعة، وبعدها القطر × الخطوة. من غير LH معناها يمين، ومن غير قوسين معناها single-start.",
+    "m": "السؤال بيسأل: شنو الرمز لبرغي مربع single-start يميني، قطره 24 mm وخطوتو 5 mm؟",
+    "f": "الرمز على نفس أسلوب Sq 30 x 6 في الكتاب (القطر × الخطوة). بعض المراجع بتكتب الرمز بشكل مختلف."
+   },
+   {
+    "q": "The radial (bursting) pressure on the nut is zero for which thread profile?",
+    "o": [
+     "Square thread",
+     "Acme thread",
+     "Metric trapezoidal thread",
+     "V-thread"
+    ],
+    "a": 0,
+    "w": "وجه السن المربع عمودي على محور البرغي، فالحمل محوري بالكامل وما في مركبة شعاعية. السنون المائلة (Acme وtrapezoidal وV) بتدي ضغط شعاعي على الصامولة.",
+    "m": "السؤال بيسأل: أي شكل سنون ما بيعمل ضغط شعاعي (radial pressure) على الصامولة؟"
    }
   ]
  },
@@ -6022,9 +6083,11 @@ window.M37_ED2_CONTENT[2] = [
   "exp": [
    "<b>الخطوة (pitch, p):</b> المسافة بين نقطة على سن والنقطة المقابلة في السن اللي بعدو، موازية لمحور البرغي.",
    "<b>التقدم (lead, l):</b> المسافة اللي بتتحركها الصامولة في دورة واحدة. <span dir=\"ltr\">l = n·p</span> حيث n عدد المداخل. وحيد المدخل: التقدم = الخطوة. ثنائي: التقدم = 2 × الخطوة.",
+   "دورة كاملة <span dir=\"ltr\">360°</span> للبرغي بتحرك الصامولة مسافة التقدم. مثال: برغي triple-start وخطوتو 4 مم، التقدم = <span dir=\"ltr\">3 × 4 = 12 mm</span>.",
    "<b>القطر الاسمي (d):</b> أكبر قطر (major). <b>قطر الجذر (dc):</b> أصغر قطر (minor): <span dir=\"ltr\">dc = d − p</span>.",
    "<b>القطر المتوسط:</b> <span dir=\"ltr\">dm = d − 0.5p</span> (متوسط d وdc).",
    "<b>زاوية الحلزون (α)</b> (تسمى lead angle): زاوية الحلزون مع المستوى العمودي على المحور. <span dir=\"ltr\">tan α = l / (π·dm)</span>.",
+   "حسابات الميزة الميكانيكية وعزم الاحتكاك كلها بتتم عند القطر المتوسط <span dir=\"ltr\">dm</span>.",
    "البرغي متعدد المداخل (multi-start): سرعة التحرك أكبر (ثنائي = ضعف السرعة)، وكفاءة أعلى (زاوية الحلزون أكبر).",
    "عيوبو: ميزة ميكانيكية أقل (محتاج قوة أكتر)، وممكن القفل الذاتي يضيع (خطير في الجاك). بيستخدم في المشغلات السريعة وصمامات البوابة (sluice valves).",
    "تسمية متعدد المداخل: <span dir=\"ltr\">Tr 40 × 14 (P 7)</span>: التقدم 14 والخطوة 7، فعدد المداخل = 14 ÷ 7 = 2."
@@ -6331,6 +6394,30 @@ window.M37_ED2_CONTENT[2] = [
     "a": 1,
     "w": "16 ÷ 8 = 2.",
     "m": "السؤال بيسأل: في Tr 48 x 16 (P 8) عدد المداخل كم؟"
+   },
+   {
+    "q": "A triple-start screw has a pitch of 4 mm. What is its lead?",
+    "o": [
+     "4 mm",
+     "8 mm",
+     "12 mm",
+     "16 mm"
+    ],
+    "a": 2,
+    "w": "الـ lead = عدد المداخل × الخطوة = 3 × 4 = 12 mm.",
+    "m": "السؤال بيسأل: برغي triple-start خطوتو 4 mm، كم الـ lead؟"
+   },
+   {
+    "q": "The mechanical advantage and friction torque of a power screw are calculated using which diameter?",
+    "o": [
+     "Major diameter (d)",
+     "Minor (core) diameter (dc)",
+     "Mean diameter (dm)",
+     "Outside collar diameter (Do)"
+    ],
+    "a": 2,
+    "w": "بنحسب عند الـ mean diameter dm، لأنو هو القطر المتوسط البتتوزع عليه قوة الحمل والاحتكاك في السن.",
+    "m": "السؤال بيسأل: حسابات الميزة الميكانيكية وعزم الاحتكاك في الـ power screw بتعتمد على أي قطر؟"
    }
   ]
  },
@@ -6339,7 +6426,8 @@ window.M37_ED2_CONTENT[2] = [
    "اعتبر البرغي مستوى مائل زاويتو α. الحمل W دايماً لأسفل، والقوة P عمودية على W وبتعمل عزم <span dir=\"ltr\">P·dm/2</span>. معامل الاحتكاك <span dir=\"ltr\">μ = tan φ</span> (φ زاوية الاحتكاك).",
    "<b>رفع الحمل:</b> <span dir=\"ltr\">P = W·tan(φ + α)</span> و <span dir=\"ltr\">Mt = (W·dm/2)·tan(φ + α)</span>.",
    "<b>إنزال الحمل:</b> <span dir=\"ltr\">Mt = (W·dm/2)·tan(φ − α)</span>.",
-   "<b>القفل الذاتي (self-locking):</b> <span dir=\"ltr\">φ ≥ α</span> (يعني <span dir=\"ltr\">μ ≥ tan α</span>). الحمل ما بينزل براهو ومحتاج عزم موجب عشان ينزل. زيادة التزييت أو زيادة التقدم (مداخل أكتر) بتضيّع القفل.",
+   "<b>القفل الذاتي (self-locking):</b> <span dir=\"ltr\">φ > α</span> (يعني <span dir=\"ltr\">μ > tan α</span>). الحمل ما بينزل براهو ومحتاج عزم موجب عشان ينزل. زيادة التزييت أو زيادة التقدم (مداخل أكتر) بتضيّع القفل.",
+   "لما <span dir=\"ltr\">φ = α</span> بالظبط بتكون حالة حدية: عزم الإنزال = 0 (<span dir=\"ltr\">tan 0 = 0</span>)، والحمل واقف ما بينزل ولا بيطلع من نفسو.",
    "<b>الانهيار (overhauling):</b> <span dir=\"ltr\">φ < α</span>: عزم الإنزال بيطلع سالب، يعني الحمل بيدوّر البرغي براهو وبينزل إلا لو في عزم كابح.",
    "<b>الكفاءة (مربعة):</b> <span dir=\"ltr\">η = tan α / tan(φ + α)</span>. بتزيد بزيادة α لحد حوالي 40 إلى 45°، وبتقل بزيادة μ. أقصى كفاءة عند <span dir=\"ltr\">α = 45° − φ/2</span> وقيمتها <span dir=\"ltr\">(1 − sin φ)/(1 + sin φ)</span>.",
    "الكفاءة للبرغي ذاتي القفل أقل من <span dir=\"ltr\">50%</span>.",
@@ -6618,6 +6706,62 @@ window.M37_ED2_CONTENT[2] = [
     "a": 1,
     "w": "0.15 / cos 15° = 0.1553.",
     "m": "السؤال بيسأل: لسنون ISO metric trapezoidal (θ = 15°) وμ = 0.15، قيمة μ·sec θ المستخدمة في المعادلات كم تقريباً؟"
+   },
+   {
+    "q": "The efficiency of a self-locking power screw is always:",
+    "o": [
+     "Equal to 100%",
+     "Greater than 50%",
+     "Less than 50%",
+     "Exactly 75%"
+    ],
+    "a": 2,
+    "w": "القفل الذاتي معناهو α ≤ φ، وكفاءة الرفع η = tan α / tan(α + φ)، فبتطلع أقل من 50%.",
+    "m": "السؤال بيسأل: كفاءة الـ power screw ذو القفل الذاتي بتكون كيف دايماً؟"
+   },
+   {
+    "q": "According to the uniform wear theory, the collar friction torque is:",
+    "o": [
+     "(μc·W/3)·(Do³ − Di³)/(Do² − Di²)",
+     "(μc·W/4)·(Do + Di)",
+     "μc·W·(Do − Di)",
+     "(μc·W/2)·dm"
+    ],
+    "a": 1,
+    "w": "نصف القطر الفعال للـ collar = (Do + Di)/4، فالعزم = μc·W·(Do + Di)/4. الصيغة الأولى هي الـ uniform pressure.",
+    "m": "السؤال بيسأل: حسب نظرية uniform wear، عزم احتكاك الـ collar كم؟"
+   },
+   {
+    "q": "The self-locking property is lost when the lead of the screw is large.",
+    "tf": true,
+    "a": true,
+    "w": "الـ lead الكبير بيكبّر زاوية الـ helix α (tan α = l / πdm)، ولما α تبقى أكبر من φ البرغي بيبطل يقفل ذاتياً.",
+    "m": "السؤال بيقول: خاصية القفل الذاتي بتضيع لما الـ lead يكون كبير. صح ولا خطأ؟"
+   },
+   {
+    "q": "A power screw has a friction angle φ = 8° and a helix angle α = 5°. Is the screw self-locking?",
+    "o": [
+     "Yes, because φ > α",
+     "No, because φ > α",
+     "No, because α < 10°",
+     "Not enough data"
+    ],
+    "a": 0,
+    "w": "القفل الذاتي بيحصل لما φ أكبر من أو تساوي α. هنا 8° أكبر من 5°، فالبرغي بيقفل ذاتياً.",
+    "m": "السؤال بيسأل: برغي زاوية الاحتكاك فيهو φ = 8° وزاوية الـ helix α = 5°، هل بيقفل ذاتياً؟"
+   },
+   {
+    "q": "For Acme threads, the coefficient of friction μ in the thread torque calculation is replaced by:",
+    "o": [
+     "μ·cos θ",
+     "μ·sec θ",
+     "μ·tan θ",
+     "μ / sec θ"
+    ],
+    "a": 1,
+    "w": "وجه السن مائل بزاوية θ، فالاحتكاك الفعّال بيزيد: μ' = μ·sec θ = μ / cos θ.",
+    "m": "السؤال بيسأل: في سنون Acme، معامل الاحتكاك μ بيتبدل لشنو في حساب عزم السن؟",
+    "f": "θ هنا هي نص زاوية السن (14.5° في Acme)."
    }
   ]
  },
@@ -6626,7 +6770,9 @@ window.M37_ED2_CONTENT[2] = [
    "<b>الجاك (screw jack):</b> برغي يدور داخل صامولة ثابتة، رأسو فيها كأس بتشيل الحمل. وفي احتكاك طوق بين الكأس والرأس.",
    "<b>المواد:</b> البرغي فولاذ (مثلاً 30C8 أو 45C8) ومقوّى السطح. الصامولة برونز (phosphor bronze) لأنو أنعم وأرخص تبديل. الهيكل حديد زهر.",
    "<b>إجهادات البرغي:</b> ضغط مباشر <span dir=\"ltr\">σc = 4W/(π·dc²)</span>، التواء <span dir=\"ltr\">τ = 16(Mt)t/(π·dc³)</span>، وقص عرضي للسنون <span dir=\"ltr\">τs = W/(π·dc·t·z)</span>.",
+   "<b>أقصى إجهاد قص للبرغي:</b> بنجمع الضغط والالتواء مع بعض: <span dir=\"ltr\">τmax = √((σc/2)² + τ²)</span>.",
    "<b>ضغط التلامس بين البرغي والصامولة:</b> <span dir=\"ltr\">Sb = 4W / (π·z·(d² − dc²))</span>، وz عدد السنون المتعشقة. ومنو بنحسب طول الصامولة <span dir=\"ltr\">= z·p</span>.",
+   "<b>خطوات تصميم الجاك:</b> (1) سنون مربعة أو Acme عشان القفل الذاتي، (2) إجهادات البرغي (ضغط والتواء)، (3) أقصى إجهاد قص <span dir=\"ltr\">τmax</span>، (4) قص السنون وضغط التلامس <span dir=\"ltr\">Sb</span>، (5) فحص الانبعاج (buckling) لو الارتفاع كبير.",
    "<b>البرغي التفاضلي (differential):</b> برغيين على التوالي بنفس اتجاه الحلزون، الحركة الناتجة = الفرق <span dir=\"ltr\">p1 − p2</span>. بيعطي حركة صغيرة جداً لدورة كبيرة (ضبط دقيق).",
    "<b>البرغي المركب (compound):</b> نفس الفكرة لكن اتجاه الحلزون معاكس، الحركة الناتجة = المجموع <span dir=\"ltr\">p1 + p2</span> (حركة سريعة).",
    "<b>Recirculating ball screw:</b> كرات بين البرغي والصامولة، فاحتكاك دحرجي. كفاءة حتى <span dir=\"ltr\">90%</span>، ما فيو stick-slip، تقريباً بدون تآكل، وسعة تحميل أكبر.",
@@ -6737,6 +6883,106 @@ window.M37_ED2_CONTENT[2] = [
     "a": 0,
     "w": "احتكاكها قليل، فبتنهار وتحتاج فرامل.",
     "m": "السؤال بيسأل: أي عبارة صحيحة عن الـ recirculating ball screws؟"
+   },
+   {
+    "q": "A differential screw mechanism is used to obtain:",
+    "o": [
+     "Very large axial motion for a small rotation",
+     "Very small axial motion for a large rotation of the screw",
+     "High efficiency with self-locking",
+     "High rotational speed"
+    ],
+    "a": 1,
+    "w": "الإزاحة في الدورة = الفرق بين الخطوتين (p1 − p2)، فبتطلع حركة صغيرة جداً ودقيقة.",
+    "m": "السؤال بيسأل: الـ differential screw بنستخدمو عشان نحصل على شنو؟"
+   },
+   {
+    "q": "In a compound screw with pitches p1 and p2 of opposite hand, the net advance per revolution is:",
+    "o": [
+     "p1 − p2",
+     "p1 + p2",
+     "p1 × p2",
+     "(p1 + p2) / 2"
+    ],
+    "a": 1,
+    "w": "اتجاه السنون متعاكس، فالحركتين بيتجمعوا والإزاحة = p1 + p2.",
+    "m": "السؤال بيسأل: في compound screw اتجاه سنونو متعاكس، الإزاحة الصافية في الدورة الواحدة كم؟"
+   },
+   {
+    "q": "Which of the following is an advantage of recirculating ball screws over conventional screws?",
+    "o": [
+     "Lower manufacturing cost",
+     "Inherent self-locking",
+     "High efficiency (up to about 90%) and no stick-slip",
+     "Simple construction with no lubrication needed"
+    ],
+    "a": 2,
+    "w": "الكريات بتحوّل الانزلاق لتدحرج، فالاحتكاك قليل جداً والكفاءة بتوصل حوالي 90% وما في stick-slip.",
+    "m": "السؤال بيسأل: شنو ميزة الـ recirculating ball screw على البرغي العادي؟"
+   },
+   {
+    "q": "The main reason for using a thrust ball bearing at the collar instead of sliding contact is to:",
+    "o": [
+     "Make the screw self-locking",
+     "Greatly reduce the collar friction torque and raise the efficiency",
+     "Reduce the strength required of the screw",
+     "Prevent buckling of the screw"
+    ],
+    "a": 1,
+    "w": "الـ thrust ball bearing بيشيل معظم احتكاك الـ collar، فالعزم المطلوب بيقل والكفاءة بتزيد.",
+    "m": "السؤال بيسأل: ليه بنركب thrust ball bearing عند الـ collar بدل الانزلاق؟"
+   },
+   {
+    "q": "In designing the nut of a screw jack, the number of engaged threads z is determined from:",
+    "o": [
+     "Torsional shear stress",
+     "Tensile strength of the screw",
+     "Permissible bearing pressure Sb",
+     "Buckling limit"
+    ],
+    "a": 2,
+    "w": "بنحسب z من الضغط المسموح بين السنون: z = 4W / (π (d² − dc²) Sb)، عشان وجوه السنون ما تتكسر من الضغط.",
+    "m": "السؤال بيسأل: عدد السنون المتلامسة z في صامولة الجاك بنحسبو بناءً على شنو؟"
+   },
+   {
+    "q": "A differential screw uses two threads of opposite hand on the same rod.",
+    "tf": true,
+    "a": false,
+    "w": "الـ differential اتجاه السنين فيهو واحد والخطوتين مختلفتين. السنين المتعاكسة دي الـ compound screw.",
+    "m": "السؤال بيقول: الـ differential screw بيستخدم سنين اتجاههم متعاكس على نفس العمود. صح ولا خطأ؟"
+   },
+   {
+    "q": "Recirculating ball screws need a separate brake because they are not self-locking.",
+    "tf": true,
+    "a": true,
+    "w": "احتكاكها قليل جداً، فالحمل بينزل براهو (overhauling) ومحتاجين فرامل أو قفل.",
+    "m": "السؤال بيقول: الـ ball screws محتاجة فرامل منفصلة لأنها ما بتقفل ذاتياً. صح ولا خطأ؟"
+   },
+   {
+    "q": "In a screw jack, the body of the screw is subjected to combined compression and torsion.",
+    "tf": true,
+    "a": true,
+    "w": "الحمل بيدي ضغط محوري، وإدارة البرغي بتدي عزم لي، فالاتنين بيحصلوا مع بعض (combined stress).",
+    "m": "السؤال بيقول: في الجاك جسم البرغي بيتعرض لضغط ولي مع بعض. صح ولا خطأ؟"
+   },
+   {
+    "q": "Which application typically uses a recirculating ball screw because of its high precision and low wear?",
+    "o": [
+     "Hand-operated machine vice",
+     "CNC machine tool slides",
+     "Mechanical car jack",
+     "Manual C-clamp"
+    ],
+    "a": 1,
+    "w": "ماكينات الـ CNC محتاجة حركة دقيقة جداً وتآكل قليل، والـ ball screw بيدي كده. الملزمة والمشبك والجاك اليدوي ما محتاجين دقة زي دي.",
+    "m": "السؤال بيسأل: أي تطبيق غالباً بيستخدم recirculating ball screw عشان الدقة العالية والتآكل القليل؟"
+   },
+   {
+    "q": "The bearing pressure between the screw and nut threads is inversely proportional to the number of engaged threads.",
+    "tf": true,
+    "a": true,
+    "w": "Sb = 4W / (π z (d² − dc²))، يعني كل ما z زادت الحمل اتوزع والضغط قل.",
+    "m": "السؤال بيقول: ضغط التلامس بين سنون البرغي والصامولة عكسياً متناسب مع عدد السنون المتلامسة. صح ولا خطأ؟"
    }
   ]
  }
