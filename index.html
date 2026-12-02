@@ -468,6 +468,10 @@ html,body{overflow-x:hidden}
 @media (max-width:1020px){.m37hub .topnav{direction:ltr}}
 
 
+.m37hub a.fq-plink{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);margin-bottom:10px;padding:9px 12px;font-size:.9rem;font-weight:600;color:inherit;text-decoration:none}
+.m37hub a.fq-plink:hover{border-color:var(--gold)}
+.m37hub .fq-meta{display:flex;align-items:center;gap:8px}
+.m37hub .fq-go{color:var(--gold);font-size:1.3rem;line-height:1}
 </style>
 
 </head>
@@ -5266,13 +5270,27 @@ window.M37_SUBJECT_ENGINEERING_DESIGN_2 = (function(){
   function slot(label, count, body){
     return '<details class="slot"><summary><span class="lbl">' + label + '</span>' + (count ? '<span class="badge ready">' + count + '</span>' : '') + '</summary><div class="slot-body">' + body + '</div></details>';
   }
+  /* a lesson's practice sets open on their own page */
+  function pLink(m, i, part, label, n){
+    var p = loadP(), sc = p['S' + m.id + '-' + i + '-' + part], done = isDone(p, m, i, part);
+    return '<a class="fq-plink" href="#/engineering-design-2/practice/' + m.id + '/' + i + '/' + part + '"><span class="lbl">' + label + '</span>' +
+      '<span class="fq-meta">' + (sc ? '<span class="badge ready">best ' + sc.score + '/' + sc.total + '</span>' : '') + '<span class="badge ready">' + n + ' questions</span><span class="fq-go" aria-hidden="true">›</span></span></a>';
+  }
+  function practiceView(m, i, part){
+    var c = cont(m, i), l = m.lessons[i];
+    if (!c || !l || (part !== 'quiz' && part !== 'extra')) return null;
+    var label = part === 'quiz' ? 'Quiz questions' : 'Additional questions';
+    return '<nav class="back"><a href="#/engineering-design-2/module/' + m.id + '">← Lesson ' + (i + 1) + ': ' + esc(l.en) + '</a></nav>' +
+      '<section><h2>' + label + '</h2>' + ARL(l.ar) +
+      '<p class="note">Lesson ' + (i + 1) + ' · Module ' + m.id + ': ' + esc(m.title) + '</p>' + runIntro(m, i, part) + '</section>';
+  }
   function moduleView(m){
     var lessons = m.lessons.map(function(l, i){
       var c = cont(m, i);
       var rows = SLOTS.map(function(s, k){
         if (c && k === 0) return slot(s, '', '<ul class="exp" dir="rtl" lang="ar">' + c.exp.map(function(t){ return '<li>' + t + '</li>'; }).join('') + '</ul>' + doneBtn(m, i, 'read', 'Mark explanation as read'));
-        if (c && k === 1) return slot(s, c.quiz.length + ' questions', runIntro(m, i, 'quiz'));
-        if (c && k === 2) return slot(s, c.extra.length + ' questions', runIntro(m, i, 'extra'));
+        if (c && k === 1) return pLink(m, i, 'quiz', s, c.quiz.length);
+        if (c && k === 2) return pLink(m, i, 'extra', s, c.extra.length);
         return '<div class="progress-row"><span class="lbl">' + s + '</span>' + SOON + '</div>';
       }).join('');
       var pp = loadP(), nd = PARTS.filter(function(k){ return isDone(pp, m, i, k); }).length;
@@ -5304,6 +5322,10 @@ window.M37_SUBJECT_ENGINEERING_DESIGN_2 = (function(){
       if (parts[0] === 'module' && parts[1]){
         var m = byId(parseInt(parts[1], 10));
         if (m) return {html: moduleView(m), title: 'Module ' + m.id + ': ' + m.title};
+      }
+      if (parts[0] === 'practice' && parts[3]){
+        var pm = byId(parseInt(parts[1], 10)), pl = parseInt(parts[2], 10), pv = pm ? practiceView(pm, pl, parts[3]) : null;
+        if (pv) return {html: pv, title: 'Lesson ' + (pl + 1) + ' practice: Module ' + pm.id};
       }
       if (parts[0] === 'fullquiz' && parts[1]){
         var fm = byId(parseInt(parts[1], 10));
