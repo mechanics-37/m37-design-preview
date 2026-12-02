@@ -5045,7 +5045,7 @@ window.M37_SUBJECT_ENGINEERING_DESIGN_2 = (function(){
     });
   }
   /* one plain explanation paragraph per question (no labels) */
-  function expl(q){ return '<div class="ar" dir="rtl" lang="ar" style="margin-top:6px">' + (q.mm ? q.mm + ' ' : '') + q.w + '</div>'; }
+  function expl(q){ return '<div class="ar" dir="rtl" lang="ar" style="margin-top:6px">' + q.w + '</div>'; }
   function revItem(q, yours, pos){
     var ok = yours === q.a;
     var opts = q.o.map(function(o, j){
@@ -5363,8 +5363,7 @@ window.M37_ED2_CONTENT[2] = [
      "High speed into low speed."
     ],
     "a": 1,
-    "w": "بيحوّل الدوراني لخطي.",
-    "m": "السؤال بيسأل: الـ power screw بنستخدمو أساساً عشان نحوّل شنو لشنو؟"
+    "w": "الـ power screw بيحوّل الحركة الدورانية لحركة خطية وبينقل القدرة."
    },
    {
     "q": "Which of the following is NOT a main application of power screws?",
@@ -5375,8 +5374,7 @@ window.M37_ED2_CONTENT[2] = [
      "Continuous power transmission in machine tools."
     ],
     "a": 3,
-    "w": "كفاءتو ضعيفة، فما بيستخدم للنقل المستمر للقدرة (إلا lead screw).",
-    "m": "السؤال بيسأل: أي واحد من الخيارات دي ما استخدام رئيسي للـ power screws؟"
+    "w": "كفاءتو ضعيفة، فما بيستخدم للنقل المستمر للقدرة (إلا lead screw)."
    },
    {
     "q": "The three essential parts of a power screw mechanism are:",
@@ -5387,8 +5385,7 @@ window.M37_ED2_CONTENT[2] = [
      "Screw, spring, and frame."
     ],
     "a": 1,
-    "w": "البرغي والصامولة وجزء بيمسك أحدهما.",
-    "m": "السؤال بيسأل: الأجزاء التلاتة الأساسية البتكوّن الـ power screw شنو هي؟"
+    "w": "البرغي والصامولة وجزء بيمسك أحدهما."
    },
    {
     "q": "In a screw jack application, the nut is typically:",
@@ -5400,8 +5397,7 @@ window.M37_ED2_CONTENT[2] = [
     ],
     "a": 1,
     "w": "في الجاك والملزمة الصامولة ثابتة والبرغي بيتحرك محورياً.",
-    "f": "الكتاب بيقول: الصامولة ثابتة والبرغي بيتحرك محورياً. الخيار D كمان قريب (البرغي بيدور)، لكن B هو نص الكتاب.",
-    "m": "السؤال بيسأل: في الجاك (screw jack) الصامولة عادةً بتكون كيف؟ ثابتة ولا بتتحرك؟"
+    "f": "الكتاب بيقول: الصامولة ثابتة والبرغي بيتحرك محورياً. الخيار D كمان قريب (البرغي بيدور)، لكن B هو نص الكتاب."
    },
    {
     "q": "A major disadvantage of a power screw is its:",
@@ -5412,8 +5408,7 @@ window.M37_ED2_CONTENT[2] = [
      "Requirement for specialized machinery."
     ],
     "a": 2,
-    "w": "كفاءة ضعيفة حتى 40%.",
-    "m": "السؤال بيسأل: شنو أكبر عيب في الـ power screw؟"
+    "w": "العيب الكبير هو الكفاءة الضعيفة، وممكن تنزل لحوالي 40%، بسبب الاحتكاك الانزلاقي."
    },
    {
     "q": "The self-locking property in a power screw is required to:",
@@ -5424,8 +5419,7 @@ window.M37_ED2_CONTENT[2] = [
      "Compensate for thread wear."
     ],
     "a": 1,
-    "w": "عشان الحمل ما ينزل براهو.",
-    "m": "السؤال بيسأل: ليه محتاجين خاصية القفل الذاتي (self-locking)؟"
+    "w": "القفل الذاتي بيمنع الحمل من النزول براهو لما نشيل القوة، وده مهم في الجاك."
    },
    {
     "q": "The efficiency of a power screw can be increased if:",
@@ -5436,8 +5430,7 @@ window.M37_ED2_CONTENT[2] = [
      "A split-type nut is used."
     ],
     "a": 1,
-    "w": "الاحتكاك الدحرجي أقل من الانزلاقي.",
-    "m": "السؤال بيسأل: متين بنقدر نزوّد كفاءة الـ power screw؟"
+    "w": "الكفاءة بتزيد لما نستبدل الاحتكاك الانزلاقي باحتكاك دحرجي، لأنو أقل."
    },
    {
     "q": "The principle of replacing sliding friction with rolling friction is used in a:",
@@ -5448,8 +5441,7 @@ window.M37_ED2_CONTENT[2] = [
      "Buttress thread screw."
     ],
     "a": 2,
-    "w": "الـ ball screw.",
-    "m": "السؤال بيسأل: فكرة استبدال الاحتكاك الانزلاقي باحتكاك دحرجي بتتطبق في أي جهاز؟"
+    "w": "الـ recirculating ball screw بيستبدل الاحتكاك الانزلاقي باحتكاك دحرجي عن طريق الكريات."
    },
    {
     "q": "Power screws are mainly used for:",
@@ -5460,8 +5452,7 @@ window.M37_ED2_CONTENT[2] = [
      "Applications requiring very high efficiency."
     ],
     "a": 1,
-    "w": "كفاءتها ضعيفة، فبتستخدم للحركة المتقطعة.",
-    "m": "السؤال بيسأل: الـ power screws بتُستخدم أساساً في شنو؟"
+    "w": "كفاءتها ضعيفة، فبتستخدم للحركة المتقطعة."
    },
    {
     "q": "A power screw provides a large mechanical advantage. A load of 15 kN can be raised by applying an effort as small as:",
@@ -5472,8 +5463,7 @@ window.M37_ED2_CONTENT[2] = [
      "40 N"
     ],
     "a": 1,
-    "w": "رقم الكتاب: 15 kN بقوة 400 N.",
-    "m": "السؤال بيسأل: حمل 15 kN بنرفعو بقوة صغيرة (الميزة الميكانيكية الكبيرة)، القوة دي قدر كم؟"
+    "w": "ده من مزايا الـ power screw: حمل 15 kN بقوة 400 N بس."
    },
    {
     "q": "Which characteristic of a power screw reduces cost and increases reliability?",
@@ -5484,8 +5474,7 @@ window.M37_ED2_CONTENT[2] = [
      "Poor efficiency."
     ],
     "a": 2,
-    "w": "أجزاء قليلة.",
-    "m": "السؤال بيسأل: أي خاصية في الـ power screw بتقلل التكلفة وتزيد الاعتمادية؟"
+    "w": "الأجزاء القليلة بتقلل التكلفة وبتزيد الاعتمادية (reliability)."
    },
    {
     "q": "In a lathe's lead screw, the screw rotates in its bearing, while the nut has:",
@@ -5496,8 +5485,7 @@ window.M37_ED2_CONTENT[2] = [
      "Oscillating motion."
     ],
     "a": 1,
-    "w": "البرغي بيدور والصامولة بتتحرك محورياً.",
-    "m": "السؤال بيسأل: في الـ lead screw بتاع المخرطة، البرغي بيدور في المحمل، فالصامولة بتعمل شنو؟"
+    "w": "في الـ lead screw بتاع المخرطة البرغي بيدور في مكانو والصامولة هي البتتحرك محورياً."
    },
    {
     "q": "Power screws are preferred over fastening threads for power transmission because:",
@@ -5508,8 +5496,7 @@ window.M37_ED2_CONTENT[2] = [
      "They have a smaller thread angle."
     ],
     "a": 1,
-    "w": "سنون النقل هدفها تقليل الاحتكاك، وسنون التثبيت هدفها زيادتو.",
-    "m": "السؤال بيسأل: ليه بنفضّل الـ power screws على براغي التثبيت لنقل القدرة؟"
+    "w": "سنون النقل هدفها تقليل الاحتكاك، وسنون التثبيت هدفها زيادتو."
    },
    {
     "q": "The overall dimensions of a power screw are small, resulting in:",
@@ -5520,8 +5507,7 @@ window.M37_ED2_CONTENT[2] = [
      "High wear rate."
     ],
     "a": 1,
-    "w": "حجم صغير يعني تصميم مدمج (compact).",
-    "m": "السؤال بيسأل: أبعاد الـ power screw صغيرة، وده بيدي شنو؟"
+    "w": "الحجم الصغير بيدي تصميم مدمج (compact)."
    },
    {
     "q": "The self-locking condition is generally desired in applications like:",
@@ -5533,85 +5519,73 @@ window.M37_ED2_CONTENT[2] = [
     ],
     "a": 2,
     "w": "الجاك والمشابك والملازم عايزة قفل ذاتي (الكتاب).",
-    "f": "الكتاب بيقول: lead screw والمكابس عايزين كفاءة عالية، والجاك والمشابك عايزين قفل ذاتي.",
-    "m": "السؤال بيسأل: القفل الذاتي بنحتاجو غالباً في أي تطبيقات؟"
+    "f": "الكتاب بيقول: lead screw والمكابس عايزين كفاءة عالية، والجاك والمشابك عايزين قفل ذاتي."
    },
    {
     "q": "A power screw is also called a translation screw.",
     "tf": true,
     "a": true,
-    "w": "اسم تاني ليهو.",
-    "m": "السؤال بيقول: الـ power screw اسمو كمان translation screw. صح ولا خطأ؟"
+    "w": "صح. اسمو التاني translation screw لأنو بيحوّل الدوران لحركة انتقالية."
    },
    {
     "q": "V threads are generally preferred for power screws due to their high efficiency.",
     "tf": true,
     "a": false,
-    "w": "سنون V للتثبيت (احتكاك عالي) ومش مناسبة للقدرة.",
-    "m": "السؤال بيقول: سنون V بنفضلها للـ power screws لأنها كفاءتها عالية. صح ولا خطأ؟"
+    "w": "سنون V للتثبيت (احتكاك عالي) ومش مناسبة للقدرة."
    },
    {
     "q": "The lead screw of a lathe is a case where the nut is kept stationary and the screw moves axially.",
     "tf": true,
     "a": false,
-    "w": "في lead screw المخرطة البرغي بيدور والصامولة بتتحرك محورياً.",
-    "m": "السؤال بيقول: الـ lead screw في المخرطة الصامولة فيهو ثابتة والبرغي بيتحرك محورياً. صح ولا خطأ؟"
+    "w": "في lead screw المخرطة البرغي بيدور والصامولة بتتحرك محورياً."
    },
    {
     "q": "A power screw provides large load carrying capacity.",
     "tf": true,
     "a": true,
-    "w": "من مزاياه.",
-    "m": "السؤال بيقول: الـ power screw بيدي سعة تحميل كبيرة. صح ولا خطأ؟"
+    "w": "صح. سعة التحميل الكبيرة من أهم مزايا الـ power screw."
    },
    {
     "q": "The manufacturing of a power screw is always complex, requiring specialized machinery.",
     "tf": true,
     "a": false,
-    "w": "تصنيعو بسيط بدون ماكينات خاصة.",
-    "m": "السؤال بيقول: تصنيع الـ power screw دايماً معقد ومحتاج ماكينات متخصصة. صح ولا خطأ؟"
+    "w": "خطأ. تصنيعو بسيط وما محتاج ماكينات خاصة."
    },
    {
     "q": "High friction in threads causes rapid wear of the screw or the nut.",
     "tf": true,
     "a": true,
-    "w": "صح. الاحتكاك الانزلاقي العالي بيبلي السنون بسرعة، ولذلك الصامولة بتتصنع من مادة أنعم وبتتبدّل.",
-    "m": "السؤال بيقول: الاحتكاك العالي في السنون بيسبب تآكل سريع للبرغي أو الصامولة. صح ولا خطأ؟"
+    "w": "صح. الاحتكاك الانزلاقي العالي بيبلي السنون بسرعة، ولذلك الصامولة بتتصنع من مادة أنعم وبتتبدّل."
    },
    {
     "q": "Applications where high efficiency is desired include screw jacks and clamps.",
     "tf": true,
     "a": false,
-    "w": "الجاك والمشابك عايزين كفاءة منخفضة (قفل ذاتي).",
-    "m": "السؤال بيقول: التطبيقات البنحتاج فيها كفاءة عالية منها الجاك والمكابس. صح ولا خطأ؟"
+    "w": "الجاك والمشابك عايزين كفاءة منخفضة (قفل ذاتي)."
    },
    {
     "q": "A screw jack application is a case where low efficiency is desired for self-locking.",
     "tf": true,
     "a": true,
-    "w": "قفل ذاتي = كفاءة أقل.",
-    "m": "السؤال بيقول: الجاك تطبيق بنحتاج فيهو كفاءة واطية عشان يقفل نفسو. صح ولا خطأ؟"
+    "w": "صح. في الجاك بنقصد كفاءة قليلة عشان البرغي يقفل ذاتياً والحمل ما ينزل."
    },
    {
     "q": "Wear is a less serious problem in power screws compared to other mechanical devices.",
     "tf": true,
     "a": false,
-    "w": "التآكل مشكلة جدية في برغي القدرة.",
-    "m": "السؤال بيقول: التآكل مشكلة أقل خطورة في الـ power screws من الأجهزة الميكانيكية التانية. صح ولا خطأ؟"
+    "w": "التآكل مشكلة جدية في برغي القدرة."
    },
    {
     "q": "A power screw is simple to design.",
     "tf": true,
     "a": true,
-    "w": "من المزايا.",
-    "m": "السؤال بيقول: تصميم الـ power screw بسيط. صح ولا خطأ؟"
+    "w": "صح. تصميمو بسيط، وده من مزاياه."
    },
    {
     "q": "A power screw gives smooth and noiseless service without any maintenance.",
     "tf": true,
     "a": true,
     "w": "صح حسب الكتاب: من مزاياه إنو بيشتغل بنعومة وبدون ضوضاء وصيانتو قليلة جداً.",
-    "m": "السؤال بيقول: الـ power screw بيشتغل بنعومة وبدون ضوضاء وبدون صيانة. صح ولا خطأ؟",
     "f": "العبارة نص الكتاب. في الواقع الـ power screw بيحتاج تزييت ومتابعة للتآكل، فكلمة \"بدون صيانة\" مبالغ فيها شوية."
    }
   ],
@@ -5625,8 +5599,7 @@ window.M37_ED2_CONTENT[2] = [
      "Gear train"
     ],
     "a": 3,
-    "w": "الأجزاء: برغي وصامولة وجزء ماسك. الـ gear train ما منها.",
-    "m": "السؤال بيسأل: أي واحد من دي ما جزء من الميكانيزم الأساسي للـ power screw؟"
+    "w": "الأجزاء: برغي وصامولة وجزء ماسك. الـ gear train ما منها."
    },
    {
     "q": "In a machine vice, the arrangement is usually:",
@@ -5637,8 +5610,7 @@ window.M37_ED2_CONTENT[2] = [
      "Both are stationary."
     ],
     "a": 1,
-    "w": "الملزمة زي الجاك: الصامولة ثابتة والبرغي بيتحرك.",
-    "m": "السؤال بيسأل: في ملزمة الورشة (machine vice) الترتيب المعتاد كيف؟"
+    "w": "الملزمة زي الجاك: الصامولة ثابتة والبرغي بيتحرك."
    },
    {
     "q": "Which of these applications needs LOW efficiency so the screw can lock itself?",
@@ -5649,8 +5621,7 @@ window.M37_ED2_CONTENT[2] = [
      "Continuous power transmission"
     ],
     "a": 2,
-    "w": "المشابك (clamps) من تطبيقات القفل الذاتي.",
-    "m": "السؤال بيسأل: أي تطبيق بيحتاج كفاءة واطية عشان البرغي يقفل نفسو؟"
+    "w": "المشابك (clamps) من تطبيقات القفل الذاتي."
    },
    {
     "q": "Why is the nut made of a softer material than the screw?",
@@ -5661,8 +5632,7 @@ window.M37_ED2_CONTENT[2] = [
      "To avoid self-locking."
     ],
     "a": 0,
-    "w": "التآكل بيقع في الأنعم، والصامولة أرخص من البرغي.",
-    "m": "السؤال بيسأل: ليه الصامولة بتتعمل من مادة أنعم من البرغي؟"
+    "w": "التآكل بيقع في الأنعم، والصامولة أرخص من البرغي."
    },
    {
     "q": "Which of the following is NOT an advantage of a power screw?",
@@ -5673,8 +5643,7 @@ window.M37_ED2_CONTENT[2] = [
      "Large mechanical advantage"
     ],
     "a": 0,
-    "w": "سعة التحميل كبيرة، فالخيار ده غلط.",
-    "m": "السؤال بيسأل: أي واحد من دي ما ميزة من مميزات الـ power screw؟"
+    "w": "سعة التحميل كبيرة، فالخيار ده غلط."
    },
    {
     "q": "A load of 15 kN is raised with an effort of 400 N. The mechanical advantage is about:",
@@ -5685,8 +5654,7 @@ window.M37_ED2_CONTENT[2] = [
      "15"
     ],
     "a": 1,
-    "w": "15000 ÷ 400 = 37.5.",
-    "m": "السؤال بيسأل: حمل 15 kN بنرفعو بقوة 400 N، الميزة الميكانيكية (mechanical advantage) كم؟"
+    "w": "الميزة الميكانيكية = الحمل ÷ القوة = 15000 ÷ 400 = 37.5."
    },
    {
     "q": "Which of the following machines uses a power screw to apply heavy test loads on material specimens?",
@@ -5697,8 +5665,7 @@ window.M37_ED2_CONTENT[2] = [
      "Lathe tailstock"
     ],
     "a": 1,
-    "w": "الـ UTM بتستخدم البرغي عشان تدي حمل شد أو ضغط كبير ودقيق على العينة.",
-    "m": "السؤال بيسأل: أي ماكينة بتستخدم power screw عشان تحمّل العينة بحمل كبير؟"
+    "w": "الـ UTM بتستخدم البرغي عشان تدي حمل شد أو ضغط كبير ودقيق على العينة."
    },
    {
     "q": "To reduce wear of a power screw assembly, the nut is commonly made of:",
@@ -5709,15 +5676,13 @@ window.M37_ED2_CONTENT[2] = [
      "High speed steel (HSS)"
     ],
     "a": 1,
-    "w": "الصامولة بتتصنع من مادة أطرى عشان التآكل يحصل فيها هي، وتبديلها أرخص وأسهل من تبديل البرغي.",
-    "m": "السؤال بيسأل: الصامولة في الـ power screw بتتصنع من شنو عشان نقلل التآكل؟"
+    "w": "الصامولة بتتصنع من مادة أطرى عشان التآكل يحصل فيها هي، وتبديلها أرخص وأسهل من تبديل البرغي."
    },
    {
     "q": "Power screws are recommended for continuous high-speed drives.",
     "tf": true,
     "a": false,
-    "w": "الاحتكاك الانزلاقي بيولّد حرارة وتآكل، فالـ power screws بتناسب الحمل الكبير والسرعة البطيئة.",
-    "m": "السؤال بيقول: الـ power screws مناسبة للتشغيل المستمر بسرعة عالية. صح ولا خطأ؟"
+    "w": "الاحتكاك الانزلاقي بيولّد حرارة وتآكل، فالـ power screws بتناسب الحمل الكبير والسرعة البطيئة."
    }
   ]
  },
@@ -5743,8 +5708,7 @@ window.M37_ED2_CONTENT[2] = [
      "Buttress threads."
     ],
     "a": 2,
-    "w": "المربعة.",
-    "m": "السؤال بيسأل: أي شكل سنون كفاءتو أعلى ومافي side thrust (ضغط جانبي) على الصامولة؟"
+    "w": "المربعة: أعلى كفاءة وما فيها ضغط جانبي (side thrust) على الصامولة."
    },
    {
     "q": "Square threads are typically manufactured by:",
@@ -5755,8 +5719,7 @@ window.M37_ED2_CONTENT[2] = [
      "Multi-point cutting tool."
     ],
     "a": 1,
-    "w": "بأداة قطع واحدة على المخرطة.",
-    "m": "السؤال بيسأل: السنون المربعة (square) بتتصنع بأي طريقة؟"
+    "w": "السنون المربعة بتتعمل بأداة قطع واحدة (single-point) على المخرطة."
    },
    {
     "q": "A disadvantage of square threads is that:",
@@ -5767,8 +5730,7 @@ window.M37_ED2_CONTENT[2] = [
      "They result in side thrust on the nut."
     ],
     "a": 2,
-    "w": "التآكل ما بيتعوّض.",
-    "m": "السؤال بيسأل: شنو عيب السنون المربعة؟"
+    "w": "عيب المربعة إنو التآكل ما بيتعوّض، فبتتبدّل الصامولة كلها."
    },
    {
     "q": "Trapezoidal threads are economical to manufacture because they are made on a:",
@@ -5779,8 +5741,7 @@ window.M37_ED2_CONTENT[2] = [
      "Broaching machine."
     ],
     "a": 1,
-    "w": "thread milling بأداة متعددة الأسنان.",
-    "m": "السؤال بيسأل: السنون الـ trapezoidal اقتصادية في التصنيع لأنها بتتعمل على شنو؟"
+    "w": "thread milling بأداة متعددة الأسنان."
    },
    {
     "q": "Which thread form is stronger due to greater thickness at the core diameter?",
@@ -5792,8 +5753,7 @@ window.M37_ED2_CONTENT[2] = [
     ],
     "a": 2,
     "w": "شبه المنحرفة أقوى من المربعة بسبب سماكة الـ core.",
-    "f": "المنشارية كمان أقوى (سماكة القاعدة)، لكن نص الكتاب عن الـ core بيدّي شبه المنحرفة. أنا اخترت C.",
-    "m": "السؤال بيسأل: أي شكل سنون أقوى لأنو سمكو عند الـ core diameter أكبر؟"
+    "f": "المنشارية كمان أقوى (سماكة القاعدة)، لكن نص الكتاب عن الـ core بيدّي شبه المنحرفة. أنا اخترت C."
    },
    {
     "q": "The axial wear on the surface of trapezoidal threads can be compensated by using a:",
@@ -5804,8 +5764,7 @@ window.M37_ED2_CONTENT[2] = [
      "Hardened steel nut."
     ],
     "a": 1,
-    "w": "الصامولة المشقوقة بتتشد.",
-    "m": "السؤال بيسأل: التآكل المحوري في سنون الـ trapezoidal بنعوّضو بشنو؟"
+    "w": "الصامولة المشقوقة (split nut) بتتشد عشان تعوّض التآكل المحوري في سنون شبه المنحرفة."
    },
    {
     "q": "The thread angle for an Acme thread is:",
@@ -5816,8 +5775,7 @@ window.M37_ED2_CONTENT[2] = [
      "0°"
     ],
     "a": 2,
-    "w": "Acme = 29°، وشبه المنحرفة ISO = 30°.",
-    "m": "السؤال بيسأل: زاوية السنة في الـ Acme thread كم؟"
+    "w": "Acme = 29°، وشبه المنحرفة ISO = 30°."
    },
    {
     "q": "Which thread form is ideally suited for connecting tubular components that must carry large forces in one direction?",
@@ -5828,8 +5786,7 @@ window.M37_ED2_CONTENT[2] = [
      "Buttress threads."
     ],
     "a": 3,
-    "w": "المنشارية (مثال الكتاب: سبطانة المدفع).",
-    "m": "السؤال بيسأل: أي شكل سنون بيناسب توصيل الأنابيب البتشيل قوى كبيرة في اتجاه واحد؟"
+    "w": "المنشارية (مثال الكتاب: سبطانة المدفع)."
    },
    {
     "q": "The main disadvantage of Buttress threads is that they:",
@@ -5840,8 +5797,7 @@ window.M37_ED2_CONTENT[2] = [
      "Result in radial pressure on the nut."
     ],
     "a": 1,
-    "w": "اتجاه واحد بس.",
-    "m": "السؤال بيسأل: شنو أكبر عيب في الـ Buttress threads؟"
+    "w": "عيب المنشارية إنها بتنقل القدرة والحركة في اتجاه واحد بس."
    },
    {
     "q": "Trapezoidal and Acme threads are primarily used for:",
@@ -5852,8 +5808,7 @@ window.M37_ED2_CONTENT[2] = [
      "Fastening purposes."
     ],
     "a": 2,
-    "w": "حسب الكتاب.",
-    "m": "السؤال بيسأل: الـ trapezoidal والـ Acme بنستخدمهم أساساً في شنو؟"
+    "w": "شبه المنحرفة وAcme بتستخدم في الـ lead screw وأجهزة نقل الحركة في ماكينات التشغيل."
    },
    {
     "q": "The radial pressure or side thrust on the nut is a disadvantage associated with:",
@@ -5864,8 +5819,7 @@ window.M37_ED2_CONTENT[2] = [
      "V threads."
     ],
     "a": 2,
-    "w": "شبه المنحرفة (المربعة ما فيها).",
-    "m": "السؤال بيسأل: الضغط الجانبي (side thrust) على الصامولة عيب في أي شكل سنون؟"
+    "w": "الضغط الجانبي (bursting pressure) عيب في شبه المنحرفة، والمربعة ما فيها."
    },
    {
     "q": "In case of square threads, the nut is usually made of soft material and replaced when worn out because:",
@@ -5877,8 +5831,7 @@ window.M37_ED2_CONTENT[2] = [
     ],
     "a": 2,
     "w": "السبب في الكتاب: ما في طريقة لتعويض التآكل في المربعة.",
-    "f": "الخيار A كمان منطقي (الصامولة أرخص). الكتاب بيربط الاستبدال بعدم إمكانية التعويض، فاخترت C.",
-    "m": "السؤال بيسأل: في السنون المربعة الصامولة بتتعمل من مادة طرية وبتتغيّر لما تتآكل، ليه؟"
+    "f": "الخيار A كمان منطقي (الصامولة أرخص). الكتاب بيربط الاستبدال بعدم إمكانية التعويض، فاخترت C."
    },
    {
     "q": "Which thread form combines the advantages of square and trapezoidal threads?",
@@ -5889,8 +5842,7 @@ window.M37_ED2_CONTENT[2] = [
      "ISO metric threads."
     ],
     "a": 1,
-    "w": "المنشارية.",
-    "m": "السؤال بيسأل: أي شكل سنون بيجمع ميزات المربع والـ trapezoidal؟"
+    "w": "المنشارية بتجمع مزايا المربعة (الكفاءة) وشبه المنحرفة (القوة)."
    },
    {
     "q": "A power screw designated as Tr 40 x 7 indicates:",
@@ -5901,8 +5853,7 @@ window.M37_ED2_CONTENT[2] = [
      "Buttress threads with 40 mm nominal diameter and 7 mm pitch."
     ],
     "a": 1,
-    "w": "Tr = شبه منحرفة، والتسمية بدون قوسين = وحيدة المدخل.",
-    "m": "السؤال بيسأل: التسمية Tr 40 x 7 بتعني شنو؟"
+    "w": "Tr = شبه منحرفة، والتسمية بدون قوسين = وحيدة المدخل."
    },
    {
     "q": "A power screw designated as Sq 30 x 6 indicates:",
@@ -5913,93 +5864,80 @@ window.M37_ED2_CONTENT[2] = [
      "Square threads with 30 mm core diameter and 6 mm pitch."
     ],
     "a": 0,
-    "w": "Sq = مربعة، قطر اسمي 30، خطوة 6.",
-    "m": "السؤال بيسأل: التسمية Sq 30 x 6 بتعني شنو؟"
+    "w": "Sq = مربعة، قطر اسمي 30، خطوة 6."
    },
    {
     "q": "Square threads have less thickness at the core diameter than trapezoidal threads, which reduces their load carrying capacity.",
     "tf": true,
     "a": true,
-    "w": "ولذلك المربعة أضعف.",
-    "m": "السؤال بيقول: السنون المربعة سمكها عند الـ core أقل من الـ trapezoidal، فسعة تحميلها أقل. صح ولا خطأ؟"
+    "w": "صح. المربعة سماكتها عند الـ core أقل، فهي أضعف من شبه المنحرفة."
    },
    {
     "q": "It is possible to compensate for wear in square threads by using a split-type nut.",
     "tf": true,
     "a": false,
-    "w": "الصامولة المشقوقة لشبه المنحرفة، والمربعة ما بتتعوّض.",
-    "m": "السؤال بيقول: نقدر نعوّض التآكل في السنون المربعة بصامولة مشقوقة (split nut). صح ولا خطأ؟"
+    "w": "الصامولة المشقوقة لشبه المنحرفة، والمربعة ما بتتعوّض."
    },
    {
     "q": "Trapezoidal threads result in side thrust or radial pressure on the nut.",
     "tf": true,
     "a": true,
-    "w": "من عيوبها.",
-    "m": "السؤال بيقول: السنون الـ trapezoidal بتدي ضغط جانبي على الصامولة. صح ولا خطأ؟"
+    "w": "صح. وجه السن المائل بيدي ضغط جانبي (radial) على الصامولة، وده من عيوبها."
    },
    {
     "q": "Acme threads have a thread angle of 30°.",
     "tf": true,
     "a": false,
-    "w": "29°.",
-    "m": "السؤال بيقول: زاوية سنة الـ Acme هي 30 درجة. صح ولا خطأ؟"
+    "w": "خطأ. زاوية سن Acme هي 29°، والـ 30° هي لشبه المنحرفة ISO."
    },
    {
     "q": "Buttress threads can transmit power and motion in both directions.",
     "tf": true,
     "a": false,
-    "w": "في اتجاه واحد بس.",
-    "m": "السؤال بيقول: الـ Buttress بتنقل القدرة والحركة في الاتجاهين. صح ولا خطأ؟"
+    "w": "خطأ. المنشارية بتنقل القدرة في اتجاه واحد بس."
    },
    {
     "q": "Square threads are typically used for lead-screw and other power transmission devices in machine tools.",
     "tf": true,
     "a": false,
-    "w": "الكتاب: المربعة للجاك والمكابس والمشابك، وlead screw لشبه المنحرفة وAcme.",
-    "m": "السؤال بيقول: السنون المربعة بتُستخدم في الـ lead screw وأجهزة نقل القدرة في ماكينات التشغيل. صح ولا خطأ؟"
+    "w": "الكتاب: المربعة للجاك والمكابس والمشابك، وlead screw لشبه المنحرفة وAcme."
    },
    {
     "q": "Trapezoidal threads are generally weaker than square threads.",
     "tf": true,
     "a": false,
-    "w": "أقوى.",
-    "m": "السؤال بيقول: السنون الـ trapezoidal أضعف من المربعة عموماً. صح ولا خطأ؟"
+    "w": "خطأ. شبه المنحرفة أقوى من المربعة لأنّ سماكتها عند الـ core أكبر."
    },
    {
     "q": "The motion of the nut is uniform in square threads because there is no side thrust.",
     "tf": true,
     "a": true,
-    "w": "وعمر الصامولة بيزيد كمان.",
-    "m": "السؤال بيقول: حركة الصامولة منتظمة في السنون المربعة لأنو ما في ضغط جانبي. صح ولا خطأ؟"
+    "w": "صح. ما في ضغط جانبي، فحركة الصامولة منتظمة وعمرها بيزيد."
    },
    {
     "q": "The strength of a screw depends upon the thread thickness at the core diameter.",
     "tf": true,
     "a": true,
-    "w": "زي ما في الكتاب.",
-    "m": "السؤال بيقول: قوة البرغي بتعتمد على سمك السنة عند الـ core diameter. صح ولا خطأ؟"
+    "w": "صح. قوة البرغي بتعتمد على سماكة السن عند الـ core diameter."
    },
    {
     "q": "Buttress threads have a higher efficiency compared with trapezoidal threads.",
     "tf": true,
     "a": true,
-    "w": "من مزاياها.",
-    "m": "السؤال بيقول: كفاءة الـ Buttress أعلى من الـ trapezoidal. صح ولا خطأ؟"
+    "w": "صح. كفاءة المنشارية أعلى من شبه المنحرفة."
    },
    {
     "q": "The split-type nut can be used to compensate wear only for trapezoidal threads.",
     "tf": true,
     "a": true,
-    "w": "الكتاب بيقول كدا حرفياً.",
-    "f": "الكتاب بيناقض نفسو: بيقول 'فقط لشبه المنحرفة'، وبعدين بيقول إن المنشارية كمان بتتعوّض بصامولة مشقوقة. اتبعت الجملة الحرفية.",
-    "m": "السؤال بيقول: الصامولة المشقوقة بتعوّض التآكل في الـ trapezoidal بس. صح ولا خطأ؟"
+    "w": "صح حسب الكتاب: الصامولة المشقوقة بتعوّض التآكل في شبه المنحرفة (المربعة لا).",
+    "f": "الكتاب بيناقض نفسو: بيقول 'فقط لشبه المنحرفة'، وبعدين بيقول إن المنشارية كمان بتتعوّض بصامولة مشقوقة. اتبعت الجملة الحرفية."
    },
    {
     "q": "The term 'bursting pressure' on the nut refers to the radial pressure or side thrust.",
     "tf": true,
     "a": true,
-    "w": "نفس الشيء.",
-    "m": "السؤال بيقول: مصطلح \"bursting pressure\" على الصامولة معناهو الضغط الجانبي (side thrust). صح ولا خطأ؟"
+    "w": "صح. الـ bursting pressure هو نفسو الضغط الشعاعي أو الجانبي على الصامولة."
    }
   ],
   "extra": [
@@ -6012,8 +5950,7 @@ window.M37_ED2_CONTENT[2] = [
      "Rectangular threads"
     ],
     "a": 1,
-    "w": "الصامولة المشقوقة لشبه المنحرفة.",
-    "m": "السؤال بيسأل: صامولة الـ lead screw في المخرطة بتتقسم نصفين عشان نعوّض التآكل. ده ممكن مع أي شكل سنون؟"
+    "w": "الصامولة المشقوقة لشبه المنحرفة."
    },
    {
     "q": "The thread angle of an ISO metric trapezoidal thread is:",
@@ -6024,8 +5961,7 @@ window.M37_ED2_CONTENT[2] = [
      "0°"
     ],
     "a": 1,
-    "w": "30° (وAcme 29°).",
-    "m": "السؤال بيسأل: زاوية سنة الـ ISO metric trapezoidal كم؟"
+    "w": "زاوية سن شبه المنحرفة ISO هي 30°، أما Acme فهي 29°."
    },
    {
     "q": "Tr 36 x 6 indicates:",
@@ -6036,8 +5972,7 @@ window.M37_ED2_CONTENT[2] = [
      "Trapezoidal thread, 36 mm pitch and 6 mm diameter."
     ],
     "a": 0,
-    "w": "Tr = شبه منحرفة، 36 قطر اسمي، 6 خطوة.",
-    "m": "السؤال بيسأل: التسمية Tr 36 x 6 بتعني شنو؟"
+    "w": "Tr = شبه منحرفة، 36 قطر اسمي، 6 خطوة."
    },
    {
     "q": "What is the lead of a power screw designated Sq 40 x 7?",
@@ -6048,8 +5983,7 @@ window.M37_ED2_CONTENT[2] = [
      "40 mm"
     ],
     "a": 1,
-    "w": "وحيد المدخل: التقدم = الخطوة = 7 مم.",
-    "m": "السؤال بيسأل: الـ lead في برغي اسمو Sq 40 x 7 كم؟"
+    "w": "وحيد المدخل: التقدم = الخطوة = 7 مم."
    },
    {
     "q": "Why are V threads not used for power transmission?",
@@ -6060,8 +5994,7 @@ window.M37_ED2_CONTENT[2] = [
      "They have no thread angle."
     ],
     "a": 0,
-    "w": "سنون V صممت لاحتكاك عالي (تثبيت).",
-    "m": "السؤال بيسأل: ليه ما بنستخدم سنون V لنقل القدرة؟"
+    "w": "سنون V صممت لاحتكاك عالي (تثبيت)."
    },
    {
     "q": "Which thread form transmits power in one direction only?",
@@ -6072,8 +6005,7 @@ window.M37_ED2_CONTENT[2] = [
      "Buttress"
     ],
     "a": 3,
-    "w": "المنشارية.",
-    "m": "السؤال بيسأل: أي شكل سنون بينقل القدرة في اتجاه واحد بس؟"
+    "w": "المنشارية بتنقل القدرة في اتجاه واحد بس."
    },
    {
     "q": "Which designation represents a single-start right-hand square thread with a 24 mm nominal diameter and a 5 mm pitch?",
@@ -6085,7 +6017,6 @@ window.M37_ED2_CONTENT[2] = [
     ],
     "a": 1,
     "w": "Sq معناها سنون مربعة، وبعدها القطر × الخطوة. من غير LH معناها يمين، ومن غير قوسين معناها single-start.",
-    "m": "السؤال بيسأل: شنو الرمز لبرغي مربع single-start يميني، قطره 24 mm وخطوتو 5 mm؟",
     "f": "الرمز على نفس أسلوب Sq 30 x 6 في الكتاب (القطر × الخطوة). بعض المراجع بتكتب الرمز بشكل مختلف."
    },
    {
@@ -6097,8 +6028,7 @@ window.M37_ED2_CONTENT[2] = [
      "V-thread"
     ],
     "a": 0,
-    "w": "وجه السن المربع عمودي على محور البرغي، فالحمل محوري بالكامل وما في مركبة شعاعية. السنون المائلة (Acme وtrapezoidal وV) بتدي ضغط شعاعي على الصامولة.",
-    "m": "السؤال بيسأل: أي شكل سنون ما بيعمل ضغط شعاعي (radial pressure) على الصامولة؟"
+    "w": "وجه السن المربع عمودي على محور البرغي، فالحمل محوري بالكامل وما في مركبة شعاعية. السنون المائلة (Acme وtrapezoidal وV) بتدي ضغط شعاعي على الصامولة."
    }
   ]
  },
@@ -6125,8 +6055,7 @@ window.M37_ED2_CONTENT[2] = [
      "Core diameter."
     ],
     "a": 2,
-    "w": "الخطوة.",
-    "m": "السؤال بيسأل: المسافة الموازية لمحور البرغي بين نقطة في سنة ونفس النقطة في السنة الجاية اسمها شنو؟"
+    "w": "الخطوة (pitch) هي المسافة بين نقطة على سن والنقطة المقابلة في السن اللي بعدو، موازية للمحور."
    },
    {
     "q": "The distance the nut will advance in one revolution of the screw is the:",
@@ -6137,8 +6066,7 @@ window.M37_ED2_CONTENT[2] = [
      "Helix angle."
     ],
     "a": 2,
-    "w": "التقدم.",
-    "m": "السؤال بيسأل: المسافة البتتحركها الصامولة في لفة واحدة من البرغي اسمها شنو؟"
+    "w": "التقدم (lead) هو المسافة اللي بتتحركها الصامولة في دورة واحدة."
    },
    {
     "q": "For a single-threaded screw, the lead is:",
@@ -6149,8 +6077,7 @@ window.M37_ED2_CONTENT[2] = [
      "Independent of the pitch."
     ],
     "a": 2,
-    "w": "وحيد المدخل: التقدم = الخطوة.",
-    "m": "السؤال بيسأل: في البرغي ذو المدخل الواحد (single-start) الـ lead بيساوي شنو؟"
+    "w": "في وحيد المدخل التقدم = الخطوة."
    },
    {
     "q": "The largest diameter of the screw is also called the:",
@@ -6161,8 +6088,7 @@ window.M37_ED2_CONTENT[2] = [
      "Nominal diameter (or major diameter)."
     ],
     "a": 3,
-    "w": "القطر الاسمي.",
-    "m": "السؤال بيسأل: أكبر قطر في البرغي اسمو شنو كمان؟"
+    "w": "أكبر قطر هو القطر الاسمي (nominal)، واسمو كمان major diameter."
    },
    {
     "q": "The smallest diameter of the screw thread is the:",
@@ -6173,8 +6099,7 @@ window.M37_ED2_CONTENT[2] = [
      "Pitch diameter."
     ],
     "a": 1,
-    "w": "قطر الجذر (core).",
-    "m": "السؤال بيسأل: أصغر قطر في سنون البرغي اسمو شنو؟"
+    "w": "أصغر قطر هو قطر الجذر (core)، واسمو كمان minor diameter."
    },
    {
     "q": "The helix angle (α) is the angle made by the helix of the thread with a plane:",
@@ -6185,8 +6110,7 @@ window.M37_ED2_CONTENT[2] = [
      "Parallel to the thread flank."
     ],
     "a": 1,
-    "w": "مع المستوى العمودي على المحور.",
-    "m": "السؤال بيسأل: زاوية الحلزون (helix angle) هي الزاوية بين الحلزون وأي مستوى؟"
+    "w": "زاوية الحلزون بتتقاس مع المستوى العمودي على محور البرغي."
    },
    {
     "q": "The relationship between helix angle (α), lead (l), and mean diameter (dm) is given by:",
@@ -6197,8 +6121,7 @@ window.M37_ED2_CONTENT[2] = [
      "cos α = π·dm / l"
     ],
     "a": 1,
-    "w": "من المثلث المنفرد للحلزون: القاعدة π·dm والارتفاع l.",
-    "m": "السؤال بيسأل: العلاقة بين helix angle وlead والـ mean diameter شنو؟"
+    "w": "من المثلث المنفرد للحلزون: القاعدة π·dm والارتفاع l."
    },
    {
     "q": "For a double-start screw, the travelling speed is:",
@@ -6209,8 +6132,7 @@ window.M37_ED2_CONTENT[2] = [
      "Four times that of a single-start screw."
     ],
     "a": 2,
-    "w": "التقدم ضعف، فالسرعة ضعف.",
-    "m": "السؤال بيسأل: في البرغي double-start سرعة التحرك بتكون كيف؟"
+    "w": "في double-start التقدم ضعف الخطوة، فالسرعة ضعف سرعة الـ single-start."
    },
    {
     "q": "The efficiency of a multi-threaded screw is generally:",
@@ -6221,8 +6143,7 @@ window.M37_ED2_CONTENT[2] = [
      "Independent of the number of starts."
     ],
     "a": 1,
-    "w": "زاوية الحلزون أكبر، فالكفاءة أعلى.",
-    "m": "السؤال بيسأل: كفاءة البرغي متعدد المداخل (multi-threaded) عادةً بتكون كيف؟"
+    "w": "زاوية الحلزون أكبر، فالكفاءة أعلى."
    },
    {
     "q": "A disadvantage of multiple threaded screws is that:",
@@ -6233,8 +6154,7 @@ window.M37_ED2_CONTENT[2] = [
      "They have a lower helix angle."
     ],
     "a": 1,
-    "w": "القفل الذاتي ممكن يضيع.",
-    "m": "السؤال بيسأل: شنو عيب البراغي متعددة المداخل؟"
+    "w": "عيب المتعدد المداخل إنو القفل الذاتي ممكن يضيع لأنّ زاوية الحلزون بتكبر."
    },
    {
     "q": "In the designation Tr 40 x 14 (P 7), the number of starts is:",
@@ -6245,8 +6165,7 @@ window.M37_ED2_CONTENT[2] = [
      "14"
     ],
     "a": 1,
-    "w": "14 ÷ 7 = 2.",
-    "m": "السؤال بيسأل: في Tr 40 x 14 (P 7) عدد المداخل (starts) كم؟"
+    "w": "عدد المداخل = التقدم ÷ الخطوة = 14 ÷ 7 = 2."
    },
    {
     "q": "The mean diameter (dm) of a power screw is given by:",
@@ -6257,92 +6176,79 @@ window.M37_ED2_CONTENT[2] = [
      "dm = d + 0.5p"
     ],
     "a": 2,
-    "w": "dm = d − 0.5p.",
-    "m": "السؤال بيسأل: الـ mean diameter (dm) بنحسبو كيف؟"
+    "w": "القطر المتوسط: dm = d − 0.5p."
    },
    {
     "q": "For a double-threaded screw, the lead is twice the pitch.",
     "tf": true,
     "a": true,
-    "w": "l = 2p.",
-    "m": "السؤال بيقول: في البرغي double-threaded الـ lead ضعف الـ pitch. صح ولا خطأ؟"
+    "w": "صح. في ثنائي المداخل التقدم l = 2p."
    },
    {
     "q": "The nominal diameter is the smallest diameter of the screw.",
     "tf": true,
     "a": false,
-    "w": "أكبر قطر.",
-    "m": "السؤال بيقول: الـ nominal diameter هو أصغر قطر في البرغي. صح ولا خطأ؟"
+    "w": "خطأ. القطر الاسمي هو أكبر قطر، وأصغر قطر هو الـ core."
    },
    {
     "q": "The core diameter is also called the minor diameter.",
     "tf": true,
     "a": true,
-    "w": "نعم.",
-    "m": "السؤال بيقول: الـ core diameter اسمو كمان minor diameter. صح ولا خطأ؟"
+    "w": "صح. الـ core diameter اسمو كمان minor diameter."
    },
    {
     "q": "The helix angle is also called the lead angle.",
     "tf": true,
     "a": true,
-    "w": "نعم.",
-    "m": "السؤال بيقول: الـ helix angle اسمو كمان lead angle. صح ولا خطأ؟"
+    "w": "صح. زاوية الحلزون اسمها كمان lead angle."
    },
    {
     "q": "The screw can be considered as an inclined plane with the helix angle (α) as the inclination.",
     "tf": true,
     "a": true,
-    "w": "أساس تحليل العزم.",
-    "m": "السؤال بيقول: نقدر نعتبر البرغي كمستوى مائل زاويتو هي الـ helix angle. صح ولا خطأ؟"
+    "w": "صح. بنعتبر البرغي مستوى مائل زاويتو α، وده أساس تحليل العزم."
    },
    {
     "q": "Multiple threaded screws are used when higher travelling speed is required.",
     "tf": true,
     "a": true,
-    "w": "تقدم أكبر = سرعة أكبر.",
-    "m": "السؤال بيقول: البراغي متعددة المداخل بتُستخدم لما نحتاج سرعة حركة أعلى. صح ولا خطأ؟"
+    "w": "صح. التقدم الأكبر معناهو سرعة تحرك أكبر."
    },
    {
     "q": "In the designation Tr 40 x 14 (P 7), the lead is 7 mm.",
     "tf": true,
     "a": false,
-    "w": "التقدم 14 مم، والخطوة 7.",
-    "m": "السؤال بيقول: في Tr 40 x 14 (P 7) الـ lead يساوي 7 mm. صح ولا خطأ؟"
+    "w": "خطأ. التقدم 14 مم والخطوة 7 مم."
    },
    {
     "q": "The core diameter (dc) is calculated as dc = d − p.",
     "tf": true,
     "a": true,
-    "w": "المعادلة 6.1.",
-    "m": "السؤال بيقول: الـ core diameter بنحسبو dc = d − p. صح ولا خطأ؟"
+    "w": "صح. dc = d − p للسنون المربعة."
    },
    {
     "q": "The mean diameter (dm) is the arithmetic mean of the nominal and core diameters.",
     "tf": true,
     "a": true,
-    "w": "dm = (d + dc) / 2.",
-    "m": "السؤال بيقول: الـ mean diameter هو المتوسط الحسابي للـ nominal والـ core. صح ولا خطأ؟"
+    "w": "صح. dm = (d + dc) / 2."
    },
    {
     "q": "Multiple threaded screws have a lower mechanical advantage than single-threaded screws.",
     "tf": true,
     "a": true,
-    "w": "محتاجة قوة أكبر.",
-    "m": "السؤال بيقول: البراغي متعددة المداخل ميزتها الميكانيكية أقل من أحادية المدخل. صح ولا خطأ؟"
+    "w": "صح. المتعدد المداخل محتاج قوة أكبر، يعني ميزتو الميكانيكية أقل."
    },
    {
     "q": "Multiple threaded screws are generally used in sluice valves.",
     "tf": true,
     "a": true,
-    "w": "وفي المشغلات السريعة.",
-    "m": "السؤال بيقول: البراغي متعددة المداخل بتُستخدم عموماً في الـ sluice valves. صح ولا خطأ؟"
+    "w": "صح. بتستخدم في الـ sluice valves وفي المشغلات السريعة."
    },
    {
     "q": "The core diameter is calculated as dc = d − p where d is nominal diameter and p is pitch.",
     "tf": true,
     "a": true,
-    "w": "نفس المعادلة.",
-    "m": "السؤال بيقول: الـ core diameter dc = d − p، حيث d القطر الاسمي وp الـ pitch. صح ولا خطأ؟"
+    "w": "صح. dc = d − p، حيث d القطر الاسمي وp الخطوة."
    }
   ],
   "extra": [
@@ -6355,8 +6261,7 @@ window.M37_ED2_CONTENT[2] = [
      "30 mm"
     ],
     "a": 1,
-    "w": "dc = d − p = 30 − 6 = 24.",
-    "m": "السؤال بيسأل: الـ core diameter لبرغي اسمو Sq 30 x 6 كم؟"
+    "w": "dc = d − p = 30 − 6 = 24 mm."
    },
    {
     "q": "The mean diameter of a power screw designated Sq 30 x 6 is:",
@@ -6367,8 +6272,7 @@ window.M37_ED2_CONTENT[2] = [
      "30 mm"
     ],
     "a": 2,
-    "w": "dm = d − 0.5p = 30 − 3 = 27.",
-    "m": "السؤال بيسأل: الـ mean diameter لبرغي اسمو Sq 30 x 6 كم؟"
+    "w": "dm = d − 0.5p = 30 − 3 = 27 mm."
    },
    {
     "q": "A double-start screw has a pitch of 5 mm. After 12 revolutions the nut advances:",
@@ -6379,8 +6283,7 @@ window.M37_ED2_CONTENT[2] = [
      "12 mm"
     ],
     "a": 1,
-    "w": "l = 2 × 5 = 10 مم، و12 × 10 = 120.",
-    "m": "السؤال بيسأل: برغي double-start الـ pitch بتاعو 5 mm، بعد 12 لفة الصامولة بتتقدم كم؟"
+    "w": "l = 2 × 5 = 10 مم، و12 × 10 = 120."
    },
    {
     "q": "A single-start screw has a pitch of 6 mm and a mean diameter of 27 mm. The helix angle is about:",
@@ -6391,8 +6294,7 @@ window.M37_ED2_CONTENT[2] = [
      "12.7°"
     ],
     "a": 1,
-    "w": "tan α = 6 / (π × 27) = 0.0707، فـ α ≈ 4.05°.",
-    "m": "السؤال بيسأل: برغي single-start pitch 6 mm وmean diameter 27 mm، الـ helix angle كم تقريباً؟"
+    "w": "tan α = 6 / (π × 27) = 0.0707، فـ α ≈ 4.05°."
    },
    {
     "q": "A triple-start square screw has a nominal diameter of 50 mm and a pitch of 8 mm. The helix angle is about:",
@@ -6403,8 +6305,7 @@ window.M37_ED2_CONTENT[2] = [
      "24°"
     ],
     "a": 1,
-    "w": "l = 24، dm = 46، tan α = 24 / (π × 46) = 0.166، فـ α ≈ 9.43°.",
-    "m": "السؤال بيسأل: برغي مربع triple-start قطرو 50 mm وpitch 8 mm، الـ helix angle كم تقريباً؟"
+    "w": "l = 24، dm = 46، tan α = 24 / (π × 46) = 0.166، فـ α ≈ 9.43°."
    },
    {
     "q": "In the designation Tr 48 x 16 (P 8), the number of starts is:",
@@ -6415,8 +6316,7 @@ window.M37_ED2_CONTENT[2] = [
      "4"
     ],
     "a": 1,
-    "w": "16 ÷ 8 = 2.",
-    "m": "السؤال بيسأل: في Tr 48 x 16 (P 8) عدد المداخل كم؟"
+    "w": "عدد المداخل = 16 ÷ 8 = 2."
    },
    {
     "q": "A triple-start screw has a pitch of 4 mm. What is its lead?",
@@ -6427,8 +6327,7 @@ window.M37_ED2_CONTENT[2] = [
      "16 mm"
     ],
     "a": 2,
-    "w": "الـ lead = عدد المداخل × الخطوة = 3 × 4 = 12 mm.",
-    "m": "السؤال بيسأل: برغي triple-start خطوتو 4 mm، كم الـ lead؟"
+    "w": "الـ lead = عدد المداخل × الخطوة = 3 × 4 = 12 mm."
    },
    {
     "q": "The mechanical advantage and friction torque of a power screw are calculated using which diameter?",
@@ -6439,8 +6338,7 @@ window.M37_ED2_CONTENT[2] = [
      "Outside collar diameter (Do)"
     ],
     "a": 2,
-    "w": "بنحسب عند الـ mean diameter dm، لأنو هو القطر المتوسط البتتوزع عليه قوة الحمل والاحتكاك في السن.",
-    "m": "السؤال بيسأل: حسابات الميزة الميكانيكية وعزم الاحتكاك في الـ power screw بتعتمد على أي قطر؟"
+    "w": "بنحسب عند الـ mean diameter dm، لأنو هو القطر المتوسط البتتوزع عليه قوة الحمل والاحتكاك في السن."
    }
   ]
  },
@@ -6469,8 +6367,7 @@ window.M37_ED2_CONTENT[2] = [
      "Mt = (W·dm/2)·tan(α + φ)"
     ],
     "a": 1,
-    "w": "رفع الحمل: tan(φ + α).",
-    "m": "السؤال بيسأل: الصيغة الصحيحة لعزم رفع الحمل (Mt) شنو (φ هي زاوية الاحتكاك)؟"
+    "w": "في الرفع الاحتكاك بيشتغل ضد الحركة، فالعزم Mt = (W·dm/2)·tan(φ + α)."
    },
    {
     "q": "The condition for a power screw to be self-locking is:",
@@ -6481,8 +6378,7 @@ window.M37_ED2_CONTENT[2] = [
      "α = 2φ"
     ],
     "a": 2,
-    "w": "قفل ذاتي لما α < φ (والحد α = φ كمان).",
-    "m": "السؤال بيسأل: شرط القفل الذاتي في الـ power screw شنو؟"
+    "w": "قفل ذاتي لما α < φ (والحد α = φ كمان)."
    },
    {
     "q": "A screw is said to be overhauling if:",
@@ -6493,8 +6389,7 @@ window.M37_ED2_CONTENT[2] = [
      "α = 0"
     ],
     "a": 2,
-    "w": "الانهيار لما α > φ.",
-    "m": "السؤال بيسأل: متين بنقول البرغي overhauling؟"
+    "w": "الـ overhauling بيحصل لما α أكبر من φ، فالحمل بينزل براهو."
    },
    {
     "q": "The efficiency of a power screw is maximum when the helix angle (α) is:",
@@ -6505,8 +6400,7 @@ window.M37_ED2_CONTENT[2] = [
      "45° + φ/2"
     ],
     "a": 2,
-    "w": "α = 45° − φ/2.",
-    "m": "السؤال بيسأل: كفاءة الـ power screw بتكون أعلى ما يمكن لما الـ helix angle يكون كم؟"
+    "w": "الكفاءة بتوصل أقصاها لما α = 45° − φ/2."
    },
    {
     "q": "The torque required to lower the load (Ml) when α > φ (overhauling) is:",
@@ -6518,8 +6412,7 @@ window.M37_ED2_CONTENT[2] = [
     ],
     "a": 1,
     "w": "معادلة الإنزال tan(φ − α)، وبتطلع سالبة لما α > φ (يعني الحمل بينزل براهو).",
-    "f": "محتاج تأكيد: الخيار C (tan(α − φ)) هو قيمة العزم الكابح اللازم، لكن المعادلة في الكتاب (6.8) هي tan(φ − α). اخترت B.",
-    "m": "السؤال بيسأل: عزم إنزال الحمل (Ml) لما α أكبر من φ (البرغي overhauling) بيساوي شنو؟"
+    "f": "محتاج تأكيد: الخيار C (tan(α − φ)) هو قيمة العزم الكابح اللازم، لكن المعادلة في الكتاب (6.8) هي tan(φ − α). اخترت B."
    },
    {
     "q": "The torque required to lower the load (Ml) when α < φ (self-locking) is:",
@@ -6530,8 +6423,7 @@ window.M37_ED2_CONTENT[2] = [
      "Ml = 0"
     ],
     "a": 0,
-    "w": "موجب، يعني لازم عزم عشان الحمل ينزل.",
-    "m": "السؤال بيسأل: عزم إنزال الحمل (Ml) لما α أصغر من φ (قفل ذاتي) بيساوي شنو؟"
+    "w": "موجب، يعني لازم عزم عشان الحمل ينزل."
    },
    {
     "q": "The overall efficiency of a power screw mechanism includes the friction from:",
@@ -6542,107 +6434,92 @@ window.M37_ED2_CONTENT[2] = [
      "Bearings only."
     ],
     "a": 2,
-    "w": "السنون والطوق.",
-    "m": "السؤال بيسأل: الكفاءة الكلية للـ power screw بتشمل الاحتكاك من وين؟"
+    "w": "الكفاءة الكلية بتحسب احتكاك السنون واحتكاك الطوق (collar) مع بعض."
    },
    {
     "q": "The effort P required to raise or lower the load acts parallel to the load W.",
     "tf": true,
     "a": false,
-    "w": "P عمودية على W.",
-    "m": "السؤال بيقول: القوة P المطلوبة لرفع أو إنزال الحمل بتؤثر موازية للحمل W. صح ولا خطأ؟"
+    "w": "خطأ. القوة P عمودية على الحمل W."
    },
    {
     "q": "The torque required to raise the load is given by Mt = P × dm.",
     "tf": true,
     "a": false,
-    "w": "Mt = P × dm/2 (نصف القطر).",
-    "m": "السؤال بيقول: عزم رفع الحمل بيساوي Mt = P × dm. صح ولا خطأ؟"
+    "w": "خطأ. العزم Mt = P × dm/2، لأنّ P بتؤثر على نصف القطر."
    },
    {
     "q": "The condition for overhauling is that the helix angle (α) is less than the friction angle (φ).",
     "tf": true,
     "a": false,
-    "w": "الانهيار لما α أكبر من φ.",
-    "m": "السؤال بيقول: شرط الـ overhauling إنو الـ helix angle أصغر من زاوية الاحتكاك φ. صح ولا خطأ؟"
+    "w": "خطأ. الـ overhauling لما α أكبر من φ، مش أقل."
    },
    {
     "q": "If a screw is self-locking, the load will descend on its own unless an effort is applied to prevent it.",
     "tf": true,
     "a": false,
-    "w": "ده وصف الانهيار. القفل الذاتي معناه الحمل ما بينزل.",
-    "m": "السؤال بيقول: لو البرغي self-locking الحمل بينزل براهو إلا لو سلّطنا قوة تمنعو. صح ولا خطأ؟"
+    "w": "خطأ. ده وصف الانهيار (overhauling). القفل الذاتي معناهو إنو الحمل ما بينزل براهو."
    },
    {
     "q": "The maximum efficiency of a power screw occurs when the helix angle is 45°.",
     "tf": true,
     "a": false,
-    "w": "عند 45° − φ/2.",
-    "m": "السؤال بيقول: أقصى كفاءة للـ power screw بتحصل لما الـ helix angle يكون 45 درجة. صح ولا خطأ؟"
+    "w": "خطأ. أقصى كفاءة عند α = 45° − φ/2، مش 45° بالظبط."
    },
    {
     "q": "The torque required to lower the load is always zero for a self-locking screw.",
     "tf": true,
     "a": false,
-    "w": "موجب (محتاج عزم للإنزال). بيساوي صفر عند α = φ بس.",
-    "m": "السؤال بيقول: عزم إنزال الحمل دايماً صفر في البرغي الـ self-locking. صح ولا خطأ؟"
+    "w": "موجب (محتاج عزم للإنزال). بيساوي صفر عند α = φ بس."
    },
    {
     "q": "The friction in the collar bearing is generally neglected in the analysis of power screws.",
     "tf": true,
     "a": false,
-    "w": "بيدخل في العزم الكلي والكفاءة الكلية.",
-    "m": "السؤال بيقول: احتكاك الـ collar bearing بنهملو عادةً في تحليل الـ power screws. صح ولا خطأ؟"
+    "w": "بيدخل في العزم الكلي والكفاءة الكلية."
    },
    {
     "q": "The coefficient of friction for a screw-jack with steel screw and bronze nut is typically higher than for a steel screw and cast iron nut.",
     "tf": true,
     "a": false,
     "w": "البرونز أقل احتكاكاً من الحديد الزهر (جدول 6.3 للطوق).",
-    "f": "الكتاب بيدّي قيم احتكاك الطوق بس (جدول 6.3): فولاذ–برونز أقل من فولاذ–حديد زهر. طبّقتها على السؤال.",
-    "m": "السؤال بيقول: معامل الاحتكاك لجاك برغيه فولاذ وصامولتو برونز أعلى من فولاذ مع حديد زهر. صح ولا خطأ؟"
+    "f": "الكتاب بيدّي قيم احتكاك الطوق بس (جدول 6.3): فولاذ–برونز أقل من فولاذ–حديد زهر. طبّقتها على السؤال."
    },
    {
     "q": "The overall efficiency of a power screw is always higher than the thread efficiency.",
     "tf": true,
     "a": false,
-    "w": "أقل، لأن احتكاك الطوق بيضاف.",
-    "m": "السؤال بيقول: الكفاءة الكلية للـ power screw دايماً أعلى من كفاءة السنون (thread efficiency). صح ولا خطأ؟"
+    "w": "خطأ. الكفاءة الكلية أقل من كفاءة السنون لأنّ احتكاك الطوق بيضاف."
    },
    {
     "q": "The load W always acts in a vertically downward direction when analyzing the forces on the inclined plane model.",
     "tf": true,
     "a": true,
-    "w": "نص الكتاب.",
-    "m": "السؤال بيقول: الحمل W دايماً بيؤثر لتحت عمودياً عند تحليل نموذج المستوى المائل. صح ولا خطأ؟"
+    "w": "صح. الحمل W دايماً لأسفل في نموذج المستوى المائل."
    },
    {
     "q": "The torque required to lower the load when α = φ (boundary of self-locking) is zero.",
     "tf": true,
     "a": true,
-    "w": "tan(0) = 0.",
-    "m": "السؤال بيقول: عزم إنزال الحمل لما α = φ (حدّ القفل الذاتي) بيساوي صفر. صح ولا خطأ؟"
+    "w": "صح. عند α = φ عزم الإنزال tan(φ − α) = tan 0 = 0."
    },
    {
     "q": "The coefficient of friction (μ) is equal to tan φ, where φ is the friction angle.",
     "tf": true,
     "a": true,
-    "w": "المعادلة 6.4.",
-    "m": "السؤال بيقول: معامل الاحتكاك μ بيساوي tan φ حيث φ زاوية الاحتكاك. صح ولا خطأ؟"
+    "w": "صح. μ = tan φ، حيث φ زاوية الاحتكاك."
    },
    {
     "q": "The overall efficiency is calculated by dividing the useful work (work done on the load) by the total work input.",
     "tf": true,
     "a": true,
-    "w": "تعريف الكفاءة.",
-    "m": "السؤال بيقول: الكفاءة الكلية = الشغل المفيد على الحمل ÷ الشغل الكلي المبذول. صح ولا خطأ؟"
+    "w": "صح. الكفاءة = الشغل المفيد ÷ الشغل المبذول."
    },
    {
     "q": "The maximum efficiency of a power screw is always less than 100%.",
     "tf": true,
     "a": true,
-    "w": "ηmax = (1 − sin φ)/(1 + sin φ) < 1.",
-    "m": "السؤال بيقول: أقصى كفاءة للـ power screw دايماً أقل من 100%. صح ولا خطأ؟"
+    "w": "ηmax = (1 − sin φ)/(1 + sin φ) < 1."
    }
   ],
   "extra": [
@@ -6655,8 +6532,7 @@ window.M37_ED2_CONTENT[2] = [
      "180 N·m"
     ],
     "a": 1,
-    "w": "α = 3.04°، φ = 6.84°، Mt = 10000 × 18 × tan(9.88°) = 31 349 N·mm ≈ 31.3 N·m.",
-    "m": "السؤال بيسأل: برغي مربع single-start، dm = 36 mm، lead 6 mm، μ = 0.12، بدون احتكاك الـ collar. عزم رفع حمل 10 kN كم تقريباً؟"
+    "w": "α = 3.04°، φ = 6.84°، Mt = 10000 × 18 × tan(9.88°) = 31 349 N·mm ≈ 31.3 N·m."
    },
    {
     "q": "For the same screw (dm = 36 mm, lead 6 mm, μ = 0.12, W = 10 kN), the torque to lower the load is about:",
@@ -6667,8 +6543,7 @@ window.M37_ED2_CONTENT[2] = [
      "0 N·m"
     ],
     "a": 0,
-    "w": "Mt = 10000 × 18 × tan(6.84° − 3.04°) = 11 974 N·mm ≈ 12.0 N·m، موجب، يعني قفل ذاتي (φ > α).",
-    "m": "السؤال بيسأل: نفس البرغي (dm = 36، lead 6، μ = 0.12، W = 10 kN)، عزم الإنزال كم تقريباً؟"
+    "w": "Mt = 10000 × 18 × tan(6.84° − 3.04°) = 11 974 N·mm ≈ 12.0 N·m، موجب، يعني قفل ذاتي (φ > α)."
    },
    {
     "q": "The thread efficiency of the same screw (α = 3.04°, φ = 6.84°) is about:",
@@ -6679,8 +6554,7 @@ window.M37_ED2_CONTENT[2] = [
      "70%"
     ],
     "a": 1,
-    "w": "η = tan α / tan(φ + α) = 0.0531 / 0.1741 = 30.5%.",
-    "m": "السؤال بيسأل: كفاءة السنون (thread efficiency) لنفس البرغي (α = 3.04° وφ = 6.84°) كم تقريباً؟"
+    "w": "η = tan α / tan(φ + α) = 0.0531 / 0.1741 = 30.5%."
    },
    {
     "q": "For μ = 0.1, the maximum efficiency of a square threaded screw is about:",
@@ -6691,8 +6565,7 @@ window.M37_ED2_CONTENT[2] = [
      "95%"
     ],
     "a": 2,
-    "w": "φ = 5.71°، ηmax = (1 − sin φ)/(1 + sin φ) = 0.9005/1.0995 = 81.9%.",
-    "m": "السؤال بيسأل: لو μ = 0.1، أقصى كفاءة لبرغي سنونو مربعة كم تقريباً؟"
+    "w": "φ = 5.71°، ηmax = (1 − sin φ)/(1 + sin φ) = 0.9005/1.0995 = 81.9%."
    },
    {
     "q": "Using the uniform wear theory, the collar friction torque for W = 20 kN, μc = 0.12, Do = 80 mm and Di = 50 mm is:",
@@ -6703,8 +6576,7 @@ window.M37_ED2_CONTENT[2] = [
      "312 N·m"
     ],
     "a": 1,
-    "w": "(Mt)c = μc·W·(Do + Di)/4 = 0.12 × 20000 × 130 / 4 = 78 000 N·mm = 78 N·m.",
-    "m": "السؤال بيسأل: بنظرية uniform wear، عزم احتكاك الـ collar لـ W = 20 kN وμc = 0.12 وDo = 80 mm وDi = 50 mm كم؟"
+    "w": "(Mt)c = μc·W·(Do + Di)/4 = 0.12 × 20000 × 130 / 4 = 78 000 N·mm = 78 N·m."
    },
    {
     "q": "A screw with α = 5° runs with μ = 0.08. The screw is:",
@@ -6715,8 +6587,7 @@ window.M37_ED2_CONTENT[2] = [
      "Impossible to analyse"
     ],
     "a": 1,
-    "w": "φ = atan 0.08 = 4.57° < α = 5°، يعني α > φ: انهيار.",
-    "m": "السؤال بيسأل: برغي α = 5° وμ = 0.08، البرغي ده شنو (overhauling ولا self-locking)؟"
+    "w": "φ = atan 0.08 = 4.57° < α = 5°، يعني α > φ: انهيار."
    },
    {
     "q": "For an ISO metric trapezoidal thread (θ = 15°) with μ = 0.15, the value of μ·sec θ used in the equations is about:",
@@ -6727,8 +6598,7 @@ window.M37_ED2_CONTENT[2] = [
      "0.300"
     ],
     "a": 1,
-    "w": "0.15 / cos 15° = 0.1553.",
-    "m": "السؤال بيسأل: لسنون ISO metric trapezoidal (θ = 15°) وμ = 0.15، قيمة μ·sec θ المستخدمة في المعادلات كم تقريباً؟"
+    "w": "μ·sec θ = 0.15 / cos 15° = 0.1553."
    },
    {
     "q": "The efficiency of a self-locking power screw is always:",
@@ -6739,8 +6609,7 @@ window.M37_ED2_CONTENT[2] = [
      "Exactly 75%"
     ],
     "a": 2,
-    "w": "القفل الذاتي معناهو α ≤ φ، وكفاءة الرفع η = tan α / tan(α + φ)، فبتطلع أقل من 50%.",
-    "m": "السؤال بيسأل: كفاءة الـ power screw ذو القفل الذاتي بتكون كيف دايماً؟"
+    "w": "القفل الذاتي معناهو α ≤ φ، وكفاءة الرفع η = tan α / tan(α + φ)، فبتطلع أقل من 50%."
    },
    {
     "q": "According to the uniform wear theory, the collar friction torque is:",
@@ -6751,15 +6620,13 @@ window.M37_ED2_CONTENT[2] = [
      "(μc·W/2)·dm"
     ],
     "a": 1,
-    "w": "نصف القطر الفعال للـ collar = (Do + Di)/4، فالعزم = μc·W·(Do + Di)/4. الصيغة الأولى هي الـ uniform pressure.",
-    "m": "السؤال بيسأل: حسب نظرية uniform wear، عزم احتكاك الـ collar كم؟"
+    "w": "نصف القطر الفعال للـ collar = (Do + Di)/4، فالعزم = μc·W·(Do + Di)/4. الصيغة الأولى هي الـ uniform pressure."
    },
    {
     "q": "The self-locking property is lost when the lead of the screw is large.",
     "tf": true,
     "a": true,
-    "w": "الـ lead الكبير بيكبّر زاوية الـ helix α (tan α = l / πdm)، ولما α تبقى أكبر من φ البرغي بيبطل يقفل ذاتياً.",
-    "m": "السؤال بيقول: خاصية القفل الذاتي بتضيع لما الـ lead يكون كبير. صح ولا خطأ؟"
+    "w": "الـ lead الكبير بيكبّر زاوية الـ helix α (tan α = l / πdm)، ولما α تبقى أكبر من φ البرغي بيبطل يقفل ذاتياً."
    },
    {
     "q": "A power screw has a friction angle φ = 8° and a helix angle α = 5°. Is the screw self-locking?",
@@ -6770,8 +6637,7 @@ window.M37_ED2_CONTENT[2] = [
      "Not enough data"
     ],
     "a": 0,
-    "w": "القفل الذاتي بيحصل لما φ أكبر من أو تساوي α. هنا 8° أكبر من 5°، فالبرغي بيقفل ذاتياً.",
-    "m": "السؤال بيسأل: برغي زاوية الاحتكاك فيهو φ = 8° وزاوية الـ helix α = 5°، هل بيقفل ذاتياً؟"
+    "w": "القفل الذاتي بيحصل لما φ أكبر من أو تساوي α. هنا 8° أكبر من 5°، فالبرغي بيقفل ذاتياً."
    },
    {
     "q": "For Acme threads, the coefficient of friction μ in the thread torque calculation is replaced by:",
@@ -6783,7 +6649,6 @@ window.M37_ED2_CONTENT[2] = [
     ],
     "a": 1,
     "w": "وجه السن مائل بزاوية θ، فالاحتكاك الفعّال بيزيد: μ' = μ·sec θ = μ / cos θ.",
-    "m": "السؤال بيسأل: في سنون Acme، معامل الاحتكاك μ بيتبدل لشنو في حساب عزم السن؟",
     "f": "θ هنا هي نص زاوية السن (14.5° في Acme)."
    }
   ]
@@ -6811,15 +6676,13 @@ window.M37_ED2_CONTENT[2] = [
      "A screw with a variable pitch."
     ],
     "a": 1,
-    "w": "برغيين على التوالي، والحركة هي الفرق بينهم.",
-    "m": "السؤال بيسأل: الـ differential screw تعريفو شنو؟"
+    "w": "برغيين على التوالي، والحركة هي الفرق بينهم."
    },
    {
     "q": "A differential screw is used to obtain very small axial motion for a large rotation of the screw.",
     "tf": true,
     "a": true,
-    "w": "الحركة = p1 − p2 وهي صغيرة.",
-    "m": "السؤال بيقول: الـ differential screw بيدي حركة محورية صغيرة جداً مقابل لفة كبيرة. صح ولا خطأ؟"
+    "w": "صح. الحركة في الدورة = p1 − p2، وهي صغيرة جداً."
    }
   ],
   "extra": [
@@ -6832,8 +6695,7 @@ window.M37_ED2_CONTENT[2] = [
      "Prevents self-locking."
     ],
     "a": 0,
-    "w": "أنعم من البرغي، فالتآكل بيكون فيها.",
-    "m": "السؤال بيسأل: ليه صامولة الجاك بتتعمل من phosphor bronze عادةً؟"
+    "w": "أنعم من البرغي، فالتآكل بيكون فيها."
    },
    {
     "q": "A differential screw has two right-hand threads with pitches 4 mm and 3 mm. One turn of the nut moves the screw by:",
@@ -6844,8 +6706,7 @@ window.M37_ED2_CONTENT[2] = [
      "12 mm"
     ],
     "a": 0,
-    "w": "الفرق: 4 − 3 = 1 مم.",
-    "m": "السؤال بيسأل: differential screw فيهو سنونين يمين، pitch 4 mm و3 mm. لفة وحدة للصامولة بتحرك البرغي كم؟"
+    "w": "الحركة = الفرق بين الخطوتين: 4 − 3 = 1 مم."
    },
    {
     "q": "A compound screw has pitches 4 mm and 3 mm with opposite hands. One turn moves the nut by:",
@@ -6856,8 +6717,7 @@ window.M37_ED2_CONTENT[2] = [
      "12 mm"
     ],
     "a": 2,
-    "w": "المجموع: 4 + 3 = 7 مم.",
-    "m": "السؤال بيسأل: compound screw فيهو pitch 4 mm و3 mm باتجاهين متعاكسين. لفة وحدة بتحرك الصامولة كم؟"
+    "w": "الحركة = مجموع الخطوتين: 4 + 3 = 7 مم."
    },
    {
     "q": "A load of 7 kN is carried by a nut with 4 engaged threads (d = 40 mm, dc = 33 mm). The unit bearing pressure is about:",
@@ -6868,8 +6728,7 @@ window.M37_ED2_CONTENT[2] = [
      "17.5 N/mm²"
     ],
     "a": 1,
-    "w": "Sb = 4W / (π·z·(d² − dc²)) = 28000 / (π × 4 × 511) = 4.36 N/mm².",
-    "m": "السؤال بيسأل: حمل 7 kN بتشيلو صامولة فيها 4 سنون متعشّقة (d = 40 mm، dc = 33 mm). الـ bearing pressure كم تقريباً؟"
+    "w": "Sb = 4W / (π·z·(d² − dc²)) = 28000 / (π × 4 × 511) = 4.36 N/mm²."
    },
    {
     "q": "A screw (dc = 33 mm, thread thickness at the core t = 3.5 mm) carries 10 kN with 4 threads engaged. The transverse shear stress in the screw is about:",
@@ -6880,8 +6739,7 @@ window.M37_ED2_CONTENT[2] = [
      "27.6 N/mm²"
     ],
     "a": 1,
-    "w": "τs = W / (π·dc·t·z) = 10000 / (π × 33 × 3.5 × 4) = 6.89 N/mm².",
-    "m": "السؤال بيسأل: برغي (dc = 33 mm، سمك السنة عند الـ core = 3.5 mm) بيشيل 10 kN وفيهو 4 سنون متعشّقة. الـ transverse shear stress كم تقريباً؟"
+    "w": "τs = W / (π·dc·t·z) = 10000 / (π × 33 × 3.5 × 4) = 6.89 N/mm²."
    },
    {
     "q": "The efficiency of a recirculating ball screw can be as high as:",
@@ -6892,8 +6750,7 @@ window.M37_ED2_CONTENT[2] = [
      "100%"
     ],
     "a": 2,
-    "w": "90% (مقابل 40% للبرغي العادي).",
-    "m": "السؤال بيسأل: كفاءة الـ recirculating ball screw ممكن توصل لكم؟"
+    "w": "الكفاءة بتوصل حوالي 90%، مقابل حوالي 40% للبرغي العادي."
    },
    {
     "q": "Which statement about recirculating ball screws is correct?",
@@ -6904,8 +6761,7 @@ window.M37_ED2_CONTENT[2] = [
      "They wear out faster than conventional screws."
     ],
     "a": 0,
-    "w": "احتكاكها قليل، فبتنهار وتحتاج فرامل.",
-    "m": "السؤال بيسأل: أي عبارة صحيحة عن الـ recirculating ball screws؟"
+    "w": "احتكاكها قليل، فبتنهار وتحتاج فرامل."
    },
    {
     "q": "A differential screw mechanism is used to obtain:",
@@ -6916,8 +6772,7 @@ window.M37_ED2_CONTENT[2] = [
      "High rotational speed"
     ],
     "a": 1,
-    "w": "الإزاحة في الدورة = الفرق بين الخطوتين (p1 − p2)، فبتطلع حركة صغيرة جداً ودقيقة.",
-    "m": "السؤال بيسأل: الـ differential screw بنستخدمو عشان نحصل على شنو؟"
+    "w": "الإزاحة في الدورة = الفرق بين الخطوتين (p1 − p2)، فبتطلع حركة صغيرة جداً ودقيقة."
    },
    {
     "q": "In a compound screw with pitches p1 and p2 of opposite hand, the net advance per revolution is:",
@@ -6928,8 +6783,7 @@ window.M37_ED2_CONTENT[2] = [
      "(p1 + p2) / 2"
     ],
     "a": 1,
-    "w": "اتجاه السنون متعاكس، فالحركتين بيتجمعوا والإزاحة = p1 + p2.",
-    "m": "السؤال بيسأل: في compound screw اتجاه سنونو متعاكس، الإزاحة الصافية في الدورة الواحدة كم؟"
+    "w": "اتجاه السنون متعاكس، فالحركتين بيتجمعوا والإزاحة = p1 + p2."
    },
    {
     "q": "Which of the following is an advantage of recirculating ball screws over conventional screws?",
@@ -6940,8 +6794,7 @@ window.M37_ED2_CONTENT[2] = [
      "Simple construction with no lubrication needed"
     ],
     "a": 2,
-    "w": "الكريات بتحوّل الانزلاق لتدحرج، فالاحتكاك قليل جداً والكفاءة بتوصل حوالي 90% وما في stick-slip.",
-    "m": "السؤال بيسأل: شنو ميزة الـ recirculating ball screw على البرغي العادي؟"
+    "w": "الكريات بتحوّل الانزلاق لتدحرج، فالاحتكاك قليل جداً والكفاءة بتوصل حوالي 90% وما في stick-slip."
    },
    {
     "q": "The main reason for using a thrust ball bearing at the collar instead of sliding contact is to:",
@@ -6952,8 +6805,7 @@ window.M37_ED2_CONTENT[2] = [
      "Prevent buckling of the screw"
     ],
     "a": 1,
-    "w": "الـ thrust ball bearing بيشيل معظم احتكاك الـ collar، فالعزم المطلوب بيقل والكفاءة بتزيد.",
-    "m": "السؤال بيسأل: ليه بنركب thrust ball bearing عند الـ collar بدل الانزلاق؟"
+    "w": "الـ thrust ball bearing بيشيل معظم احتكاك الـ collar، فالعزم المطلوب بيقل والكفاءة بتزيد."
    },
    {
     "q": "In designing the nut of a screw jack, the number of engaged threads z is determined from:",
@@ -6964,29 +6816,25 @@ window.M37_ED2_CONTENT[2] = [
      "Buckling limit"
     ],
     "a": 2,
-    "w": "بنحسب z من الضغط المسموح بين السنون: z = 4W / (π (d² − dc²) Sb)، عشان وجوه السنون ما تتكسر من الضغط.",
-    "m": "السؤال بيسأل: عدد السنون المتلامسة z في صامولة الجاك بنحسبو بناءً على شنو؟"
+    "w": "بنحسب z من الضغط المسموح بين السنون: z = 4W / (π (d² − dc²) Sb)، عشان وجوه السنون ما تتكسر من الضغط."
    },
    {
     "q": "A differential screw uses two threads of opposite hand on the same rod.",
     "tf": true,
     "a": false,
-    "w": "الـ differential اتجاه السنين فيهو واحد والخطوتين مختلفتين. السنين المتعاكسة دي الـ compound screw.",
-    "m": "السؤال بيقول: الـ differential screw بيستخدم سنين اتجاههم متعاكس على نفس العمود. صح ولا خطأ؟"
+    "w": "الـ differential اتجاه السنين فيهو واحد والخطوتين مختلفتين. السنين المتعاكسة دي الـ compound screw."
    },
    {
     "q": "Recirculating ball screws need a separate brake because they are not self-locking.",
     "tf": true,
     "a": true,
-    "w": "احتكاكها قليل جداً، فالحمل بينزل براهو (overhauling) ومحتاجين فرامل أو قفل.",
-    "m": "السؤال بيقول: الـ ball screws محتاجة فرامل منفصلة لأنها ما بتقفل ذاتياً. صح ولا خطأ؟"
+    "w": "احتكاكها قليل جداً، فالحمل بينزل براهو (overhauling) ومحتاجين فرامل أو قفل."
    },
    {
     "q": "In a screw jack, the body of the screw is subjected to combined compression and torsion.",
     "tf": true,
     "a": true,
-    "w": "الحمل بيدي ضغط محوري، وإدارة البرغي بتدي عزم لي، فالاتنين بيحصلوا مع بعض (combined stress).",
-    "m": "السؤال بيقول: في الجاك جسم البرغي بيتعرض لضغط ولي مع بعض. صح ولا خطأ؟"
+    "w": "الحمل بيدي ضغط محوري، وإدارة البرغي بتدي عزم لي، فالاتنين بيحصلوا مع بعض (combined stress)."
    },
    {
     "q": "Which application typically uses a recirculating ball screw because of its high precision and low wear?",
@@ -6997,15 +6845,13 @@ window.M37_ED2_CONTENT[2] = [
      "Manual C-clamp"
     ],
     "a": 1,
-    "w": "ماكينات الـ CNC محتاجة حركة دقيقة جداً وتآكل قليل، والـ ball screw بيدي كده. الملزمة والمشبك والجاك اليدوي ما محتاجين دقة زي دي.",
-    "m": "السؤال بيسأل: أي تطبيق غالباً بيستخدم recirculating ball screw عشان الدقة العالية والتآكل القليل؟"
+    "w": "ماكينات الـ CNC محتاجة حركة دقيقة جداً وتآكل قليل، والـ ball screw بيدي كده. الملزمة والمشبك والجاك اليدوي ما محتاجين دقة زي دي."
    },
    {
     "q": "The bearing pressure between the screw and nut threads is inversely proportional to the number of engaged threads.",
     "tf": true,
     "a": true,
-    "w": "Sb = 4W / (π z (d² − dc²))، يعني كل ما z زادت الحمل اتوزع والضغط قل.",
-    "m": "السؤال بيقول: ضغط التلامس بين سنون البرغي والصامولة عكسياً متناسب مع عدد السنون المتلامسة. صح ولا خطأ؟"
+    "w": "Sb = 4W / (π z (d² − dc²))، يعني كل ما z زادت الحمل اتوزع والضغط قل."
    }
   ]
  }
