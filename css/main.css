@@ -602,6 +602,7 @@ html,body{overflow-x:hidden}
 
 /* Lecture 2 / Lesson 1 story pilot. Do not apply to the other lesson cards. */
 .m37hub .hmt2-story{line-height:1.8}
+.m37hub .hmt2-story-note{margin:0 0 10px;padding:6px 10px;border:1px dashed var(--line);border-radius:7px;background:var(--bg);font-size:.86rem}
 .m37hub .hmt2-story-intro{background:var(--bg);border:1px solid var(--line);border-inline-start:4px solid var(--gold-bright);border-radius:10px;padding:13px 14px 7px}
 .m37hub .hmt2-story-intro h4,.m37hub .hmt2-story-idea h4{font-size:1.02rem;margin:0 0 6px;line-height:1.5}
 .m37hub .hmt2-story-idea{margin:17px 0;padding:0 0 13px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;box-shadow:none}
