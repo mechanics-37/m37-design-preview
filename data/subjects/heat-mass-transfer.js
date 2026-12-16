@@ -460,13 +460,13 @@ window.M37_SUBJECT_HEAT_MASS_TRANSFER = (function(){
     function checkpoint(title,body,opened){return '<details class="hmt2-story-stop"'+(opened?' open':'')+'><summary>'+format(title)+'</summary><div>'+body+'</div></details>';}
     function drawer(title,body){return '<details class="hmt2-l2-box hmt2-story-drawer"><summary>'+title+'</summary><div class="hmt2-l2-boxbody">'+body+'</div></details>';}
     function guide(rows,numbered){var tag=numbered?'ol':'ul';return '<'+tag+'>'+rows.map(function(pair){return '<li><strong>'+pair[0]+':</strong> '+format(pair[1])+'</li>';}).join('')+'</'+tag+'>';}
-    var content=s.concepts.map(function(block){return '<section class="hmt2-story-idea"><h4>'+block.title+'</h4>'+block.paras.map(function(p){return '<p>'+format(p)+'</p>';}).join('')+(block.figure?fig(block.figure):'')+checkpoint(block.mini.label,'<p>'+format(block.mini.answer)+'</p>',block.mini.open)+'</section>';}).join('');
+    var content=s.concepts.map(function(block){return '<section class="hmt2-story-idea"><h4>'+block.title+'</h4>'+block.paras.map(function(p){return '<p>'+format(p)+'</p>';}).join('')+(block.figure?[].concat(block.figure).map(fig).join(''):'')+checkpoint(block.mini.label,'<p>'+format(block.mini.answer)+'</p>',block.mini.open)+'</section>';}).join('');
     var take='<div class="hmt2-story-takeaway">'+checkpoint(s.takeaway.q,'<p>'+format(s.takeaway.a)+'</p>')+'</div>';
     var practice='<fieldset class="hmt2-story-practice"><legend>جرّبها في موقف جديد</legend><p>'+format(s.practice.q)+'</p><div>'+s.practice.options.map(function(pair,n){return '<button class="hmt2-story-choice" type="button" aria-pressed="false" data-choice="'+n+'">'+format(pair[0])+'</button>';}).join('')+'</div><p class="hmt2-story-feedback" aria-live="polite"></p></fieldset>';
     var reading=fig('storypredict')+'<p>'+format(s.read.q)+'</p>'+checkpoint('اكشف قراءة الرسم خطوة بخطوة','<ol>'+s.read.steps.map(function(step){return '<li>'+format(step)+'</li>';}).join('')+'</ol>');
     var done=isDone(loadP(),m,i,'read')?'<p class="note done-note">تمت القراءة ✓</p>':doneBtn(m,i,'read','علّم الدرس كمقروء');
-    return '<div class="hmt2-teaching hmt2-story" dir="rtl" lang="ar"><div class="hmt2-story-intro"><h4>خلّينا نبدأ من الفكرة</h4><p>'+format(s.intro)+'</p></div>'+content+take+practice+
-      '<h4 class="hmt2-story-review-head">راجع الفكرة بطريقتك</h4>'+drawer('القوانين وشروط استخدامها','<p><strong>ما في قوانين جديدة هنا.</strong> ركّز على مسار الحرارة والمائعين.</p>'+fig('storywall')+guide(s.rules,false))+
+    return '<div class="hmt2-teaching hmt2-story" dir="rtl" lang="ar">'+(s.note?'<p class="hmt2-story-note">'+format(s.note)+'</p>':'')+'<div class="hmt2-story-intro"><h4>خلّينا نبدأ من الفكرة</h4><p>'+format(s.intro)+'</p></div>'+content+take+practice+
+      '<h4 class="hmt2-story-review-head">راجع الفكرة بطريقتك</h4>'+drawer('القوانين وشروط استخدامها','<p><strong>ما في قوانين جديدة هنا.</strong> الفكرة اسمها نموذج الجدار الفاصل (<strong>Separating-wall model</strong>): ركّز على مسار الحرارة بين المائعين.</p>'+fig('storywall')+guide(s.rules,false))+
       drawer('جرّب قراءة الرسم',reading)+drawer('قبل ما تحل',guide(s.before,true))+
       drawer('استرجاع سريع · سؤالين',s.recall.map(function(pair){return checkpoint(pair[0],'<p>'+format(pair[1])+'</p>');}).join(''))+done+'</div>';
   }
