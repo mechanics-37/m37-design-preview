@@ -386,14 +386,14 @@ window.M37_HMT2_CONTENT[1] = [
     "w": "بعلاقة روزينو الفيض ≈ 7.21×10⁴ W/m²، نضربه في مساحة القاع π(0.3)²/4 ≈ 0.0707 m² فتطلع القدرة ≈ 5.1 kW."
    },
    {
-    "q": "In the same pan as above, the rate of evaporation of water is closest to:",
+    "q": "A pan delivers 5097 W to boiling water at 1 atm (h_fg = 2257 kJ/kg). The rate of evaporation is closest to:",
     "o": [
      "0.23 g/s",
      "2.26 g/s",
      "22.6 g/s"
     ],
     "a": 1,
-    "w": "معدل التبخر = القدرة على حرارة التبخير: 5097 / 2257×10³ ≈ 2.26×10⁻³ kg/s يعني حوالي 2.26 جرام في الثانية."
+    "w": "معدل التبخر = القدرة على حرارة التبخير: 5097 / (2257×10³) ≈ 2.26×10⁻³ kg/s يعني حوالي 2.26 جرام في الثانية."
    },
    {
     "q": "The critical heat flux in nucleate pool boiling was determined theoretically by:",
@@ -517,7 +517,7 @@ window.M37_HMT2_CONTENT[1] = [
     "w": "فرق 250 درجة أكبر بكثير من 30، يعني غليان فيلمي، وبعلاقة الغليان الفيلمي الفيض ≈ 5.93×10⁴ W/m² والإشعاع مهمل هنا."
    },
    {
-    "q": "The rate of heat transfer from the same 5-mm copper element per unit length (radiation negligible) is closest to:",
+    "q": "A 5-mm-diameter copper element has a film-boiling heat flux of 5.96×10⁴ W/m². With radiation negligible, the heat transfer rate per metre of element is closest to:",
     "o": [
      "93.6 W",
      "936 W",
@@ -813,7 +813,7 @@ window.M37_HMT2_CONTENT[1] = [
     "w": "الموجات بتزيد انتقال الحرارة بحوالي 20% في المتوسط وممكن تتجاوز 50%."
    },
    {
-    "q": "For the plate in the quiz question above (steam at 1 atm, 2 m × 3 m, 80°C, h = 5850 W/m²·°C), the rate of heat transfer by condensation is closest to:",
+    "q": "Saturated steam at 100°C condenses on one face of a 2 m × 3 m plate held at 80°C. The average coefficient is 5850 W/m²·°C. The heat transfer rate is closest to:",
     "o": [
      "7.02×10⁴ W",
      "7.02×10⁵ W",
@@ -823,7 +823,7 @@ window.M37_HMT2_CONTENT[1] = [
     "w": "Q = h A (T_sat − T_s) = 5850 × (2×3) × 20 = 7.02×10⁵ واط."
    },
    {
-    "q": "The rate at which condensate drips off the bottom of that plate is closest to:",
+    "q": "Steam condenses on a plate at a heat transfer rate of 702 kW. With the modified latent heat h*_fg = 2314 kJ/kg, the condensate mass flow rate is closest to:",
     "o": [
      "0.0303 kg/s",
      "0.303 kg/s",
@@ -843,7 +843,7 @@ window.M37_HMT2_CONTENT[1] = [
     "w": "Re = 4×0.0075/(0.5×0.30×10⁻³) = 0.03/0.00015 = 200، بين 30 و1800 يعني صفائحي-موجي."
    },
    {
-    "q": "If the same plate had condensate leaving at only 0.0011 kg/s, the flow would be:",
+    "q": "Condensate (μ_l = 0.30×10⁻³ kg/m·s) leaves a vertical plate of width 0.5 m at 0.0011 kg/s. The Reynolds number and flow regime are:",
     "o": [
      "Re ≈ 29, laminar (wave-free).",
      "Re ≈ 200, wavy-laminar.",
@@ -890,7 +890,7 @@ window.M37_HMT2_CONTENT[1] = [
     "w": "في الصفيحة المائلة بنستبدل g بـ g cosθ، فالمعامل بيضرب في (cosθ)^0.25."
    },
    {
-    "q": "The vertical plate of the previous lesson (h_vert = 5850 W/m²·°C) is tilted 30° from the vertical. The heat transfer coefficient becomes closest to:",
+    "q": "A plate with a vertical film-condensation coefficient of 5850 W/m²·°C is tilted 30° from the vertical. Its new heat transfer coefficient is closest to:",
     "o": [
      "5643 W/m²·°C",
      "5066 W/m²·°C",
@@ -942,7 +942,7 @@ window.M37_HMT2_CONTENT[1] = [
     "w": "h = 9294 / 3^0.25 = 9294/1.316 ≈ 7062 W/m²·°C."
    },
    {
-    "q": "The total rate of heat transfer for that 12-tube bank (D = 3 cm, ΔT = 10°C) per metre of tube length is closest to:",
+    "q": "For a bank of 12 horizontal tubes (D = 3 cm, ΔT = 10°C, average h = 7062 W/m²·°C), the total heat transfer rate per metre of tube length is closest to:",
     "o": [
      "7.99 kW",
      "79.9 kW",
