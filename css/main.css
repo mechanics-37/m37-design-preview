@@ -493,3 +493,11 @@ html,body{overflow-x:hidden}
 .m37hub .tr-qopt-mono{direction:ltr;text-align:left;font-family:Consolas,'Courier New',monospace}
 .m37hub .tr-icode{font-family:Consolas,'Courier New',monospace;background:var(--gold-tint);border-radius:4px;padding:1px 6px;direction:ltr;unicode-bidi:isolate}
 .m37hub .tr-tag-due{background:var(--warn-soft);border-color:var(--gold-tint-2);color:var(--warn)}
+
+/* Keep all Heat II navigation links visible on narrow screens. */
+@media (max-width:1020px){
+  .m37hub .topnav:has(> a[href="#/heat-mass-transfer"]){
+    flex-wrap:wrap;
+    overflow:visible;
+  }
+}
