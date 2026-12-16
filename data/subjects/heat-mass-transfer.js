@@ -21,7 +21,8 @@ window.M37_SUBJECT_HEAT_MASS_TRANSFER = (function(){
      lessons:[{en:"Velocity, Thermal and Concentration Boundary Layers",ar:"طبقات الحدود: السرعة والحرارة والتركيز"},{en:"Physical Significance of the Dimensionless Parameters",ar:"المعنى الفيزيائي للأعداد اللابُعدية"},{en:"The Heat and Mass Transfer Analogy",ar:"التشابه بين انتقال الحرارة والكتلة"},{en:"Evaporative Cooling",ar:"التبريد التبخيري"},{en:"Mass Convection Relations",ar:"علاقات انتقال الكتلة بالحمل"}]}
   ];
   /* Module contract: verify outline headings in source order, including diagrams. A content file owns exp/quiz/extra and optional extension per lesson; practice questions carry concept/calculation kind tags. Bump the timed blueprint revision if its stable IDs or draw rules change. Keep existing progress keys, indexes, legacy scores and route URLs. */
-  var LESSON_INDEX = ['الغليان والتبخر','منحنى الغليان الحر','علاقات الغليان الحر','الغليان الجبري','التكثيف الفيلمي على صفيحة رأسية','أشكال أخرى والتكثيف بالقطرات'];
+  var LESSON_INDEX = ['Boiling vs. Evaporation','The Pool Boiling Curve','Pool Boiling Correlations','Flow Boiling','Vertical Plate Film Condensation','Other Geometries and Dropwise Condensation'];
+  var LESSON_INDEX_AR = ['الغليان والتبخر','منحنى الغليان الحر','علاقات الغليان الحر','الغليان الجبري','التكثيف الفيلمي على صفيحة رأسية','أشكال أخرى والتكثيف بالقطرات'];
   var ROOT = '#/heat-mass-transfer';
   function moduleHref(m){ return ROOT + '/module/' + m.id; }
   function lessonHref(m, i){ return moduleHref(m) + '/lesson/' + (i + 1); }
@@ -29,8 +30,10 @@ window.M37_SUBJECT_HEAT_MASS_TRANSFER = (function(){
   function focusRoute(id){
     var hash = location.hash;
     requestAnimationFrame(function(){
+      if (location.hash !== hash) return;
+      if (!id){ window.scrollTo({top:0, behavior:'instant'}); return; }
       var el = document.getElementById(id);
-      if (location.hash === hash && el) focusBelowHeader(el);
+      if (el) focusBelowHeader(el);
     });
   }
   var LEGACY_REV = 'lecture1-rewrite-1';
@@ -351,23 +354,22 @@ window.M37_SUBJECT_HEAT_MASS_TRANSFER = (function(){
       if (st.i + 1 < st.qs.length){ st.i++; runQuestion(box, st); } else runFinish(box, st);
     }
   });
-  function ARL(t){ return '<div class="ar-sub" dir="rtl" lang="ar">' + esc(t) + '</div>'; }
   function byId(id){ return MODS.filter(function(m){ return m.id === id; })[0]; }
   function dashboard(){
     var cards = MODS.map(function(m){
       var ready = hasContent(m);
-      return '<li><a class="card hmt2-lecture-card' + (ready ? ' hmt2-active' : '') + '" href="' + moduleHref(m) + '">' +
+      return '<li><a class="card hmt2-lecture-card' + (ready ? ' hmt2-active' : '') + '" dir="ltr" href="' + moduleHref(m) + '">' +
         '<div class="hmt2-map-label">' + (ready ? '<span class="hmt2-cta">ابدأ المحاضرة ' + arNum(m.id) + '</span>' : '<span>المحاضرة ' + arNum(m.id) + '</span>' + SOON) + '</div>' +
-        '<h3>' + esc(m.arTitle) + '</h3><span class="hmt2-card-en" lang="en" dir="ltr">' + esc(m.title) + '</span>' +
-        (ready ? '' : '<span class="hmt2-outline-cta">محاور المحاضرة <span aria-hidden="true">‹</span></span>') + '</a></li>';
+        '<h3 lang="en">' + esc(m.title) + '</h3><span class="hmt2-card-ar" dir="rtl">' + esc(m.arTitle) + '</span>' +
+        (ready ? '' : '<span class="hmt2-outline-cta" dir="rtl">محاور المحاضرة <span aria-hidden="true">‹</span></span>') + '</a></li>';
     }).join('');
     var p = loadP(), ov = overallPct(p);
     var rows = MODS.map(function(m){
       var pc = modulePct(m, p);
       return '<div class="progress-row"><span class="lbl">' + arNum(m.id) + '. ' + esc(m.arTitle) + '</span><span class="p-bar" aria-hidden="true"><div style="width:' + pc + '%"></div></span><span class="pct" dir="ltr">' + pc + '%</span></div>';
     }).join('');
-    return '<div class="hmt2-structure" dir="rtl" lang="ar"><div class="intro hmt2-course-intro"><h1><span class="tick"></span>انتقال الحرارة والكتلة ٢</h1>' +
-      '<p class="sub" lang="en" dir="ltr">Heat and Mass Transfer II</p></div>' +
+    return '<div class="hmt2-structure" dir="rtl" lang="ar"><div class="intro hmt2-course-intro"><h1 lang="en" dir="ltr"><span class="tick"></span>Heat and Mass Transfer II</h1>' +
+      '<p class="sub" dir="rtl">انتقال الحرارة والكتلة ٢</p></div>' +
       '<ol class="hmt2-map" aria-label="المحاضرات بالترتيب">' + cards + '</ol>' +
       '<section class="hmt2-course-progress"><h2 id="hmt2-course-progress">تقدّمك في المادة</h2>' +
       '<div class="progress-row hmt2-overall"><span class="lbl"><strong>التقدّم الكلي</strong></span><span class="p-bar" aria-hidden="true"><div style="width:' + ov + '%"></div></span><span class="pct" dir="ltr">' + ov + '%</span></div>' +
@@ -388,16 +390,16 @@ window.M37_SUBJECT_HEAT_MASS_TRANSFER = (function(){
     if (!c || !l || !setQuestions(c, part).length) return null;
     var label = labels[part];
     return '<nav class="back hmt2-back" dir="rtl" lang="ar"><a href="' + lessonHref(m, i) + '">→ رجوع للدرس ' + arNum(i + 1) + '</a></nav>' +
-      '<section><h2>' + label + '</h2>' + ARL(l.ar) +
-      '<p class="note">Lesson ' + (i + 1) + ' · Module ' + m.id + ': ' + esc(m.title) + '</p>' + runIntro(m, i, part) + '</section>';
+      '<section class="hmt2-guided"><h2 lang="en">' + esc(l.en) + '</h2><p class="hmt2-title-ar" dir="rtl" lang="ar">' + esc(l.ar) + '</p>' +
+      '<h3 dir="rtl" lang="ar">' + label + '</h3>' + runIntro(m, i, part) + '</section>';
   }
   function moduleView(m){
     var back = '<nav class="back hmt2-back" dir="rtl" lang="ar"><a href="' + ROOT + '">→ كل المحاضرات</a></nav>';
-    var title = '<h2 dir="rtl" lang="ar">المحاضرة ' + arNum(m.id) + ': ' + esc(m.arTitle) + '</h2><p class="hmt2-module-en" lang="en">' + esc(m.title) + '</p>';
+    var title = '<h2 dir="ltr" lang="en">' + esc(m.lecture + ': ' + m.title) + '</h2><p class="hmt2-title-ar" dir="rtl" lang="ar">' + esc(m.arTitle) + '</p>';
     if (!hasContent(m)){
       return back + '<section class="hmt2-outline" dir="rtl" lang="ar">' + title +
         '<div class="hmt2-outline-head"><h3>محاور المحاضرة</h3>' + SOON + '</div>' +
-        '<ol>' + m.lessons.map(function(l){ return '<li><strong>' + esc(l.ar) + '</strong><span lang="en" dir="ltr">' + esc(l.en) + '</span></li>'; }).join('') + '</ol></section>';
+        '<ol dir="ltr">' + m.lessons.map(function(l){ return '<li><strong lang="en">' + esc(l.en) + '</strong><span dir="rtl">' + esc(l.ar) + '</span></li>'; }).join('') + '</ol></section>';
     }
     var pp = loadP(), bank = examBank(m), pc = modulePct(m, pp);
     var lessons = m.lessons.map(function(l, i){
@@ -417,10 +419,10 @@ window.M37_SUBJECT_HEAT_MASS_TRANSFER = (function(){
         }).join('') + '</div></details>';
       }
       var tick = c ? '<span dir="ltr" data-lb="' + i + '" class="badge ' + (badge.ok ? 'ready' : 'wait') + '">' + (badge.ok ? '✓ ' : '') + badge.text + '</span>' : '';
-      return '<section class="hmt2-lesson"><h3 id="hmt2-lesson-' + (i + 1) + '" class="hmt2-lesson-head" dir="rtl" lang="ar"><span>' + arNum(i + 1) + '. ' + esc(l.ar) + '</span>' + tick + '</h3><p class="hmt2-lesson-en" lang="en">' + esc(l.en) + '</p>' + rows + '</section>';
+      return '<section class="hmt2-lesson"><h3 id="hmt2-lesson-' + (i + 1) + '" class="hmt2-lesson-head" lang="en"><span>' + (i + 1) + '. ' + esc(l.en) + '</span>' + tick + '</h3><p class="hmt2-title-ar" dir="rtl" lang="ar">' + esc(l.ar) + '</p>' + rows + '</section>';
     }).join('');
     var index = '<nav class="hmt2-index" dir="rtl" lang="ar" aria-label="فهرس الدروس"><h3>فهرس الدروس</h3><ol>' +
-      m.lessons.map(function(l, i){ return '<li><a href="' + lessonHref(m, i) + '"><b aria-hidden="true">' + arNum(i + 1) + '</b><span>' + esc(m.id === 1 ? LESSON_INDEX[i] : l.ar) + '</span></a></li>'; }).join('') +
+      m.lessons.map(function(l, i){ return '<li><a dir="ltr" href="' + lessonHref(m, i) + '"><b aria-hidden="true">' + (i + 1) + '</b><span><strong lang="en">' + esc(m.id === 1 ? LESSON_INDEX[i] : l.en) + '</strong><small dir="rtl">' + esc(m.id === 1 ? LESSON_INDEX_AR[i] : l.ar) + '</small></span></a></li>'; }).join('') +
       '</ol>' + (bank ? '<a class="hmt2-sample-shortcut" href="' + moduleHref(m) + '/sample">↓ عيّنة التدريب المؤقت</a>' : '') + '</nav>';
     var sample = '';
     if (bank){
@@ -443,14 +445,15 @@ window.M37_SUBJECT_HEAT_MASS_TRANSFER = (function(){
       { id: "modules",   title: "المحاضرات",   type: "modules" }
     ],
     progress: function(){ return MODS.some(hasContent) ? overallPct(loadP()) : null; },
-    modules: MODS.map(function(m){ return {id: m.id, title: m.title, navLabel: arNum(m.id) + ". " + m.arTitle}; }),
+    modules: MODS.map(function(m){ return {id: m.id, title: m.title}; }),
     render: function(parts){
       if (!parts.length) return {html: dashboard(), title: 'Heat and Mass Transfer II'};
       if (parts[0] === 'module' && parts[1]){
         var m = byId(parseInt(parts[1], 10));
         if (m){
           if (hasContent(m) && parts[2] === 'lesson' && /^[1-9][0-9]*$/.test(parts[3]) && +parts[3] <= m.lessons.length) focusRoute('hmt2-lesson-' + parts[3]);
-          if (hasContent(m) && parts[2] === 'sample') focusRoute('hmt2-sample');
+          else if (hasContent(m) && parts[2] === 'sample') focusRoute('hmt2-sample');
+          else focusRoute();
           return {html: moduleView(m), title: 'Module ' + m.id + ': ' + m.title};
         }
       }
