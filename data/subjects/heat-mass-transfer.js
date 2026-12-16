@@ -23,7 +23,10 @@ window.M37_SUBJECT_HEAT_MASS_TRANSFER = (function(){
      arTitle:"انتقال الكتلة بالحمل",
      lessons:[{en:"Velocity, Thermal and Concentration Boundary Layers",ar:"طبقات الحدود: السرعة والحرارة والتركيز",cv:"طبقة التركيز الحدودية وتشابهها مع الحرارية في الجريان الداخلي والخارجي."},{en:"Dimensionless Parameters and Their Physical Significance",ar:"الأرقام اللامعيارية ومعناها الفيزيائي",cv:"أرقام Schmidt وLewis وSherwood ودلالاتها."},{en:"The Heat and Mass Transfer Analogy",ar:"تشابه انتقال الحرارة والكتلة",cv:"تشابه رينولدز وتشيلتون-كولبرن."},{en:"Evaporative Cooling",ar:"التبريد التبخيري",cv:"انتقال الحرارة والكتلة معاً، وتطبيقات التكييف."},{en:"Mass Convection Relations",ar:"علاقات الحمل الكتلي",cv:"علاقات الحمل الجبري للجريان الخارجي والداخلي."}]}
   ];
-  var SLOTS = ["Detailed explanation","Guided practice","Further guided practice"];
+  var SLOTS = ["Detailed explanation","أسئلة الفهم","المسائل الحسابية"];
+  var LEGACY_REV = 'lecture1-rewrite-1';
+  var labels = {concept:'أسئلة الفهم', calculation:'المسائل الحسابية', quiz:'Original guided set', extra:'Original further guided set'};
+  function countText(n){ return n + (n === 1 ? ' question' : ' questions'); }
   var SOON = '<span class="soon-note" dir="rtl" lang="ar">قريباً</span>';
   var NOTE = '<p class="note" dir="rtl" lang="ar">خارج الفاينل حسب المنهج</p>';
   var PKEY = 'm37:hmt2:progress';
@@ -35,18 +38,44 @@ window.M37_SUBJECT_HEAT_MASS_TRANSFER = (function(){
   var AKEY = 'm37:hmt2:attempt';
   function blueprint(m){ return (window.M37_HMT2_BLUEPRINT || {})[m.id]; }
   function revision(m){ var b = blueprint(m); return b ? b.revision : 'unversioned'; }
-  function currentKey(m, key){ return key + ':' + revision(m); }
+  function currentKey(m, key){ return key + ':' + (/(?:quiz|extra)$/.test(key) ? LEGACY_REV : revision(m)); }
+  function previousTimed(m, p){
+    var old = [p['E' + m.id], p['E' + m.id + ':' + LEGACY_REV]].filter(function(x){ return x != null; });
+    return old.length ? Math.max.apply(null, old) : null;
+  }
+  function setQuestions(c, part){
+    if (!c) return [];
+    if (part === 'quiz' || part === 'extra') return c[part];
+    if (part !== 'concept' && part !== 'calculation') return [];
+    return c.quiz.concat(c.extra, c.extension || []).filter(function(q){ return q.kind === part; });
+  }
+  function sections(m, i){
+    var c = cont(m, i);
+    return ['read'].concat(['concept','calculation'].filter(function(p){ return setQuestions(c, p).length; }));
+  }
+  function figure(q){
+    var svg = q.figure && (window.M37_HMT2_FIGURES || {})[q.figure];
+    return svg ? '<figure class="hmt2-figure" style="margin:12px 0;background:#fff;border:1px solid #b8c7cf;border-radius:6px"><div style="width:100%;line-height:0">' + svg + '</div><figcaption style="font-size:.82rem;padding:6px;color:#263645">Illustrative chart for this question</figcaption></figure>' : '';
+  }
+  function lessonBadge(m, p, i){
+    var parts = sections(m, i), n = parts.filter(function(k){ return isDone(p, m, i, k); }).length;
+    return {ok: n===parts.length, text: n + '/' + parts.length};
+  }
   function scoreBadge(m, key, p){
     var newer = p[currentKey(m, key)], old = p[key], picked = newer || old;
     return picked ? '<span class="badge ready">' + (newer ? 'Best ' : 'Earlier bank: ') + picked.score + '/' + picked.total + '</span>' : '';
   }
   function modulePct(m, p){
-    var total = m.lessons.length * PARTS.length + 1, done = 0;
     if (!hasContent(m)) return 0;
-    m.lessons.forEach(function(l, i){ PARTS.forEach(function(k){ if (isDone(p, m, i, k)) done++; }); });
-    var best = Math.max(p['E' + m.id] || 0, p[currentKey(m, 'E' + m.id)] || 0);
-    done += Math.max(0, Math.min(100, best)) / 100;
-    return Math.round(done / total * 100);
+    var total = 1, done = 0, older = 0, prior = previousTimed(m, p) || 0;
+    m.lessons.forEach(function(l, i){
+      var parts = sections(m, i); total += parts.length;
+      parts.forEach(function(k){ if (isDone(p, m, i, k)) done++; });
+      PARTS.forEach(function(k){ if (isDone(p, m, i, k)) older++; });
+    });
+    done += Math.max(0, Math.min(100, p[currentKey(m, 'E' + m.id)] || 0)) / 100;
+    older += Math.max(0, Math.min(100, prior)) / 100;
+    return Math.max(Math.round(done / total * 100), Math.round(older / (m.lessons.length * PARTS.length + 1) * 100));
   }
   /* every module counts: a module with no content is 0%, so the course reaches 100% only when all are done */
   function overallPct(p){
@@ -59,12 +88,12 @@ window.M37_SUBJECT_HEAT_MASS_TRANSFER = (function(){
   }
   function norm(x){
     return x.tf ? {id: x.id, q: x.q, o: ['True', 'False'], a: x.a ? 0 : 1, w: x.w, tf: true}
-                : {id: x.id, q: x.q, o: x.o, a: x.a, w: x.w};
+                : {id: x.id, q: x.q, o: x.o, a: x.a, w: x.w, figure: x.figure, kind: x.kind};
   }
   function pool(m){
     var out = [];
     (window.M37_HMT2_CONTENT[m.id] || []).forEach(function(L, i){
-      L.quiz.concat(L.extra).forEach(function(x){ var n = norm(x); n.lesson = i; out.push(n); });
+      L.quiz.concat(L.extra, L.extension || []).forEach(function(x){ var n = norm(x); n.lesson = i; out.push(n); });
     });
     return out;
   }
@@ -79,9 +108,9 @@ window.M37_SUBJECT_HEAT_MASS_TRANSFER = (function(){
     if (bar){ var pc = modulePct(m, p); bar.firstChild.style.width = pc + '%'; document.getElementById('hmt2-modpct').textContent = pc + '%'; }
     document.querySelectorAll('[data-lb]').forEach(function(el){
       var i = parseInt(el.getAttribute('data-lb'), 10);
-      var nd = PARTS.filter(function(k){ return isDone(p, m, i, k); }).length;
-      el.textContent = (nd === 3 ? '✓ ' : '') + nd + '/3';
-      el.className = 'badge ' + (nd === 3 ? 'ready' : 'wait');
+      var badge = lessonBadge(m, p, i);
+      el.textContent = (badge.ok ? '✓ ' : '') + badge.text;
+      el.className = 'badge ' + (badge.ok ? 'ready' : 'wait');
     });
   }
   function expl(q){ return '<div class="ar hmt2-explanation" dir="rtl" lang="ar">' + q.w + '</div>'; }
@@ -91,15 +120,15 @@ window.M37_SUBJECT_HEAT_MASS_TRANSFER = (function(){
       var mark = j === q.a ? ' <strong style="color:var(--ok)">✓ correct</strong>' : (j === yours ? ' <strong style="color:var(--bad)">✗ your answer</strong>' : '');
       return '<div style="margin-inline-start:14px">' + esc(o) + mark + '</div>';
     }).join('');
-    return '<div class="item"><strong>' + (ok ? '✓' : '✗') + ' ' + (pos + 1) + '. ' + esc(q.q) + '</strong>' + opts +
+    return '<div class="item"><strong>' + (ok ? '✓' : '✗') + ' ' + (pos + 1) + '. ' + esc(q.q) + '</strong>' + figure(q) + opts +
       (yours == null ? '<div style="margin-inline-start:14px;color:var(--warn)">— not answered</div>' : '') +
       expl(q) + '</div>';
   }
   /* ----- lesson practice: worked reasoning immediately after a committed answer ----- */
   function runIntro(m, i, part){
-    var c = cont(m, i), n = c[part].length, p = loadP(), key = 'S' + m.id + '-' + i + '-' + part;
+    var c = cont(m, i), n = setQuestions(c, part).length, p = loadP(), key = 'S' + m.id + '-' + i + '-' + part;
     return '<div class="hmt2-run" data-m="' + m.id + '" data-l="' + i + '" data-part="' + part + '">' +
-      '<p class="note">' + n + ' questions · untimed · worked solution after each answer · use the lesson relations and a calculator ' + scoreBadge(m, key, p) + '</p>' +
+      '<p class="note">' + countText(n) + ' · four options each · untimed · worked solution after each answer' + (part === 'calculation' ? ' · have your lecture formulas and a calculator ready' : '') + ' ' + scoreBadge(m, key, p) + '</p>' +
       '<button class="btn hmt2-start" type="button">' + (p[currentKey(m, key)] ? 'Practice again' : 'Start') + '</button></div>';
   }
   function focusBelowHeader(el){
@@ -115,7 +144,7 @@ window.M37_SUBJECT_HEAT_MASS_TRANSFER = (function(){
     box.innerHTML = '<div class="q-progress">Question ' + (st.i + 1) + ' of ' + st.qs.length + '</div>' +
       '<div class="p-bar" style="margin-bottom:12px"><div style="width:' + (st.i / st.qs.length * 100) + '%"></div></div>' +
       (q.tf ? '<div class="cat-tag">True or False</div>' : '') +
-      '<div class="q-question" style="font-size:1rem">' + esc(q.q) + '</div><div class="hmt2-opts">' +
+      '<div class="q-question" style="font-size:1rem">' + esc(q.q) + '</div>' + figure(q) + '<div class="hmt2-opts">' +
       order.map(function(j){ return '<button class="q-opt" type="button" data-orig="' + j + '">' + esc(q.o[j]) + '</button>'; }).join('') +
       '</div><div class="hmt2-foot"></div>';
     focusBelowHeader(box.querySelector('.q-progress'));
@@ -163,7 +192,7 @@ window.M37_SUBJECT_HEAT_MASS_TRANSFER = (function(){
     var back = '<nav class="back"><a href="#/heat-mass-transfer/module/' + m.id + '">← Module ' + m.id + '</a></nav>', bank = examBank(m);
     if (!bank) return back + '<section><h2>Timed Module Practice</h2><p class="note">Coming soon.</p></section>';
     return back + '<section class="fq-sec"><h2>Timed Module Practice: Module ' + m.id + '</h2>' +
-      '<div class="q-banner">' + bank.meta.groups.length + ' questions across all six lessons · ' + bank.meta.minutes + ' minutes. Have your lecture formulas and a calculator ready. You can revisit answers before submitting. No marks, correct choices or worked solutions are shown until you submit or time runs out.</div>' +
+      '<div class="q-banner">' + bank.meta.groups.length + ' questions sampled across six lessons (9 concept and 9 calculation/quantitative). This is not the whole bank. ' + bank.meta.minutes + ' minutes. Have your lecture formulas and a calculator ready. You can revisit answers before submitting. No marks, correct choices or worked solutions are shown until you submit or time runs out.</div>' +
       '<div class="qstrip" id="qstrip" aria-label="Question navigator" style="display:none"></div><div id="fq-body"></div>' +
       '<div class="fq-bar" style="display:none"><span class="timer" id="timer"></span><span id="answered-count" style="color:var(--muted);font-size:.9rem"></span>' +
       '<button class="btn" id="fq-submit" type="button" style="margin-inline-start:auto">Submit practice</button></div></section>';
@@ -190,7 +219,7 @@ window.M37_SUBJECT_HEAT_MASS_TRANSFER = (function(){
     body.innerHTML = attempt.order.map(function(qi, pos){
       var q = bank.byId[qi];
       return '<div class="fq-q" id="eq' + pos + '" style="border-top:1px solid var(--line);padding:12px 0"><fieldset><legend>' + (pos + 1) + '. ' + esc(q.q) +
-        '<button class="flag-btn" type="button" data-pos="' + pos + '">⚑ review later</button></legend>' +
+        '<button class="flag-btn" type="button" data-pos="' + pos + '">⚑ review later</button></legend>' + figure(q) +
         attempt.optOrder[qi].map(function(j){ return '<label style="display:block;margin-bottom:4px;cursor:pointer"><input type="radio" name="eq' + pos + '" value="' + j + '"> ' + esc(q.o[j]) + '</label>'; }).join('') +
         '</fieldset></div>';
     }).join('');
@@ -277,7 +306,7 @@ window.M37_SUBJECT_HEAT_MASS_TRANSFER = (function(){
     var st = runs.get(box);
     if (t.closest('.hmt2-start')){
       var mm = parseInt(box.getAttribute('data-m'), 10), l = parseInt(box.getAttribute('data-l'), 10), part = box.getAttribute('data-part');
-      var qs = shuf(cont(byId(mm), l)[part].map(norm));
+      var qs = shuf(setQuestions(cont(byId(mm), l), part).map(norm));
       st = {m: mm, l: l, part: part, qs: qs, i: 0, score: 0, wrong: [], retry: false, log: []};
       runs.set(box, st); runQuestion(box, st); return;
     }
@@ -325,7 +354,7 @@ window.M37_SUBJECT_HEAT_MASS_TRANSFER = (function(){
       '<p class="sub">' + MODS.length + ' lectures · content is added one lecture at a time</p></div>' +
       '<section><h2>Course Progress Tracker</h2>' +
       '<div class="progress-row"><span class="lbl"><strong>Overall</strong></span><span class="p-bar"><div style="width:' + ov + '%"></div></span><span class="pct">' + ov + '%</span></div>' +
-      rows + '<p class="note">Progress is saved on this device: for each lesson, reading the explanation and finishing both guided sets, plus timed module practice. Every module counts, so the course reaches 100% only when all four are done.</p></section>' +
+      rows + '<p class="note">Progress is saved on this device: for each lesson, reading the explanation and finishing the available practice sections, plus timed module practice. Earlier completed progress is preserved. Every module counts, so the course reaches 100% only when all four are done.</p></section>' +
       '<div class="grid">' + cards + '</div>';
   }
   function cont(m, i){ var c = window.M37_HMT2_CONTENT && window.M37_HMT2_CONTENT[m.id]; return c ? c[i] : null; }
@@ -336,12 +365,12 @@ window.M37_SUBJECT_HEAT_MASS_TRANSFER = (function(){
   function pLink(m, i, part, label, n){
     var p = loadP(), key = 'S' + m.id + '-' + i + '-' + part;
     return '<a class="fq-plink" href="#/heat-mass-transfer/practice/' + m.id + '/' + i + '/' + part + '"><span class="lbl">' + label + '</span>' +
-      '<span class="fq-meta">' + scoreBadge(m, key, p) + '<span class="badge ready">' + n + ' questions</span><span class="fq-go" aria-hidden="true">›</span></span></a>';
+      '<span class="fq-meta">' + scoreBadge(m, key, p) + '<span class="badge ready">' + countText(n) + '</span><span class="fq-go" aria-hidden="true">›</span></span></a>';
   }
   function practiceView(m, i, part){
     var c = cont(m, i), l = m.lessons[i];
-    if (!c || !l || (part !== 'quiz' && part !== 'extra')) return null;
-    var label = part === 'quiz' ? 'Guided practice' : 'Further guided practice';
+    if (!c || !l || !setQuestions(c, part).length) return null;
+    var label = labels[part];
     return '<nav class="back"><a href="#/heat-mass-transfer/module/' + m.id + '">← Lesson ' + (i + 1) + ': ' + esc(l.en) + '</a></nav>' +
       '<section><h2>' + label + '</h2>' + ARL(l.ar) +
       '<p class="note">Lesson ' + (i + 1) + ' · Module ' + m.id + ': ' + esc(m.title) + '</p>' + runIntro(m, i, part) + '</section>';
@@ -349,14 +378,22 @@ window.M37_SUBJECT_HEAT_MASS_TRANSFER = (function(){
   function moduleView(m){
     var lessons = m.lessons.map(function(l, i){
       var c = cont(m, i);
-      var rows = SLOTS.map(function(s, k){
-        if (c && k === 0) return slot(s, '', '<ul class="exp" dir="rtl" lang="ar">' + c.exp.map(function(t){ return '<li>' + t + '</li>'; }).join('') + '</ul>' + doneBtn(m, i, 'read', 'Mark explanation as read'));
-        if (c && k === 1) return pLink(m, i, 'quiz', s, c.quiz.length);
-        if (c && k === 2) return pLink(m, i, 'extra', s, c.extra.length);
-        return '<div class="progress-row"><span class="lbl">' + s + '</span>' + SOON + '</div>';
-      }).join('');
-      var pp = loadP(), nd = PARTS.filter(function(k){ return isDone(pp, m, i, k); }).length;
-      var tick = c ? ' <span data-lb="' + i + '" class="badge ' + (nd === 3 ? 'ready' : 'wait') + '" style="vertical-align:middle">' + (nd === 3 ? '✓ ' : '') + nd + '/3</span>' : '';
+      var pp = loadP(), badge = lessonBadge(m, pp, i), rows;
+      if (c){
+        rows = slot(SLOTS[0], '', '<ul class="exp" dir="rtl" lang="ar">' + c.exp.map(function(t){ return '<li>' + t + '</li>'; }).join('') + '</ul>' + doneBtn(m, i, 'read', 'Mark explanation as read'));
+        ['concept','calculation'].forEach(function(part){
+          var n = setQuestions(c, part).length;
+          if (n) rows += pLink(m, i, part, '<span dir="rtl" lang="ar">' + labels[part] + '</span>', n);
+        });
+        var earlier = ['quiz','extra'].filter(function(part){
+          var k = 'S' + m.id + '-' + i + '-' + part;
+          return isDone(pp, m, i, part) || pp[k] || pp[currentKey(m,k)];
+        });
+        if (earlier.length) rows += '<details class="slot"><summary>Earlier practice results</summary><div class="slot-body">' + earlier.map(function(part){
+          return pLink(m, i, part, labels[part], setQuestions(c, part).length);
+        }).join('') + '</div></details>';
+      } else rows = SLOTS.map(function(s){ return '<div class="progress-row"><span class="lbl">' + s + '</span>' + SOON + '</div>'; }).join('');
+      var tick = c ? ' <span data-lb="' + i + '" class="badge ' + (badge.ok ? 'ready' : 'wait') + '" style="vertical-align:middle">' + (badge.ok ? '✓ ' : '') + badge.text + '</span>' : '';
       return '<section><h3>Lesson ' + (i + 1) + ': ' + esc(l.en) + tick + '</h3>' + ARL(l.ar) + rows + '</section>';
     }).join('');
     return '<nav class="back"><a href="#/heat-mass-transfer">← Modules</a></nav>' +
@@ -364,12 +401,13 @@ window.M37_SUBJECT_HEAT_MASS_TRANSFER = (function(){
       '<p><span class="badge wait">' + esc(m.lecture) + '</span></p>' +
       (hasContent(m) ? (function(){ var pc = modulePct(m, loadP()); return '<div class="progress-row"><span class="lbl">Module progress</span><span class="p-bar" id="hmt2-modbar"><div style="width:' + pc + '%"></div></span><span class="pct" id="hmt2-modpct">' + pc + '%</span></div>'; })() : '') +
       (hasContent(m) ? (function(){
-        var p = loadP(), bank = examBank(m), at = getAttempts()[m.id], old = p['E' + m.id], latest = p[currentKey(m, 'E' + m.id)];
+        var p = loadP(), bank = examBank(m), at = getAttempts()[m.id], old = previousTimed(m,p), latest = p[currentKey(m, 'E' + m.id)];
         if (!bank) return '<p class="note">Timed module practice: قريباً</p>';
         var badge = latest != null ? ' <span class="badge ready">Best timed practice: ' + latest + '%</span>' :
           old != null ? ' <span class="badge wait">Earlier bank: ' + old + '%</span>' : '';
         return '<p><a class="btn" href="#/heat-mass-transfer/fullquiz/' + m.id + '">' +
-          (validAttempt(bank, at) && Date.now() < at.endsAt ? 'Resume timed practice' : 'Timed Module Practice (' + bank.meta.groups.length + ' questions · ' + bank.meta.minutes + ' min)') + '</a>' + badge + '</p>';
+          (validAttempt(bank, at) && Date.now() < at.endsAt ? 'Resume timed practice' : 'Timed Practice Sample (' + bank.meta.groups.length + ' questions · ' + bank.meta.minutes + ' min)') + '</a>' + badge + '</p>' +
+          '<p class="note" dir="rtl" lang="ar">الاختبار المؤقت عيّنة. بنك الأسئلة الكامل موجود تحت كل درس: أسئلة فهم ومسائل حسابية حسب طبيعة الدرس. كل سؤال فيه ٤ خيارات.</p>';
       })() : '') +
       '<p>' + esc(m.desc) + '</p>' +
       '<div class="ar ar-box" dir="rtl" lang="ar">' + esc(m.ar) + '</div>' +
