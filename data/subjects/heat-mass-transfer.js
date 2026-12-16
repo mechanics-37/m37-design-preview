@@ -78,12 +78,13 @@ window.M37_SUBJECT_HEAT_MASS_TRANSFER = (function(){
   }
   function modulePct(m, p){
     if (!hasContent(m)) return 0;
-    var total = 1, done = 0, older = 0, prior = previousTimed(m, p) || 0;
+    var total = blueprint(m) ? 1 : 0, done = 0, older = 0, prior = previousTimed(m, p) || 0;
     m.lessons.forEach(function(l, i){
       var parts = sections(m, i); total += parts.length;
       parts.forEach(function(k){ if (isDone(p, m, i, k)) done++; });
       PARTS.forEach(function(k){ if (isDone(p, m, i, k)) older++; });
     });
+    if (!blueprint(m)) return total ? Math.round(done / total * 100) : 0;
     done += Math.max(0, Math.min(100, p[currentKey(m, 'E' + m.id)] || 0)) / 100;
     older += Math.max(0, Math.min(100, prior)) / 100;
     return Math.max(Math.round(done / total * 100), Math.round(older / (m.lessons.length * PARTS.length + 1) * 100));
@@ -320,7 +321,7 @@ window.M37_SUBJECT_HEAT_MASS_TRANSFER = (function(){
     var b = t.closest('.hmt2-done');
     if (b){
       var p = loadP(); p[b.getAttribute('data-k')] = true; saveP(p);
-      var note = document.createElement('p'); note.className = 'note done-note'; note.style.marginTop = '10px'; note.textContent = '✓ Done.';
+      var note = document.createElement('p'); note.className = 'note done-note'; note.style.marginTop = '10px'; note.textContent = b.closest('.hmt2-teaching') ? 'تمت القراءة ✓' : '✓ Done.';
       b.replaceWith(note); refreshUI(parseInt(b.getAttribute('data-k'), 10)); return;
     }
     var box = t.closest('.hmt2-run'); if (!box) return;
@@ -393,6 +394,33 @@ window.M37_SUBJECT_HEAT_MASS_TRANSFER = (function(){
       '<section class="hmt2-guided"><h2 lang="en">' + esc(l.en) + '</h2><p class="hmt2-title-ar" dir="rtl" lang="ar">' + esc(l.ar) + '</p>' +
       '<h3 dir="rtl" lang="ar">' + label + '</h3>' + runIntro(m, i, part) + '</section>';
   }
+  function teachingView(m, i, c){
+    var format = function(t){
+      return t.split(/(<[^>]+>)/).map(function(part){
+        if(part.charAt(0)==='<') return part;
+        return part.replace(/[\p{Script=Latin}\p{Script=Greek}0-9₀-₉ₐ-ₜᵢᵣᵤᵥᶠ⁰-⁹¹²³̇ṁ°·×≈≠−–+%=.,:;!/$()\[\]→∞⅓\-\s]+/gu, function(run){
+          if(!/[\p{Script=Latin}\p{Script=Greek}0-9]/u.test(run)) return run;
+          var core = run.trim();
+          return run.replace(core, '<bdi class="hmt2-inline" dir="ltr">'+core+'</bdi>');
+        });
+      }).join('');
+    };
+    var trail = c.concepts.map(function(block){return '<details class="hmt2-concept"><summary>'+format(block[0])+'</summary><div>'+block[1].map(function(p){return '<p>'+format(p)+'</p>';}).join('')+'</div></details>';}).join('');
+    var formula = '<details class="hmt2-l2-box hmt2-l2-formula"><summary>القوانين وشروط استخدامها</summary><div class="hmt2-l2-boxbody">'+
+      (c.formulas.length ? c.formulas.map(function(f){return '<div class="hmt2-l2-eqrow"><h5>'+f.name+'</h5><div class="hmt2-l2-eq" dir="ltr" lang="en" tabindex="0" aria-label="'+f.name+'">'+f.eq+'</div><p>'+format(f.note)+'</p></div>';}).join('') : '<p>هذا الدرس قراءة تصنيفية، بدون معادلات جديدة.</p>')+
+      (c.tools.length ? '<ul>'+c.tools.map(function(t){return '<li>'+format(t)+'</li>';}).join('')+'</ul>' : '')+'<p class="hmt2-add"><strong>أضف لورقة القوانين:</strong> '+format(c.add)+'</p></div></details>';
+    var examples = c.examples.map(function(e){
+      var fig = (window.M37_HMT2_L2_FIGURES || {})[e.figure] || '';
+      fig = fig.replace(/<figcaption>([^<]+)<\/figcaption>/, function(_, t){return '<figcaption>'+format(t)+'</figcaption>';});
+      return '<div class="hmt2-l2-example"><h5>'+format(e.title)+'</h5>'+(e.type==='walk'?fig:'')+'<p>'+format(e.prompt)+'</p><details class="hmt2-reveal"><summary>'+(e.type==='walk'?'اكشف طريقة القراءة':'اكشف الحل خطوة بخطوة')+'</summary><div>'+(e.type==='calc'?fig:'')+'<ol>'+e.steps.map(function(t){return '<li>'+format(t)+'</li>';}).join('')+'</ol></div></details></div>';
+    }).join('');
+    var recall='<details class="hmt2-l2-box hmt2-recall"><summary>استرجاع سريع · ٣ أسئلة</summary><div class="hmt2-l2-boxbody">'+c.recall.map(function(pair){return '<details><summary>'+format(pair[0])+'</summary><p>'+format(pair[1])+'</p></details>';}).join('')+'</div></details>';
+    var mins = ['٧–٩','٨–١٠','٩–١٢','٧–١٠','١٥–١٨','٨–١٢'][i];
+    var done = isDone(loadP(),m,i,'read')?'<p class="note done-note">تمت القراءة ✓</p>':doneBtn(m,i,'read','علّم الدرس كمقروء');
+    return '<div class="hmt2-teaching" dir="rtl" lang="ar"><div class="hmt2-guide"><div><strong>سؤال الدرس</strong><span><bdi dir="ltr">'+mins+'</bdi> دقيقة تقريباً</span></div><p>'+format(c.question)+'</p></div><h4>افهم الفكرة</h4>'+trail+formula+
+      '<details class="hmt2-l2-box hmt2-l2-examples"><summary>'+(c.examples[0].type==='walk'?'جرّب قراءة الرسم':'توقّع النتيجة ثم اكشف الحل')+'</summary><div class="hmt2-l2-boxbody">'+examples+'</div></details>'+
+      '<details class="hmt2-l2-box hmt2-l2-review"><summary>قبل ما تحل</summary><div class="hmt2-l2-boxbody"><ul>'+c.exam.map(function(t){return '<li>'+format(t)+'</li>';}).join('')+'</ul></div></details>'+recall+done+'</div>';
+  }
   function moduleView(m){
     var back = '<nav class="back hmt2-back" dir="rtl" lang="ar"><a href="' + ROOT + '">→ كل المحاضرات</a></nav>';
     var title = '<h2 dir="ltr" lang="en">' + esc(m.lecture + ': ' + m.title) + '</h2><p class="hmt2-title-ar" dir="rtl" lang="ar">' + esc(m.arTitle) + '</p>';
@@ -404,7 +432,9 @@ window.M37_SUBJECT_HEAT_MASS_TRANSFER = (function(){
     var pp = loadP(), bank = examBank(m), pc = modulePct(m, pp);
     var lessons = m.lessons.map(function(l, i){
       var c = cont(m, i), badge = lessonBadge(m, pp, i), rows = '';
-      if (c){
+      if (c && c.teaching){
+        rows = teachingView(m, i, c.teaching);
+      } else if (c){
         rows = slot('<span lang="ar" dir="rtl">الشرح</span>', '', '<ul class="exp" dir="rtl" lang="ar">' + c.exp.map(function(t){ return '<li>' + t + '</li>'; }).join('') + '</ul>' + doneBtn(m, i, 'read', 'Mark explanation as read'));
         ['concept','calculation'].forEach(function(part){
           var n = setQuestions(c, part).length;
