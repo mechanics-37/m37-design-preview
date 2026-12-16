@@ -102,6 +102,12 @@ window.M37_SUBJECT_HEAT_MASS_TRANSFER = (function(){
       '<p class="note">' + n + ' questions · untimed · worked solution after each answer · use the lesson relations and a calculator ' + scoreBadge(m, key, p) + '</p>' +
       '<button class="btn hmt2-start" type="button">' + (p[currentKey(m, key)] ? 'Practice again' : 'Start') + '</button></div>';
   }
+  function focusBelowHeader(el){
+    var header = document.getElementById('site-head');
+    el.tabIndex = -1;
+    el.style.scrollMarginTop = ((header ? header.offsetHeight : 0) + 10) + 'px';
+    el.focus({preventScroll:true}); el.scrollIntoView({block:'start', behavior:'instant'});
+  }
   function runQuestion(box, st){
     var q = st.qs[st.i];
     var order = q.tf ? [0, 1] : shuf(q.o.map(function(_, j){ return j; }));
@@ -112,6 +118,7 @@ window.M37_SUBJECT_HEAT_MASS_TRANSFER = (function(){
       '<div class="q-question" style="font-size:1rem">' + esc(q.q) + '</div><div class="hmt2-opts">' +
       order.map(function(j){ return '<button class="q-opt" type="button" data-orig="' + j + '">' + esc(q.o[j]) + '</button>'; }).join('') +
       '</div><div class="hmt2-foot"></div>';
+    focusBelowHeader(box.querySelector('.q-progress'));
   }
   function runFinish(box, st){
     var m = byId(st.m), key = st.m + '-' + st.l + '-' + st.part, p = loadP(), sk = currentKey(m, 'S' + key), prev = p[sk];
@@ -121,7 +128,7 @@ window.M37_SUBJECT_HEAT_MASS_TRANSFER = (function(){
       (st.wrong.length ? '<button class="btn hmt2-redo" type="button">Redo the ' + st.wrong.length + ' you missed</button> ' : '') +
       '<button class="btn ghost hmt2-start" type="button">Start over</button></div></div>' +
       '<h3 style="text-align:left;margin-top:14px">Review</h3><div class="q-review">' + (st.log || []).map(function(e, n){ return revItem(e.q, e.pick, n); }).join('') + '</div>';
-    refreshUI(st.m);
+    refreshUI(st.m); focusBelowHeader(box.querySelector('.q-result'));
   }
   var runs = new WeakMap();
   /* ----- full timed module quiz ----- */
@@ -291,9 +298,7 @@ window.M37_SUBJECT_HEAT_MASS_TRANSFER = (function(){
       foot.innerHTML = '<div class="hmt2-feedback" tabindex="-1"><p class="hmt2-verdict ' + (ok ? 'is-correct' : 'is-wrong') + '">' + (ok ? '✓ Correct' : '✗ Not quite') + '</p>' +
         '<p><strong>Correct answer:</strong> ' + esc(q.o[q.a]) + '</p>' + expl(q) + '</div>';
       foot.appendChild(nb);
-      var feedback = foot.querySelector('.hmt2-feedback'), header = document.getElementById('site-head');
-      feedback.style.scrollMarginTop = ((header ? header.offsetHeight : 0) + 10) + 'px';
-      feedback.focus({preventScroll:true}); feedback.scrollIntoView({block:'start', behavior:'instant'}); return;
+      focusBelowHeader(foot.querySelector('.hmt2-feedback')); return;
     }
     if (t.closest('.hmt2-next')){
       if (st.i + 1 < st.qs.length){ st.i++; runQuestion(box, st); } else runFinish(box, st);
