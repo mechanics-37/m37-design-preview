@@ -593,4 +593,9 @@ html,body{overflow-x:hidden}
 .m37hub .hmt2-l2-figure figcaption{font-size:.82rem;padding:6px 8px 8px;border-top:1px solid #dce5e9}
 .m37hub .hmt2-teaching [dir=ltr]{unicode-bidi:isolate}
 @media(max-width:360px){.m37hub .hmt2-teaching{font-size:.92rem}.m37hub .hmt2-l2-boxbody{padding-inline:7px}.m37hub .hmt2-guide{padding-inline:9px}.m37hub .hmt2-l2-eq{font-size:.82rem}}
-.m37hub .hmt2-inline{display:inline-block;max-width:100%;overflow-wrap:normal;text-align:left;line-height:inherit}
+.m37hub .hmt2-inline{display:inline;line-height:inherit}
+.m37hub .hmt2-step-math{margin:5px 0;font-variant-numeric:tabular-nums}
+.m37hub .hmt2-step-math span{display:inline-block;white-space:nowrap;margin-inline-end:.25em}
+.m37hub .hmt2-l2-optional{border:1px solid var(--line);border-radius:6px}
+.m37hub .hmt2-l2-optional>div{padding:0 9px 7px}
+@media(max-width:360px){.m37hub .hmt2-step-math{font-size:.77rem}}
