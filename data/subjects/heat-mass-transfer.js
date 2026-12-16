@@ -316,6 +316,17 @@ window.M37_SUBJECT_HEAT_MASS_TRANSFER = (function(){
     submitButton.onclick = function(){ submit(false); };
     if (expiredOnLoad) submit(true); else save();
   }
+  document.addEventListener('submit', function(e){
+    var f=e.target;
+    if(!f.matches('.hmt2-story-number')) return;
+    e.preventDefault();
+    var str=f.querySelector('input').value.trim().replace(/[٠-٩۰-۹]/g,function(ch){return ch.charCodeAt(0)&15;}).replace(/[٫,]/g,'.');
+    var valid=/^[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)$/.test(str);
+    var ok=valid && Math.abs(Number(str)-Number(f.dataset.value))<=Number(f.dataset.tol);
+    var msg=f.querySelector('[role=status]');
+    msg.textContent=ok?'صحيح. جرّب الخطوة التالية.':(valid?f.dataset.retry:'أدخل رقماً فقط. الوحدة مبيّنة بجانب الحقل.');
+    msg.dataset.result=ok?'correct':'retry';
+  });
   document.addEventListener('click', function(e){
     var t = e.target; if (!t || !t.closest) return;
     var b = t.closest('.hmt2-done');
@@ -326,7 +337,7 @@ window.M37_SUBJECT_HEAT_MASS_TRANSFER = (function(){
     }
     var choice = t.closest('.hmt2-story-choice');
     if (choice){
-      var practice=choice.closest('.hmt2-story-practice'), story=cont(byId(2),0).teaching.story;
+      var practice=choice.closest('.hmt2-story-practice'), teaching=cont(byId(2),0).teaching, story=practice.closest('.hmt2-socratic')?teaching.socratic:teaching.story;
       var n=Number(choice.dataset.choice);
       if(!story.practice.options[n]) return;
       practice.querySelectorAll('.hmt2-story-choice').forEach(function(btn){btn.setAttribute('aria-pressed',btn===choice?'true':'false');});
@@ -428,6 +439,7 @@ window.M37_SUBJECT_HEAT_MASS_TRANSFER = (function(){
         });
       }).join('').replace(/<\/bdi>([؟،؛])/g, '</bdi>&#8288;$1');
     };
+    if(c.socratic) return lessonSocratic(m,i,c.socratic,format);
     if(c.story) return lessonStory(m,i,c.story,format);
     var trail = c.concepts.map(function(block){return '<details class="hmt2-concept"><summary>'+format(block[0])+'</summary><div>'+block[1].map(function(p){return '<p>'+format(p)+'</p>';}).join('')+'</div></details>';}).join('');
     var formula = '<details class="hmt2-l2-box hmt2-l2-formula"><summary>القوانين وشروط استخدامها</summary><div class="hmt2-l2-boxbody">'+
@@ -469,6 +481,33 @@ window.M37_SUBJECT_HEAT_MASS_TRANSFER = (function(){
       '<h4 class="hmt2-story-review-head">راجع الفكرة بطريقتك</h4>'+drawer('القوانين وشروط استخدامها','<p><strong>ما في قوانين جديدة هنا.</strong> الفكرة اسمها نموذج الجدار الفاصل (<strong>Separating-wall model</strong>): ركّز على مسار الحرارة بين المائعين.</p>'+fig('storywall')+guide(s.rules,false))+
       drawer('جرّب قراءة الرسم',reading)+drawer('قبل ما تحل',guide(s.before,true))+
       drawer('استرجاع سريع · سؤالين',s.recall.map(function(pair){return checkpoint(pair[0],'<p>'+format(pair[1])+'</p>');}).join(''))+done+'</div>';
+  }
+  function lessonSocratic(m,i,s,format){
+    var figs=window.M37_HMT2_L2_FIGURES || {};
+    function fig(id){return figs[id] || '';}
+    function checkpoint(title,body,opened,step){return '<details class="hmt2-story-stop'+(step?' hmt2-story-step':'')+'"'+(opened?' open':'')+'><summary>'+format(title)+'</summary><div>'+body+'</div></details>';}
+    function drawer(title,body){return '<details class="hmt2-l2-box hmt2-story-drawer"><summary>'+title+'</summary><div class="hmt2-l2-boxbody">'+body+'</div></details>';}
+    function guide(rows,numbered){var tag=numbered?'ol':'ul';return '<'+tag+'>'+rows.map(function(pair){return '<li><strong>'+pair[0]+':</strong> '+format(pair[1])+'</li>';}).join('')+'</'+tag+'>';}
+    function numerical(check){return '<form class="hmt2-story-number" data-value="'+check[0]+'" data-tol="'+check[1]+'" data-retry="'+esc(check[3])+'"><label><span>'+format(check[2])+'</span><input type="text" inputmode="decimal" autocomplete="off" dir="ltr" maxlength="24"></label><button class="btn ghost" type="submit">تحقّق</button><p role="status"></p></form>';}
+    function guided(g){
+      function step(n){
+        if(n===g.steps.length) return '';
+        var row=g.steps[n], eq=row[2]?'<div class="hmt2-story-equation" dir="ltr" lang="en">'+row[2].split(' | ').map(function(eqLine){return '<div>'+esc(eqLine)+'</div>';}).join('')+'</div>':'';
+        return checkpoint(row[0],'<p>'+format(row[1])+'</p>'+eq+(row[3]?numerical(row[3]):'')+step(n+1),false,true);
+      }
+      var data=g.given?'<ul class="hmt2-story-given">'+g.given.map(function(line){return '<li>'+format(line)+'</li>';}).join('')+'</ul>':'';
+      return checkpoint(g.label,'<p class="hmt2-story-question">'+format(g.q)+'</p>'+data+step(0),g.open);
+    }
+    var content=s.concepts.map(function(block){return '<section class="hmt2-story-idea"><h4>'+block.title+'</h4>'+block.paras.map(function(p){return '<p>'+format(p)+'</p>';}).join('')+(block.figure?[].concat(block.figure).map(fig).join(''):'')+guided(block.mini)+'</section>';}).join('');
+    var take='<div class="hmt2-story-takeaway">'+guided(s.takeaway)+'</div>';
+    var practice='<fieldset class="hmt2-story-practice"><legend>طبّق في مسألة جديدة</legend><p>'+format(s.practice.q)+'</p>'+guided(s.practice.guided)+'<div>'+s.practice.options.map(function(pair,n){return '<button class="hmt2-story-choice" type="button" aria-pressed="false" data-choice="'+n+'">'+format(pair[0])+'</button>';}).join('')+'</div><p class="hmt2-story-feedback" aria-live="polite"></p></fieldset>';
+    var reading=fig('storypredict')+guided(s.read);
+    var wallReview=fig('storywall').replace(/l2-storywall-(title|desc)/g,'l2-storywall-review-$1');
+    var done=isDone(loadP(),m,i,'read')?'<p class="note done-note">تمت القراءة ✓</p>':doneBtn(m,i,'read','علّم الدرس كمقروء');
+    return '<div class="hmt2-teaching hmt2-story hmt2-socratic" dir="rtl" lang="ar">'+(s.note?'<p class="hmt2-story-note">'+format(s.note)+'</p>':'')+'<div class="hmt2-story-intro"><h4>من أين تمر الحرارة؟</h4><p>'+format(s.intro)+'</p></div>'+content+take+practice+
+      '<h4 class="hmt2-story-review-head">راجع طريقتك في الحل</h4>'+drawer('القوانين وشروط استخدامها','<p>ابدأ باختيار حدود النظام قبل كتابة أي علاقة.</p>'+wallReview+guide(s.rules,false))+
+      drawer('جرّب قراءة الرسم',reading)+drawer('قبل أن تبدأ الحل',guide(s.before,true))+
+      drawer('استرجاع وتطبيق · مسألتان',s.recall.map(guided).join(''))+done+'</div>';
   }
   function moduleView(m){
     var back = '<nav class="back hmt2-back" dir="rtl" lang="ar"><a href="' + ROOT + '">→ كل المحاضرات</a></nav>';
