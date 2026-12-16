@@ -324,6 +324,17 @@ window.M37_SUBJECT_HEAT_MASS_TRANSFER = (function(){
       var note = document.createElement('p'); note.className = 'note done-note'; note.style.marginTop = '10px'; note.textContent = b.closest('.hmt2-teaching') ? 'تمت القراءة ✓' : '✓ Done.';
       b.replaceWith(note); refreshUI(parseInt(b.getAttribute('data-k'), 10)); return;
     }
+    var choice = t.closest('.hmt2-story-choice');
+    if (choice){
+      var practice=choice.closest('.hmt2-story-practice'), story=cont(byId(2),0).teaching.story;
+      var n=Number(choice.dataset.choice);
+      if(!story.practice.options[n]) return;
+      practice.querySelectorAll('.hmt2-story-choice').forEach(function(btn){btn.setAttribute('aria-pressed',btn===choice?'true':'false');});
+      var feedback=practice.querySelector('.hmt2-story-feedback');
+      feedback.textContent=story.practice.options[n][1];
+      feedback.dataset.result=n===story.practice.correct?'correct':'retry';
+      return;
+    }
     var box = t.closest('.hmt2-run'); if (!box) return;
     var st = runs.get(box);
     if (t.closest('.hmt2-start')){
@@ -417,6 +428,7 @@ window.M37_SUBJECT_HEAT_MASS_TRANSFER = (function(){
         });
       }).join('').replace(/<\/bdi>([؟،؛])/g, '</bdi>&#8288;$1');
     };
+    if(c.story) return lessonStory(m,i,c.story,format);
     var trail = c.concepts.map(function(block){return '<details class="hmt2-concept"><summary>'+format(block[0])+'</summary><div>'+block[1].map(function(p){return '<p>'+format(p)+'</p>';}).join('')+'</div></details>';}).join('');
     var formula = '<details class="hmt2-l2-box hmt2-l2-formula"><summary>القوانين وشروط استخدامها</summary><div class="hmt2-l2-boxbody">'+
       (c.formulas.length ? c.formulas.map(function(f){return '<div class="hmt2-l2-eqrow"><h5>'+f.name+'</h5><div class="hmt2-l2-eq" dir="ltr" lang="en" tabindex="0" aria-label="'+f.name+'">'+f.eq+'</div><p>'+format(f.note)+'</p></div>';}).join('') : '<p>هذا الدرس قراءة تصنيفية، بدون معادلات جديدة.</p>')+
@@ -441,6 +453,22 @@ window.M37_SUBJECT_HEAT_MASS_TRANSFER = (function(){
     return '<div class="hmt2-teaching" dir="rtl" lang="ar"><div class="hmt2-guide"><div><strong>سؤال الدرس</strong><span><bdi dir="ltr">'+mins+'</bdi> دقيقة تقريباً</span></div><p>'+format(c.question)+'</p></div><h4>افهم الفكرة</h4>'+trail+formula+
       '<details class="hmt2-l2-box hmt2-l2-examples"><summary>'+(c.examples[0].type==='walk'?'جرّب قراءة الرسم':'توقّع النتيجة ثم اكشف الحل')+'</summary><div class="hmt2-l2-boxbody">'+examples+'</div></details>'+
       '<details class="hmt2-l2-box hmt2-l2-review"><summary>قبل ما تحل</summary><div class="hmt2-l2-boxbody"><ul>'+c.exam.map(function(t){return '<li>'+format(t)+'</li>';}).join('')+'</ul></div></details>'+recall+done+'</div>';
+  }
+  function lessonStory(m,i,s,format){
+    var figs=window.M37_HMT2_L2_FIGURES || {};
+    function fig(id){return figs[id] || '';}
+    function checkpoint(title,body,opened){return '<details class="hmt2-story-stop"'+(opened?' open':'')+'><summary>'+format(title)+'</summary><div>'+body+'</div></details>';}
+    function drawer(title,body){return '<details class="hmt2-l2-box hmt2-story-drawer"><summary>'+title+'</summary><div class="hmt2-l2-boxbody">'+body+'</div></details>';}
+    function guide(rows,numbered){var tag=numbered?'ol':'ul';return '<'+tag+'>'+rows.map(function(pair){return '<li><strong>'+pair[0]+':</strong> '+format(pair[1])+'</li>';}).join('')+'</'+tag+'>';}
+    var content=s.concepts.map(function(block){return '<section class="hmt2-story-idea"><h4>'+block.title+'</h4>'+block.paras.map(function(p){return '<p>'+format(p)+'</p>';}).join('')+(block.figure?fig(block.figure):'')+checkpoint(block.mini.label,'<p>'+format(block.mini.answer)+'</p>',block.mini.open)+'</section>';}).join('');
+    var take='<div class="hmt2-story-takeaway">'+checkpoint(s.takeaway.q,'<p>'+format(s.takeaway.a)+'</p>')+'</div>';
+    var practice='<fieldset class="hmt2-story-practice"><legend>جرّبها في موقف جديد</legend><p>'+format(s.practice.q)+'</p><div>'+s.practice.options.map(function(pair,n){return '<button class="hmt2-story-choice" type="button" aria-pressed="false" data-choice="'+n+'">'+format(pair[0])+'</button>';}).join('')+'</div><p class="hmt2-story-feedback" aria-live="polite"></p></fieldset>';
+    var reading=fig('storypredict')+'<p>'+format(s.read.q)+'</p>'+checkpoint('اكشف قراءة الرسم خطوة بخطوة','<ol>'+s.read.steps.map(function(step){return '<li>'+format(step)+'</li>';}).join('')+'</ol>');
+    var done=isDone(loadP(),m,i,'read')?'<p class="note done-note">تمت القراءة ✓</p>':doneBtn(m,i,'read','علّم الدرس كمقروء');
+    return '<div class="hmt2-teaching hmt2-story" dir="rtl" lang="ar"><div class="hmt2-story-intro"><h4>خلّينا نبدأ من الفكرة</h4><p>'+format(s.intro)+'</p></div>'+content+take+practice+
+      '<h4 class="hmt2-story-review-head">راجع الفكرة بطريقتك</h4>'+drawer('القوانين وشروط استخدامها','<p><strong>ما في قوانين جديدة هنا.</strong> ركّز على مسار الحرارة والمائعين.</p>'+fig('storywall')+guide(s.rules,false))+
+      drawer('جرّب قراءة الرسم',reading)+drawer('قبل ما تحل',guide(s.before,true))+
+      drawer('استرجاع سريع · سؤالين',s.recall.map(function(pair){return checkpoint(pair[0],'<p>'+format(pair[1])+'</p>');}).join(''))+done+'</div>';
   }
   function moduleView(m){
     var back = '<nav class="back hmt2-back" dir="rtl" lang="ar"><a href="' + ROOT + '">→ كل المحاضرات</a></nav>';
