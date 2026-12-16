@@ -12,7 +12,7 @@ window.M37_SUBJECT_HEAT_MASS_TRANSFER = (function(){
      ar:"تصنيف المبادلات الحرارية وأنواعها، معامل انتقال الحرارة الكلي والتلوث، ومنهجية حسابات التصميم.",
      arTitle:"المبادلات الحرارية",
      // Lecture 2 PDF: pp. 8–15, 16–38, 39–46, 47–53, 54–103, 104–115.
-     lessons:[{en:"Classification of Heat Exchangers",ar:"تصنيف المبادلات الحرارية"},{en:"Types of Heat Exchangers",ar:"أنواع المبادلات الحرارية"},{en:"The Overall Heat Transfer Coefficient (U)",ar:"معامل انتقال الحرارة الكلي"},{en:"Fouling Factor",ar:"معامل الترسبات"},{en:"Heat Exchanger Design Calculations: LMTD and ε–NTU",ar:"حسابات تصميم المبادلات"},{en:"Heat Exchanger Selection and Heat Transfer Enhancement",ar:"اختيار المبادلات وتحسين انتقال الحرارة"}]},
+     lessons:[{en:"Classification of Heat Exchangers",ar:"تصنيف المبادلات الحرارية"},{en:"Types of Heat Exchangers",ar:"أنواع المبادلات الحرارية"},{en:"The Overall Heat Transfer Coefficient (U)",ar:"معامل انتقال الحرارة الكلي"},{en:"Fouling Factor",ar:"معامل الترسبات"},{en:"Heat Exchanger Design Calculations: LMTD and ε–NTU",ar:"حسابات تصميم المبادلات"},{en:"Heat Exchanger Selection and Heat Transfer Enhancement",ar:"اختيار المبادلات وتحسين انتقال الحرارة"}]},
     {id:3, title:"Mass Transfer", lecture:"Lecture 3", arTitle:"انتقال الكتلة",
      // Lecture 3 PDF: pp. 2–9, 10–14, 15–18.
      lessons:[{en:"Mass Transfer and Examples",ar:"انتقال الكتلة وأمثلته"},{en:"Analogy Between Heat and Mass Transfer",ar:"التشابه بين انتقال الحرارة والكتلة"},{en:"Diffusion Mass Transfer and Mixture Composition",ar:"الانتشار وتركيب الخليط"}]},
