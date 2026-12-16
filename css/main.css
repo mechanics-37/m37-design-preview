@@ -511,3 +511,7 @@ html,body{overflow-x:hidden}
 .m37hub .hmt2-verdict{font-weight:700}
 .m37hub .hmt2-verdict.is-correct{color:var(--ok)}
 .m37hub .hmt2-verdict.is-wrong{color:var(--bad)}
+
+/* Heat II figures use the question width without overflowing a narrow fieldset. */
+.m37hub .hmt2-figure svg{display:block;width:100%;height:auto}
+.m37hub .fq-q fieldset:has(.hmt2-figure){min-inline-size:0}
