@@ -1027,6 +1027,17 @@ window.M37_HMT2_CONTENT[1] = [
     "w": "فوق 100 درجة العلاقة الثانية: h = 255,310 W/m²·°C ثابتة."
    },
    {
+    "q": "A sphere and a long horizontal tube have the same diameter and surface temperature in the same saturated vapor. In the laminar film-condensation correlation, the geometry factors are 0.815 for the sphere and 0.729 for the tube. If the tube has an average coefficient of 8000 W/m²·K, the sphere's average coefficient is closest to:",
+    "o": [
+     "7160 W/m²·K",
+     "8000 W/m²·K",
+     "8940 W/m²·K",
+     "10000 W/m²·K"
+    ],
+    "a": 2,
+    "w": "القطر وفرق الحرارة وخواص السائل نفسهم في الحالتين، فالجزء المرفوع للقوة ¼ بيتلغي في النسبة. بنضرب معامل الأنبوب في نسبة الثوابت: h_sphere = 8000 × (0.815/0.729) ≈ 8944 W/m²·K."
+   },
+   {
     "q": "Condensation heat transfer on a tube in a bank is not influenced by the neighboring tubes unless:",
     "o": [
      "The tubes are made of copper.",
