@@ -124,7 +124,7 @@ window.M37_HMT2_CONTENT[1] = [
       "الغليان قبل ظهور الفقاعات ممكن يتحلل بعلاقات الحمل الطبيعي. بعد بداية الغليان النووي بنستخدم علاقة تجريبية زي Rohsenow؛ ثوابت <bdi dir=\"ltr\">C_sf</bdi> و<bdi dir=\"ltr\">n</bdi> لازم تناسب السائل والسطح. للخواص الثابتة العلاقة فيها <bdi dir=\"ltr\">q″ ∝ (ΔT)³</bdi>. ما بنمدّها للفرع الانتقالي أو الفيلمي.",
       "فيض CHF الأكبر للفرع النووي. في صيغة Kutateladze–Zuber المعامل <bdi dir=\"ltr\">C_cr</bdi> بيعتمد على الهندسة. الصيغة الكلاسيكية ما فيها معامل للسائل–السطح، لكن تغيير السطح بشكل هندسي ممكن يغيّر CHF المقاس. الضغط والخواص بتأثر؛ اتجاه العلاقة مع الضغط ما خطي على كل المدى.",
       "أقل فيض مستقر للغليان الفيلمي عند Leidenfrost؛ علاقة Zuber للصفيحة الأفقية الكبيرة تقدير تقريبي وقد يكون خطؤه كبير. الرمز على يسار معادلة سلايد 17 مطبوع q_max، لكن سياق السلايد والمنحنى يقصد <bdi dir=\"ltr\">q″_min</bdi>.",
-      "في الغليان الفيلمي بناخد خواص البخار عند متوسط حرارة الجدار والتشبع. مع وجود إشعاع، وفق العلاقة التقريبية في المحاضرة <bdi dir=\"ltr\">q″_total ≈ q″_film + ¾ q″_rad</bdi>. احسب الإشعاع باستخدام Kelvin قبل ما تحكم عليه؛ الأثر بيعتمد على الانبعاثية ودرجات الحرارة المطلقة.",
+      "في الغليان الفيلمي بناخد خواص البخار عند متوسط حرارة الجدار والتشبع. مع وجود إشعاع، وفق العلاقة التقريبية في المحاضرة <bdi dir=\"ltr\" style=\"display:block;text-align:left;margin-block:3px;overflow-wrap:anywhere\">q″_total ≈ q″_film + ¾ q″_rad</bdi>. احسب الإشعاع باستخدام Kelvin قبل ما تحكم عليه؛ الأثر بيعتمد على الانبعاثية ودرجات الحرارة المطلقة.",
       "الخشونة أو التجاويف بتزيد مواقع تكوّن الفقاعات؛ تحسين نقل الحرارة عند نفس حرارة الجدار مختلف من زيادة حد CHF. عشان تتحول من الفيض للقدرة استخدم <bdi dir=\"ltr\">Q̇ = q″ A</bdi>، ومعدل التبخر لصافي حرارة بتدخل سائل مشبع من غير فواقد <bdi dir=\"ltr\">ṁ = Q̇/h_fg</bdi>."
     ],
     "quiz": [
@@ -138,7 +138,7 @@ window.M37_HMT2_CONTENT[1] = [
           "4.31 W and 1.91 g/s"
         ],
         "a": 2,
-        "w": "<p>النمط معروف إنو نووي، وصفة السطح معطاة، فبنستخدم Rohsenow. فرق الحرارة <bdi dir=\"ltr\">ΔT = 109 − 100 = 9 K</bdi>. نحول <bdi dir=\"ltr\">h_fg = 2257 kJ/kg = 2.257×10⁶ J/kg</bdi>.</p><p>المعامل الأول <bdi dir=\"ltr\">K = μ_l h_fg √(g(ρ_l−ρ_v)/σ) ≈ 2.541×10⁵ W/m²</bdi>. النسبة داخل القوس <bdi dir=\"ltr\">(4217×9)/(0.013×2257000×1.75) ≈ 0.7392</bdi> بلا وحدات. إذن <bdi dir=\"ltr\">q″ = K×0.7392³ ≈ 102632 W/m²</bdi>.</p><p>القدرة <bdi dir=\"ltr\">Q̇ = q″ A = 102632×0.042 ≈ 4311 W</bdi>. لسائل مشبع ومن غير فواقد، <bdi dir=\"ltr\">ṁ = Q̇/h_fg ≈ 0.00191 kg/s = 1.91 g/s</bdi>. <bdi dir=\"ltr\">103 kW/m²</bdi> فيض، ما قدرة الجهاز؛ لازم تضرب في المساحة.</p>"
+        "w": "<p>النمط معروف إنو نووي، وصفة السطح معطاة، فبنستخدم Rohsenow. فرق الحرارة <bdi dir=\"ltr\">ΔT = 109 − 100 = 9 K</bdi>. نحول <bdi dir=\"ltr\" style=\"display:block;text-align:left;margin-block:3px;overflow-wrap:anywhere\">h_fg = 2257 kJ/kg = 2.257×10⁶ J/kg</bdi>.</p><p>المعامل الأول <bdi dir=\"ltr\" style=\"display:block;text-align:left;margin-block:3px;overflow-wrap:anywhere\">K = μ_l h_fg √(g(ρ_l−ρ_v)/σ) ≈ 2.541×10⁵ W/m²</bdi>. النسبة داخل القوس <bdi dir=\"ltr\" style=\"display:block;text-align:left;margin-block:3px;overflow-wrap:anywhere\">(4217×9)/(0.013×2257000×1.75) ≈ 0.7392</bdi> بلا وحدات. إذن <bdi dir=\"ltr\">q″ = K×0.7392³ ≈ 102632 W/m²</bdi>.</p><p>القدرة <bdi dir=\"ltr\" style=\"display:block;text-align:left;margin-block:3px;overflow-wrap:anywhere\">Q̇ = q″ A = 102632×0.042 ≈ 4311 W</bdi>. لسائل مشبع ومن غير فواقد، <bdi dir=\"ltr\" style=\"display:block;text-align:left;margin-block:3px;overflow-wrap:anywhere\">ṁ = Q̇/h_fg ≈ 0.00191 kg/s = 1.91 g/s</bdi>. <bdi dir=\"ltr\">103 kW/m²</bdi> فيض، ما قدرة الجهاز؛ لازم تضرب في المساحة.</p>"
       },
       {
         "id": "pool-chf",
@@ -150,7 +150,7 @@ window.M37_HMT2_CONTENT[1] = [
           "q″_CHF ≈ 1.02 kW/m²; the proposal exceeds it."
         ],
         "a": 2,
-        "w": "<p>الهندسة أسطوانة و<bdi dir=\"ltr\">L* = 2.5 &gt; 1.2</bdi>، فنختار <bdi dir=\"ltr\">C_cr = 0.12</bdi> من الجدول، ما 0.15 بتاع الصفيحة الكبيرة.</p><p>بعد تحويل <bdi dir=\"ltr\">h_fg</bdi> لجول لكل كيلوجرام: <bdi dir=\"ltr\">q″_CHF = 0.12×2257000×[0.0589×9.81×0.60²×(957.9−0.60)]^(1/4) ≈ 1.017×10⁶ W/m²</bdi>.</p><p>المقترح <bdi dir=\"ltr\">1.10 &gt; 1.017 MW/m²</bdi>، يعني أعلى من الحد المتوقع. أقل فيض الفيلم عند Leidenfrost ما بنستخدمو بديل لحد الفرع النووي.</p>"
+        "w": "<p>الهندسة أسطوانة و<bdi dir=\"ltr\">L* = 2.5 &gt; 1.2</bdi>، فنختار <bdi dir=\"ltr\">C_cr = 0.12</bdi> من الجدول، ما 0.15 بتاع الصفيحة الكبيرة.</p><p>بعد تحويل <bdi dir=\"ltr\">h_fg</bdi> لجول لكل كيلوجرام: <bdi dir=\"ltr\" style=\"display:block;text-align:left;margin-block:3px;overflow-wrap:anywhere\">q″_CHF = 0.12×2257000×[0.0589×9.81×0.60²×(957.9−0.60)]^(1/4) ≈ 1.017×10⁶ W/m²</bdi>.</p><p>المقترح <bdi dir=\"ltr\">1.10 &gt; 1.017 MW/m²</bdi>، يعني أعلى من الحد المتوقع. أقل فيض الفيلم عند Leidenfrost ما بنستخدمو بديل لحد الفرع النووي.</p>"
       },
       {
         "id": "pool-min",
@@ -162,7 +162,7 @@ window.M37_HMT2_CONTENT[1] = [
           "No; the minimum is the same as the CHF, approximately 1.27 MW/m²."
         ],
         "a": 1,
-        "w": "<p>دي بداية الانهيار من جهة الفيلم؛ بنحسب أقل فيض مستقر، ما أكبر فيض نووي. <bdi dir=\"ltr\">h_fg = 2.257×10⁶ J/kg</bdi>.</p><p>التعويض <bdi dir=\"ltr\">q″_min = 0.09×0.60×2257000×[0.0589×9.81×957.3/(958.5)²]^(1/4) ≈ 19091 W/m² = 19.1 kW/m²</bdi>.</p><p>القيمة <bdi dir=\"ltr\">15 &lt; 19.1 kW/m²</bdi>، فحسب التقدير الغشاء المستقر ما بيستمر. ده حد تقريبي خاص بفرضيات العلاقة، ما حد تصميم مضمون.</p>"
+        "w": "<p>دي بداية الانهيار من جهة الفيلم؛ بنحسب أقل فيض مستقر، ما أكبر فيض نووي. <bdi dir=\"ltr\">h_fg = 2.257×10⁶ J/kg</bdi>.</p><p>التعويض <bdi dir=\"ltr\" style=\"display:block;text-align:left;margin-block:3px;overflow-wrap:anywhere\">q″_min = 0.09×0.60×2257000×[0.0589×9.81×957.3/(958.5)²]^(1/4) ≈ 19091 W/m² = 19.1 kW/m²</bdi>.</p><p>القيمة <bdi dir=\"ltr\">15 &lt; 19.1 kW/m²</bdi>، فحسب التقدير الغشاء المستقر ما بيستمر. ده حد تقريبي خاص بفرضيات العلاقة، ما حد تصميم مضمون.</p>"
       },
       {
         "id": "pool-film",
@@ -174,7 +174,7 @@ window.M37_HMT2_CONTENT[1] = [
           "6.4 W"
         ],
         "a": 2,
-        "w": "<p>الغشاء المستمر هو دليل النمط الفيلمي. <bdi dir=\"ltr\">ΔT = 280 K</bdi> و<bdi dir=\"ltr\">D = 0.008 m</bdi>. نصحح الحرارة الكامنة في العلاقة: <bdi dir=\"ltr\">h′ = 2257000 + 0.4×1980×280 = 2478760 J/kg</bdi>.</p><p>علاقة الفيلم <bdi dir=\"ltr\">q″_film = 0.62[g k_v³ ρ_v(ρ_l−ρ_v)h′/(μ_v D ΔT)]^(1/4) ΔT ≈ 58.9 kW/m²</bdi>. خواص البخار عند متوسط <bdi dir=\"ltr\">(380+100)/2 = 240°C</bdi>. وحساب الإشعاع لازم Kelvin: <bdi dir=\"ltr\">T_s = 380+273.15 = 653.15 K</bdi> و<bdi dir=\"ltr\">T_sat = 100+273.15 = 373.15 K</bdi>. <bdi dir=\"ltr\">q″_rad = 0.72×5.67×10⁻⁸(653.15⁴−373.15⁴) ≈ 6.64 kW/m²</bdi>.</p><p>التصحيح بضيف <bdi dir=\"ltr\">¾×6.64 ≈ 4.98 kW/m²</bdi>، حوالي 8.5% من الفيض الفيلمي؛ ما بنهملو هنا. نضرب الفيض الكلي <bdi dir=\"ltr\">63.89 kW/m²</bdi> في مساحة السطح الجانبي <bdi dir=\"ltr\">π×0.008×0.45</bdi>، فالقدرة <bdi dir=\"ltr\">≈ 723 W</bdi>. إهمال الإشعاع بيدي 666 W، وإضافة كل الإشعاع بغير تصحيح بتدي 741 W. قيمة 6.4 W تقريب مساحة الطرفين بدل مساحة السطح الجانبي.</p>"
+        "w": "<p>الغشاء المستمر هو دليل النمط الفيلمي. <bdi dir=\"ltr\">ΔT = 280 K</bdi> و<bdi dir=\"ltr\">D = 0.008 m</bdi>. نصحح الحرارة الكامنة في العلاقة: <bdi dir=\"ltr\" style=\"display:block;text-align:left;margin-block:3px;overflow-wrap:anywhere\">h′ = 2257000 + 0.4×1980×280 = 2478760 J/kg</bdi>.</p><p>علاقة الفيلم <bdi dir=\"ltr\" style=\"display:block;text-align:left;margin-block:3px;overflow-wrap:anywhere\">q″_film = 0.62[g k_v³ ρ_v(ρ_l−ρ_v)h′/(μ_v D ΔT)]^(1/4) ΔT ≈ 58.9 kW/m²</bdi>. خواص البخار عند متوسط <bdi dir=\"ltr\">(380+100)/2 = 240°C</bdi>. وحساب الإشعاع لازم Kelvin: <bdi dir=\"ltr\">T_s = 380+273.15 = 653.15 K</bdi> و<bdi dir=\"ltr\" style=\"display:block;text-align:left;margin-block:3px;overflow-wrap:anywhere\">T_sat = 100+273.15 = 373.15 K</bdi>. <bdi dir=\"ltr\" style=\"display:block;text-align:left;margin-block:3px;overflow-wrap:anywhere\">q″_rad = 0.72×5.67×10⁻⁸(653.15⁴−373.15⁴) ≈ 6.64 kW/m²</bdi>.</p><p>التصحيح بضيف <bdi dir=\"ltr\">¾×6.64 ≈ 4.98 kW/m²</bdi>، حوالي 8.5% من الفيض الفيلمي؛ ما بنهملو هنا. نضرب الفيض الكلي <bdi dir=\"ltr\">63.89 kW/m²</bdi> في مساحة السطح الجانبي <bdi dir=\"ltr\">π×0.008×0.45</bdi>، فالقدرة <bdi dir=\"ltr\">≈ 723 W</bdi>. إهمال الإشعاع بيدي 666 W، وإضافة كل الإشعاع بغير تصحيح بتدي 741 W. قيمة 6.4 W تقريب مساحة الطرفين بدل مساحة السطح الجانبي.</p>"
       }
     ],
     "extra": [
@@ -188,7 +188,7 @@ window.M37_HMT2_CONTENT[1] = [
           "100.9°C"
         ],
         "a": 1,
-        "w": "<p>المطلوب حرارة الجدار، فبنحل معادلة Rohsenow عكسياً. نحول الفيض <bdi dir=\"ltr\">95000 W/m²</bdi> والحرارة الكامنة <bdi dir=\"ltr\">2257000 J/kg</bdi>.</p><p>بنحسب <bdi dir=\"ltr\">K = μ_l h_fg √(g(ρ_l−ρ_v)/σ) ≈ 254145 W/m²</bdi>. لأن النسبة داخل قوس تكعيبي، <bdi dir=\"ltr\">ΔT = (95000/254145)^(1/3) (0.013×2257000×1.75/4217) = 8.77 K</bdi>.</p><p>نضيف فرق الحرارة لحرارة التشبع: <bdi dir=\"ltr\">T_s = 108.77°C</bdi>. الجذر التربيعي غلط لأنو الأس الخارجي في Rohsenow تلاتة، ما اتنين.</p>"
+        "w": "<p>المطلوب حرارة الجدار، فبنحل معادلة Rohsenow عكسياً. نحول الفيض <bdi dir=\"ltr\">95000 W/m²</bdi> والحرارة الكامنة <bdi dir=\"ltr\">2257000 J/kg</bdi>.</p><p>بنحسب <bdi dir=\"ltr\" style=\"display:block;text-align:left;margin-block:3px;overflow-wrap:anywhere\">K = μ_l h_fg √(g(ρ_l−ρ_v)/σ) ≈ 254145 W/m²</bdi>. لأن النسبة داخل قوس تكعيبي، <bdi dir=\"ltr\" style=\"display:block;text-align:left;margin-block:3px;overflow-wrap:anywhere\">ΔT = (95000/254145)^(1/3) (0.013×2257000×1.75/4217) = 8.77 K</bdi>.</p><p>نضيف فرق الحرارة لحرارة التشبع: <bdi dir=\"ltr\">T_s = 108.77°C</bdi>. الجذر التربيعي غلط لأنو الأس الخارجي في Rohsenow تلاتة، ما اتنين.</p>"
       },
       {
         "id": "pool-enhance",
@@ -267,11 +267,11 @@ window.M37_HMT2_CONTENT[1] = [
     "exp": [
       "عشان يتكثف البخار على سطح لازم <bdi dir=\"ltr\">T_s &lt; T_sat</bdi> عند ضغط البخار. لو المكثّف بلّل السطح كغشاء، الغشاء يقاوم انتقال الحرارة؛ لو اتجمع في قطرات مع مناطق مكشوفة، المقاومة ممكن تقل.",
       "في Nusselt للصفيحة الرأسية: بخار ساكن تقريباً، سطح بحرارة ثابتة، خواص ثابتة وغشاء صفائحي، الحرارة بتعبر الفيلم بالتوصيل. من ميزان القوى يطلع تصريف المكثّف متناسب مع <bdi dir=\"ltr\">δ³</bdi>؛ وميزان الطاقة المحلي يدي <bdi dir=\"ltr\">dṁ/dx ∝ 1/δ</bdi>. بجمعهم <bdi dir=\"ltr\">δ³ dδ ∝ dx</bdi>، وبعد التكامل <bdi dir=\"ltr\">δ ∝ x^(1/4)</bdi>.",
-      "المعامل المحلي <bdi dir=\"ltr\">h_x = k_l/δ(x) ∝ x^(−1/4)</bdi>. المتوسط من بداية الصفيحة لنهايتها <bdi dir=\"ltr\">h̄ = (1/L)∫₀ᴸ h_x dx = (4/3)h_L</bdi>. السطح فوق الفيلم رقيق ومعامل انتقاله أكبر، عشان كده المتوسط أعلى من قيمة النهاية.",
+      "المعامل المحلي <bdi dir=\"ltr\">h_x = k_l/δ(x) ∝ x^(−1/4)</bdi>. المتوسط من بداية الصفيحة لنهايتها <bdi dir=\"ltr\" style=\"display:block;text-align:left;margin-block:3px;overflow-wrap:anywhere\">h̄ = (1/L)∫₀ᴸ h_x dx = (4/3)h_L</bdi>. السطح فوق الفيلم رقيق ومعامل انتقاله أكبر، عشان كده المتوسط أعلى من قيمة النهاية.",
       "لو العرض <bdi dir=\"ltr\">b</bdi> ومعدل المكثّف عند أسفلها <bdi dir=\"ltr\">ṁ</bdi>، يبقى <bdi dir=\"ltr\">Re = 4ṁ/(b μ_l)</bdi>. التقسيم التقريبي في السلايدات: أقل من 30 صفائحي بلا موجات، من 30 لحد 1800 صفائحي موجي، وبعدها مضطرب. لو حسبت Re من افتراض أولي، اتأكد بعد الحل إنو في مدى العلاقة.",
-      "باستخدام <bdi dir=\"ltr\">X = (g/ν_l²)^(1/3)</bdi> وتقريب <bdi dir=\"ltr\">ρ_v ≪ ρ_l</bdi>: الصفائحي الملس <bdi dir=\"ltr\">h̄ = 1.47 k_l Re^(−1/3) X</bdi>؛ الموجي <bdi dir=\"ltr\">h̄ = Re k_l X/(1.08 Re^1.22−5.2)</bdi>؛ المضطرب <bdi dir=\"ltr\">h̄ = Re k_l X/[8750 + 58 Pr_l^(−1/2)(Re^0.75−253)]</bdi>. خواص السائل بتتقيّم عند حرارة الفيلم، وفرق الحرارة بين البخار المشبع والجدار.",
+      "باستخدام <bdi dir=\"ltr\">X = (g/ν_l²)^(1/3)</bdi> وتقريب <bdi dir=\"ltr\">ρ_v ≪ ρ_l</bdi>: الصفائحي الملس <bdi dir=\"ltr\">h̄ = 1.47 k_l Re^(−1/3) X</bdi>؛ الموجي <bdi dir=\"ltr\" style=\"display:block;text-align:left;margin-block:3px;overflow-wrap:anywhere\">h̄ = Re k_l X/(1.08 Re^1.22−5.2)</bdi>؛ المضطرب <bdi dir=\"ltr\" style=\"display:block;text-align:left;margin-block:3px;overflow-wrap:anywhere\">h̄ = Re k_l X/[8750 + 58 Pr_l^(−1/2)(Re^0.75−253)]</bdi>. خواص السائل بتتقيّم عند حرارة الفيلم، وفرق الحرارة بين البخار المشبع والجدار.",
       "رسم المحاضرة في سلايد 48 بيقارن <bdi dir=\"ltr\">h̄(ν_l²/g)^(1/3)/k_l</bdi> مع <bdi dir=\"ltr\">Re</bdi>؛ في الفرع المضطرب منحنيات <bdi dir=\"ltr\">Pr_l</bdi> المختلفة بتدي قيم مختلفة عند نفس Re.",
-      "التصحيح <bdi dir=\"ltr\">h*_fg = h_fg + 0.68 c_pl (T_sat − T_s)</bdi> يحسب أثر تبريد المكثف والتوزيع غير الخطي في تحليل المحاضرة. حل الصفيحة فيه <bdi dir=\"ltr\">Q̇ = h̄ A(T_sat−T_s)</bdi>؛ وضمن تقريب المحاضرة <bdi dir=\"ltr\">ṁ = Q̇/h*_fg</bdi>."
+      "التصحيح <bdi dir=\"ltr\" style=\"display:block;text-align:left;margin-block:3px;overflow-wrap:anywhere\">h*_fg = h_fg + 0.68 c_pl (T_sat − T_s)</bdi> يحسب أثر تبريد المكثف والتوزيع غير الخطي في تحليل المحاضرة. حل الصفيحة فيه <bdi dir=\"ltr\">Q̇ = h̄ A(T_sat−T_s)</bdi>؛ وضمن تقريب المحاضرة <bdi dir=\"ltr\">ṁ = Q̇/h*_fg</bdi>."
     ],
     "quiz": [
       {
@@ -284,7 +284,7 @@ window.M37_HMT2_CONTENT[1] = [
           "δ_B/δ_A = 2, h_B/h_A = 1/2, h̄/h_B = 3/4"
         ],
         "a": 0,
-        "w": "<p>نقيس x من أعلى الصفيحة. ميزان القوى بيدي توزيع سرعة الفيلم؛ بتكاملو عبر السماكة نلقى <bdi dir=\"ltr\">ṁ ∝ δ³</bdi>. ومن التوصيل عبر الفيلم <bdi dir=\"ltr\">dṁ/dx ∝ 1/δ</bdi>. إذن <bdi dir=\"ltr\">δ³dδ ∝ dx</bdi>، وبالتكامل من بداية الفيلم <bdi dir=\"ltr\">δ⁴ ∝ x</bdi>.</p><p>النسبة <bdi dir=\"ltr\">δ_B/δ_A = 16^(1/4) = 2</bdi>. وبما إنو <bdi dir=\"ltr\">h_x = k_l/δ</bdi> يبقى <bdi dir=\"ltr\">h_B/h_A = 1/2</bdi>، ما 2؛ زيادة السمك معناها مقاومة أكبر.</p><p>قرب أعلى الصفيحة الفيلم أرق، فمعامل انتقال الحرارة أكبر من قيمتو عند B. فعلاً المتوسط <bdi dir=\"ltr\">h̄ = (1/x_B)∫₀ˣᴮ h_B (x/x_B)^(−1/4) dx = (4/3)h_B</bdi>. الرقم 3/4 بقلب نسبة المتوسط للقيمة المحلية.</p>"
+        "w": "<p>نقيس x من أعلى الصفيحة. ميزان القوى بيدي توزيع سرعة الفيلم؛ بتكاملو عبر السماكة نلقى <bdi dir=\"ltr\">ṁ ∝ δ³</bdi>. ومن التوصيل عبر الفيلم <bdi dir=\"ltr\">dṁ/dx ∝ 1/δ</bdi>. إذن <bdi dir=\"ltr\">δ³dδ ∝ dx</bdi>، وبالتكامل من بداية الفيلم <bdi dir=\"ltr\">δ⁴ ∝ x</bdi>.</p><p>النسبة <bdi dir=\"ltr\">δ_B/δ_A = 16^(1/4) = 2</bdi>. وبما إنو <bdi dir=\"ltr\">h_x = k_l/δ</bdi> يبقى <bdi dir=\"ltr\">h_B/h_A = 1/2</bdi>، ما 2؛ زيادة السمك معناها مقاومة أكبر.</p><p>قرب أعلى الصفيحة الفيلم أرق، فمعامل انتقال الحرارة أكبر من قيمتو عند B. فعلاً المتوسط <bdi dir=\"ltr\" style=\"display:block;text-align:left;margin-block:3px;overflow-wrap:anywhere\">h̄ = (1/x_B)∫₀ˣᴮ h_B (x/x_B)^(−1/4) dx = (4/3)h_B</bdi>. الرقم 3/4 بقلب نسبة المتوسط للقيمة المحلية.</p>"
       },
       {
         "id": "condense-smooth",
@@ -296,7 +296,7 @@ window.M37_HMT2_CONTENT[1] = [
           "Re = 20,000, turbulent, 16.5 kW/(m²·K)"
         ],
         "a": 1,
-        "w": "<p>نحول التصريف <bdi dir=\"ltr\">0.7875 g/s = 0.0007875 kg/s</bdi>. <bdi dir=\"ltr\">Re = 4×0.0007875/(0.50×0.000315) = 20</bdi>، أقل من 30، فالنمط صفائحي من غير موجات.</p><p>نستخدم العلاقة الملساء <bdi dir=\"ltr\">h̄ = 1.47 k_l Re^(−1/3)(g/ν_l²)^(1/3)</bdi>. بالتعويض <bdi dir=\"ltr\">(g/ν_l²)^(1/3) ≈ 45194 m⁻¹</bdi>؛ <bdi dir=\"ltr\">h̄ ≈ 1.47×0.675×20^(−1/3)×45194 ≈ 16520 W/(m²·K)</bdi>.</p><p>القيمة 5 بتطلع لو نسيت عامل 4 في تعريف Re للفيلم؛ والقيمة 20000 معناها اتعاملت مع g/s كأنها kg/s.</p>"
+        "w": "<p>نحول التصريف <bdi dir=\"ltr\">0.7875 g/s = 0.0007875 kg/s</bdi>. <bdi dir=\"ltr\" style=\"display:block;text-align:left;margin-block:3px;overflow-wrap:anywhere\">Re = 4×0.0007875/(0.50×0.000315) = 20</bdi>، أقل من 30، فالنمط صفائحي من غير موجات.</p><p>نستخدم العلاقة الملساء <bdi dir=\"ltr\" style=\"display:block;text-align:left;margin-block:3px;overflow-wrap:anywhere\">h̄ = 1.47 k_l Re^(−1/3)(g/ν_l²)^(1/3)</bdi>. بالتعويض <bdi dir=\"ltr\">(g/ν_l²)^(1/3) ≈ 45194 m⁻¹</bdi>؛ <bdi dir=\"ltr\" style=\"display:block;text-align:left;margin-block:3px;overflow-wrap:anywhere\">h̄ ≈ 1.47×0.675×20^(−1/3)×45194 ≈ 16520 W/(m²·K)</bdi>.</p><p>القيمة 5 بتطلع لو نسيت عامل 4 في تعريف Re للفيلم؛ والقيمة 20000 معناها اتعاملت مع g/s كأنها kg/s.</p>"
       },
       {
         "id": "condense-wavy",
@@ -308,7 +308,7 @@ window.M37_HMT2_CONTENT[1] = [
           "Re ≈ 420; wavy laminar; h̄ ≈ 6.26 kW/(m²·K)"
         ],
         "a": 2,
-        "w": "<p>عند نهاية الصفيحة أول خطوة في الاختيار <bdi dir=\"ltr\">Re = 4×0.01654/(0.50×0.000315) ≈ 420</bdi>. ده أكبر من 30 وأقل من 1800، فالنمط موجي صفائحي.</p><p>نستخدم علاقة Kutateladze: <bdi dir=\"ltr\">h̄ = 420×0.675×45194/(1.08×420^1.22−5.2) ≈ 7502 W/(m²·K)</bdi>. قيمة <bdi dir=\"ltr\">45194 m⁻¹</bdi> من <bdi dir=\"ltr\">(g/ν_l²)^(1/3)</bdi>.</p><p>لو نسيت عامل 4 في Re بتطلع 105 وبتستخدم النمط الموجي برقم غلط، فيديك حوالي <bdi dir=\"ltr\">10.32 kW/(m²·K)</bdi>. ولو استخدمت أس 1.25 عوض 1.22 في المقام يطلع حوالي 6.26، وده أس ما موجود في العلاقة. علاقة الملس ما بتنطبق لأن شرطها <bdi dir=\"ltr\">Re &lt; 30</bdi>.</p>"
+        "w": "<p>عند نهاية الصفيحة أول خطوة في الاختيار <bdi dir=\"ltr\" style=\"display:block;text-align:left;margin-block:3px;overflow-wrap:anywhere\">Re = 4×0.01654/(0.50×0.000315) ≈ 420</bdi>. ده أكبر من 30 وأقل من 1800، فالنمط موجي صفائحي.</p><p>نستخدم علاقة Kutateladze: <bdi dir=\"ltr\" style=\"display:block;text-align:left;margin-block:3px;overflow-wrap:anywhere\">h̄ = 420×0.675×45194/(1.08×420^1.22−5.2) ≈ 7502 W/(m²·K)</bdi>. قيمة <bdi dir=\"ltr\">45194 m⁻¹</bdi> من <bdi dir=\"ltr\">(g/ν_l²)^(1/3)</bdi>.</p><p>لو نسيت عامل 4 في Re بتطلع 105 وبتستخدم النمط الموجي برقم غلط، فيديك حوالي <bdi dir=\"ltr\">10.32 kW/(m²·K)</bdi>. ولو استخدمت أس 1.25 عوض 1.22 في المقام يطلع حوالي 6.26، وده أس ما موجود في العلاقة. علاقة الملس ما بتنطبق لأن شرطها <bdi dir=\"ltr\">Re &lt; 30</bdi>.</p>"
       },
       {
         "id": "condense-turbulent",
@@ -320,7 +320,7 @@ window.M37_HMT2_CONTENT[1] = [
           "Re = 2400; turbulent; 8.37 kW/(m²·K)"
         ],
         "a": 1,
-        "w": "<p>بنحسب Re عند نهاية الصفيحة من التصريف والعرض <bdi dir=\"ltr\">Re = 4×0.0945/(0.50×0.000315) = 2400</bdi>. ده أعلى من 1800؛ نختار النمط المضطرب.</p><p>علاقة Labuntsov: <bdi dir=\"ltr\">h̄ = Re k_l (g/ν_l²)^(1/3)/[8750 + 58 Pr_l^(−1/2)(Re^0.75−253)]</bdi>. نعوّض <bdi dir=\"ltr\">Re=2400, Pr_l=2.0, k_l=0.675, (g/ν_l²)^(1/3)=45194 m⁻¹</bdi>؛ الناتج <bdi dir=\"ltr\">≈ 5887 W/(m²·K)</bdi>.</p><p>الناتج متوسط المعامل على الصفيحة كلها، مش القيمة المحلية عند النهاية. لو قسمت على 8750 براهو، حتهمل الحد المعتمد على Pr وRe وتطلع حوالي <bdi dir=\"ltr\">8.37 kW/(m²·K)</bdi>.</p>"
+        "w": "<p>بنحسب Re عند نهاية الصفيحة من التصريف والعرض <bdi dir=\"ltr\" style=\"display:block;text-align:left;margin-block:3px;overflow-wrap:anywhere\">Re = 4×0.0945/(0.50×0.000315) = 2400</bdi>. ده أعلى من 1800؛ نختار النمط المضطرب.</p><p>علاقة Labuntsov: <bdi dir=\"ltr\" style=\"display:block;text-align:left;margin-block:3px;overflow-wrap:anywhere\">h̄ = Re k_l (g/ν_l²)^(1/3)/[8750 + 58 Pr_l^(−1/2)(Re^0.75−253)]</bdi>. نعوّض <bdi dir=\"ltr\" style=\"display:block;text-align:left;margin-block:3px;overflow-wrap:anywhere\">Re=2400, Pr_l=2.0, k_l=0.675, (g/ν_l²)^(1/3)=45194 m⁻¹</bdi>؛ الناتج <bdi dir=\"ltr\">≈ 5887 W/(m²·K)</bdi>.</p><p>الناتج متوسط المعامل على الصفيحة كلها، مش القيمة المحلية عند النهاية. لو قسمت على 8750 براهو، حتهمل الحد المعتمد على Pr وRe وتطلع حوالي <bdi dir=\"ltr\">8.37 kW/(m²·K)</bdi>.</p>"
       }
     ],
     "extra": [
@@ -334,7 +334,7 @@ window.M37_HMT2_CONTENT[1] = [
           "114.5 kW and 0.0496 kg/s"
         ],
         "a": 3,
-        "w": "<p>البخار أعلى من الحيطة بـ <bdi dir=\"ltr\">ΔT = 18 K</bdi>. وجه واحد بس مبلول، فالمساحة <bdi dir=\"ltr\">A = 1.50×0.80 = 1.20 m²</bdi>. <bdi dir=\"ltr\">Q̇ = h̄ A ΔT = 5300×1.20×18 = 114480 W</bdi>.</p><p>نحسب تصحيح تبريد المكثّف: <bdi dir=\"ltr\">h*_fg = 2257 + 0.68×4.218×18 = 2308.6 kJ/kg = 2.3086×10⁶ J/kg</bdi>. يبقى <bdi dir=\"ltr\">ṁ = 114480/(2.3086×10⁶) ≈ 0.0496 kg/s</bdi>.</p><p>البديل 0.0507 بياخد <bdi dir=\"ltr\">h_fg</bdi> من غير التصحيح. استخدام الوجهين يضاعف الناتجين، لكن المعطى وجه واحد.</p>"
+        "w": "<p>البخار أعلى من الحيطة بـ <bdi dir=\"ltr\">ΔT = 18 K</bdi>. وجه واحد بس مبلول، فالمساحة <bdi dir=\"ltr\">A = 1.50×0.80 = 1.20 m²</bdi>. <bdi dir=\"ltr\" style=\"display:block;text-align:left;margin-block:3px;overflow-wrap:anywhere\">Q̇ = h̄ A ΔT = 5300×1.20×18 = 114480 W</bdi>.</p><p>نحسب تصحيح تبريد المكثّف: <bdi dir=\"ltr\" style=\"display:block;text-align:left;margin-block:3px;overflow-wrap:anywhere\">h*_fg = 2257 + 0.68×4.218×18 = 2308.6 kJ/kg = 2.3086×10⁶ J/kg</bdi>. يبقى <bdi dir=\"ltr\" style=\"display:block;text-align:left;margin-block:3px;overflow-wrap:anywhere\">ṁ = 114480/(2.3086×10⁶) ≈ 0.0496 kg/s</bdi>.</p><p>البديل 0.0507 بياخد <bdi dir=\"ltr\">h_fg</bdi> من غير التصحيح. استخدام الوجهين يضاعف الناتجين، لكن المعطى وجه واحد.</p>"
       },
       {
         "id": "condense-unmeasured",
@@ -346,7 +346,7 @@ window.M37_HMT2_CONTENT[1] = [
           "Re ≈ 680, h̄ ≈ 5.04 kW/(m²·K), Q̇ ≈ 56.7 kW, ṁ ≈ 0.0246 kg/s."
         ],
         "a": 0,
-        "w": "<p>ما عندنا تصريف نقيس بيهو Re، فبنبدأ بتجربة العلاقة الموجية. <bdi dir=\"ltr\">ΔT = 15 K</bdi>؛ <bdi dir=\"ltr\">h*_fg = [2257 + 0.68×4.22×15]×1000 = 2.3000×10⁶ J/kg</bdi>؛ و<bdi dir=\"ltr\">X = (g/ν_l²)^(1/3) ≈ 44828 m⁻¹</bdi>.</p><p>التعويض في علاقة Reynolds: <bdi dir=\"ltr\">Re = [4.81 + 3.70×1.25×0.672×15×44828/(0.000320×2.3000×10⁶)]^0.820 ≈ 680</bdi>. لأن <bdi dir=\"ltr\">30 &lt; 680 &lt; 1800</bdi> ما بنرفض الفرض الموجي.</p><p>معامل المتوسط <bdi dir=\"ltr\">h̄ = 680×0.672×44828/(1.08×680^1.22−5.2) ≈ 6655 W/(m²·K)</bdi>. وجه واحد مساحته <bdi dir=\"ltr\">1.25×0.60 = 0.75 m²</bdi>؛ <bdi dir=\"ltr\">Q̇ = 6655×0.75×15 ≈ 74866 W</bdi>؛ <bdi dir=\"ltr\">ṁ = 74866/(2.3000×10⁶) ≈ 0.03255 kg/s</bdi>.</p><p>فحص أخير: التصريف المحسوب يرجع <bdi dir=\"ltr\">4ṁ/(b μ_l) ≈ 678</bdi>، قريب من 680 بسبب تقريب العلاقات. مضاعفة المساحة خطأ لأن السؤال قال وجه واحد. معامل 5.04 تقريباً ناتج تطبيق علاقة الفيلم الأملس خارج مداها.</p>"
+        "w": "<p>ما عندنا تصريف نقيس بيهو Re، فبنبدأ بتجربة العلاقة الموجية. <bdi dir=\"ltr\">ΔT = 15 K</bdi>؛ <bdi dir=\"ltr\" style=\"display:block;text-align:left;margin-block:3px;overflow-wrap:anywhere\">h*_fg = [2257 + 0.68×4.22×15]×1000 = 2.3000×10⁶ J/kg</bdi>؛ و<bdi dir=\"ltr\" style=\"display:block;text-align:left;margin-block:3px;overflow-wrap:anywhere\">X = (g/ν_l²)^(1/3) ≈ 44828 m⁻¹</bdi>.</p><p>التعويض في علاقة Reynolds: <bdi dir=\"ltr\" style=\"display:block;text-align:left;margin-block:3px;overflow-wrap:anywhere\">Re = [4.81 + 3.70×1.25×0.672×15×44828/(0.000320×2.3000×10⁶)]^0.820 ≈ 680</bdi>. لأن <bdi dir=\"ltr\">30 &lt; 680 &lt; 1800</bdi> ما بنرفض الفرض الموجي.</p><p>معامل المتوسط <bdi dir=\"ltr\" style=\"display:block;text-align:left;margin-block:3px;overflow-wrap:anywhere\">h̄ = 680×0.672×44828/(1.08×680^1.22−5.2) ≈ 6655 W/(m²·K)</bdi>. وجه واحد مساحته <bdi dir=\"ltr\">1.25×0.60 = 0.75 m²</bdi>؛ <bdi dir=\"ltr\">Q̇ = 6655×0.75×15 ≈ 74866 W</bdi>؛ <bdi dir=\"ltr\" style=\"display:block;text-align:left;margin-block:3px;overflow-wrap:anywhere\">ṁ = 74866/(2.3000×10⁶) ≈ 0.03255 kg/s</bdi>.</p><p>فحص أخير: التصريف المحسوب يرجع <bdi dir=\"ltr\">4ṁ/(b μ_l) ≈ 678</bdi>، قريب من 680 بسبب تقريب العلاقات. مضاعفة المساحة خطأ لأن السؤال قال وجه واحد. معامل 5.04 تقريباً ناتج تطبيق علاقة الفيلم الأملس خارج مداها.</p>"
       },
       {
         "id": "condense-model",
@@ -365,7 +365,7 @@ window.M37_HMT2_CONTENT[1] = [
   {
     "exp": [
       "للصفيحة المائلة، لو الفيلم صفائحي، نسبة المعامل للصفيحة الرأسية <bdi dir=\"ltr\">h̄_θ/h̄_vert = (cos θ)^(1/4)</bdi>، والزاوية محسوبة من الرأسي. الأنبوب الرأسي ينفع تعاملو زي الصفيحة الرأسية لو القطر كبير مقارنة بسمك الفيلم.",
-      "في التكثيف الفيلمي الصفائحي على أنبوب أفقي أو كرة، الصيغة الهندسية <bdi dir=\"ltr\">h̄ = C[g ρ_l(ρ_l−ρ_v) h*_fg k_l³/(μ_l D ΔT)]^(1/4)</bdi>؛ <bdi dir=\"ltr\">C = 0.729</bdi> للأنبوب و<bdi dir=\"ltr\">0.815</bdi> للكرة. المساحة: <bdi dir=\"ltr\">πDL</bdi> للسطح الجانبي و<bdi dir=\"ltr\">πD²</bdi> لسطح الكرة.",
+      "في التكثيف الفيلمي الصفائحي على أنبوب أفقي أو كرة، الصيغة الهندسية <bdi dir=\"ltr\" style=\"display:block;text-align:left;margin-block:3px;overflow-wrap:anywhere\">h̄ = C[g ρ_l(ρ_l−ρ_v) h*_fg k_l³/(μ_l D ΔT)]^(1/4)</bdi>؛ <bdi dir=\"ltr\">C = 0.729</bdi> للأنبوب و<bdi dir=\"ltr\">0.815</bdi> للكرة. المساحة: <bdi dir=\"ltr\">πDL</bdi> للسطح الجانبي و<bdi dir=\"ltr\">πD²</bdi> لسطح الكرة.",
       "في حزمة أفقية يقع المكثّف من الأنابيب الأعلى على البتحتها. <bdi dir=\"ltr\">h̄_stack = h̄_single/N^(1/4)</bdi> حيث <bdi dir=\"ltr\">N</bdi> عدد الأنابيب فوق بعض في كل عمود؛ المساحة الكلية تشمل كل الأنابيب.",
       "في التكثيف بالقطرات السطح ما بيتغطى كله بغشاء عازل. معامل كبير يعني مساحة أقل عند نفس القدرة وفرق الحرارة، لكن صعب نحافظ على التكثيف بالقطرات. علاقة Griffith المذكورة في المحاضرة خاصة ببخار الموية على النحاس وفي حدود درجات الحرارة المعطاة، ما لكل سطح.",
       "أنبوب الحرارة بنقل الطاقة بالتبخر عند الطرف الساخن، انتقال البخار، التكثيف في الطرف البارد ورجوع السائل. نقارن بقضيب صلب عبر ميزان Fourier <bdi dir=\"ltr\">Q̇ = k A ΔT/L</bdi>.",
@@ -382,7 +382,7 @@ window.M37_HMT2_CONTENT[1] = [
           "6200 W/(m²·K)"
         ],
         "a": 1,
-        "w": "<p>قوة الجاذبية في اتجاه الفيلم صارت <bdi dir=\"ltr\">g cos(60°) = 0.5g</bdi>. لأن الجاذبية في العلاقة للقوة ¼: <bdi dir=\"ltr\">h̄_θ = 6200(0.5)^(1/4) ≈ 5214 W/(m²·K)</bdi>.</p><p>الـ5980 تقريباً بتطلع لو استخدمت <bdi dir=\"ltr\">sin 60°</bdi> كأن الزاوية محسوبة من الأفقي. والقيمة 4380 بتطلع من جذر تربيعي لـ0.5 بدل الجذر الرابع.</p>"
+        "w": "<p>قوة الجاذبية في اتجاه الفيلم صارت <bdi dir=\"ltr\">g cos(60°) = 0.5g</bdi>. لأن الجاذبية في العلاقة للقوة ¼: <bdi dir=\"ltr\" style=\"display:block;text-align:left;margin-block:3px;overflow-wrap:anywhere\">h̄_θ = 6200(0.5)^(1/4) ≈ 5214 W/(m²·K)</bdi>.</p><p>الـ5980 تقريباً بتطلع لو استخدمت <bdi dir=\"ltr\">sin 60°</bdi> كأن الزاوية محسوبة من الأفقي. والقيمة 4380 بتطلع من جذر تربيعي لـ0.5 بدل الجذر الرابع.</p>"
       },
       {
         "id": "geo-horizontal-tube",
@@ -394,7 +394,7 @@ window.M37_HMT2_CONTENT[1] = [
           "7.64 kW"
         ],
         "a": 0,
-        "w": "<p>أنبوب أفقي مع فيلم صفائحي، فنختار معامل الشكل 0.729. نحول <bdi dir=\"ltr\">D = 0.028 m</bdi> و<bdi dir=\"ltr\">h*_fg = 2.448×10⁶ J/kg</bdi>.</p><p>بالتعويض <bdi dir=\"ltr\">h̄ = 0.729[9.81×991×(991−0.084)×2.448×10⁶×0.631³/(0.000680×0.028×12)]^(1/4) ≈ 9251 W/(m²·K)</bdi>.</p><p>المساحة الجانبية <bdi dir=\"ltr\">π×0.028×0.70 ≈ 0.06158 m²</bdi>؛ <bdi dir=\"ltr\">Q̇ = h̄ A ΔT ≈ 6836 W = 6.84 kW</bdi>. الناتج حوالي <bdi dir=\"ltr\">9.77 kW/m</bdi> لكل متر، لكن الجزء المطلوب طولو 0.70 m.</p>"
+        "w": "<p>أنبوب أفقي مع فيلم صفائحي، فنختار معامل الشكل 0.729. نحول <bdi dir=\"ltr\">D = 0.028 m</bdi> و<bdi dir=\"ltr\">h*_fg = 2.448×10⁶ J/kg</bdi>.</p><p>بالتعويض <bdi dir=\"ltr\" style=\"display:block;text-align:left;margin-block:3px;overflow-wrap:anywhere\">h̄ = 0.729[9.81×991×(991−0.084)×2.448×10⁶×0.631³/(0.000680×0.028×12)]^(1/4) ≈ 9251 W/(m²·K)</bdi>.</p><p>المساحة الجانبية <bdi dir=\"ltr\">π×0.028×0.70 ≈ 0.06158 m²</bdi>؛ <bdi dir=\"ltr\" style=\"display:block;text-align:left;margin-block:3px;overflow-wrap:anywhere\">Q̇ = h̄ A ΔT ≈ 6836 W = 6.84 kW</bdi>. الناتج حوالي <bdi dir=\"ltr\">9.77 kW/m</bdi> لكل متر، لكن الجزء المطلوب طولو 0.70 m.</p>"
       },
       {
         "id": "geo-bank",
@@ -406,7 +406,7 @@ window.M37_HMT2_CONTENT[1] = [
           "7400 W/(m²·K), 67.0 kW"
         ],
         "a": 3,
-        "w": "<p>التصريف من الأنبوب الفوق بيأثر على الأنبوب التحته في نفس العمود. هنا <bdi dir=\"ltr\">N = 2</bdi>، ما 6 ولا 12، فـ <bdi dir=\"ltr\">h̄_N = 8800/2^(1/4) ≈ 7400 W/(m²·K)</bdi>.</p><p>المساحة الكلية بتشمل كل الأنابيب: <bdi dir=\"ltr\">A = 12π×0.025×0.80 ≈ 0.7540 m²</bdi>. بالتالي <bdi dir=\"ltr\">Q̇ = 7400×0.7540×12 ≈ 66953 W = 66.95 kW</bdi>.</p><p>لو حسبت مساحة عمود واحد، تطلع قريب من 11.2 kW وده قدرة العمود بس، مش قدرة المكثّف الكامل.</p>"
+        "w": "<p>التصريف من الأنبوب الفوق بيأثر على الأنبوب التحته في نفس العمود. هنا <bdi dir=\"ltr\">N = 2</bdi>، ما 6 ولا 12، فـ <bdi dir=\"ltr\" style=\"display:block;text-align:left;margin-block:3px;overflow-wrap:anywhere\">h̄_N = 8800/2^(1/4) ≈ 7400 W/(m²·K)</bdi>.</p><p>المساحة الكلية بتشمل كل الأنابيب: <bdi dir=\"ltr\" style=\"display:block;text-align:left;margin-block:3px;overflow-wrap:anywhere\">A = 12π×0.025×0.80 ≈ 0.7540 m²</bdi>. بالتالي <bdi dir=\"ltr\" style=\"display:block;text-align:left;margin-block:3px;overflow-wrap:anywhere\">Q̇ = 7400×0.7540×12 ≈ 66953 W = 66.95 kW</bdi>.</p><p>لو حسبت مساحة عمود واحد، تطلع قريب من 11.2 kW وده قدرة العمود بس، مش قدرة المكثّف الكامل.</p>"
       },
       {
         "id": "geo-dropwise",
@@ -418,7 +418,7 @@ window.M37_HMT2_CONTENT[1] = [
           "Dropwise ≈ 0.0150 m² versus film ≈ 0.462 m²; the initial observation guarantees long-term performance."
         ],
         "a": 1,
-        "w": "<p>درجة التشبع <bdi dir=\"ltr\">73°C</bdi> داخل مدى العلاقة المعطاة؛ <bdi dir=\"ltr\">h_D = 51104 + 2044×73 = 200316 W/(m²·K)</bdi>. القيمة الثابتة للمدى الأعلى ما بتنطبق هنا.</p><p>من <bdi dir=\"ltr\">A = Q̇/(h ΔT)</bdi>: للقطرات <bdi dir=\"ltr\">A_D = 45000/(200316×15) ≈ 0.0150 m²</bdi>، وللفيلم <bdi dir=\"ltr\">A_F = 45000/(6500×15) ≈ 0.462 m²</bdi>.</p><p>التغطية بالغشاء بتضيف مقاومة؛ عشان كده مساحة الفيلم أكبر. لكن تصميم المساحة الصغيرة ما مضمون لو القطرات اتحولت لغشاء مع الزمن.</p>"
+        "w": "<p>درجة التشبع <bdi dir=\"ltr\">73°C</bdi> داخل مدى العلاقة المعطاة؛ <bdi dir=\"ltr\" style=\"display:block;text-align:left;margin-block:3px;overflow-wrap:anywhere\">h_D = 51104 + 2044×73 = 200316 W/(m²·K)</bdi>. القيمة الثابتة للمدى الأعلى ما بتنطبق هنا.</p><p>من <bdi dir=\"ltr\">A = Q̇/(h ΔT)</bdi>: للقطرات <bdi dir=\"ltr\" style=\"display:block;text-align:left;margin-block:3px;overflow-wrap:anywhere\">A_D = 45000/(200316×15) ≈ 0.0150 m²</bdi>، وللفيلم <bdi dir=\"ltr\" style=\"display:block;text-align:left;margin-block:3px;overflow-wrap:anywhere\">A_F = 45000/(6500×15) ≈ 0.462 m²</bdi>.</p><p>التغطية بالغشاء بتضيف مقاومة؛ عشان كده مساحة الفيلم أكبر. لكن تصميم المساحة الصغيرة ما مضمون لو القطرات اتحولت لغشاء مع الزمن.</p>"
       }
     ],
     "extra": [
@@ -444,7 +444,7 @@ window.M37_HMT2_CONTENT[1] = [
           "h̄ ≈ 8050 W/(m²·K) and its heat rate must be 12% higher."
         ],
         "a": 2,
-        "w": "<p>طالما القطر وفرق الحرارة والخواص نفسها، الحد المرفوع للقوة ¼ بيختصر في النسبة. ثوابت الشكل خارج القوس، فنحسب <bdi dir=\"ltr\">h̄_s = 7200×(0.815/0.729) ≈ 8049 W/(m²·K)</bdi>.</p><p>زيادة المعامل ما بالضرورة معناها زيادة نفس النسبة في القدرة. <bdi dir=\"ltr\">Q̇ = h̄ A ΔT</bdi> ومساحة الكرة مختلفة من مساحة الأنبوب، وطول الأنبوب ما معطى.</p>"
+        "w": "<p>طالما القطر وفرق الحرارة والخواص نفسها، الحد المرفوع للقوة ¼ بيختصر في النسبة. ثوابت الشكل خارج القوس، فنحسب <bdi dir=\"ltr\" style=\"display:block;text-align:left;margin-block:3px;overflow-wrap:anywhere\">h̄_s = 7200×(0.815/0.729) ≈ 8049 W/(m²·K)</bdi>.</p><p>زيادة المعامل ما بالضرورة معناها زيادة نفس النسبة في القدرة. <bdi dir=\"ltr\">Q̇ = h̄ A ΔT</bdi> ومساحة الكرة مختلفة من مساحة الأنبوب، وطول الأنبوب ما معطى.</p>"
       },
       {
         "id": "heatpipe-balance",
@@ -456,7 +456,7 @@ window.M37_HMT2_CONTENT[1] = [
           "≈56 cm²; thermal radiation between the two ends."
         ],
         "a": 0,
-        "w": "<p>في الأنبوب السائل بيتبخر عند الطرف الساخن، البخار بيتحرك للطرف البارد ويتكثف، والسائل بيرجع. انتقال الحرارة الكامنة بيخلي الأنبوب ينقل قدرة كبيرة بفرق حرارة صغير.</p><p>القضيب الصلب بنحسبو بقانون Fourier: <bdi dir=\"ltr\">A = Q̇ L/(k ΔT) = 140×0.24/(390×4) = 0.02154 m²</bdi>. كل متر مربع <bdi dir=\"ltr\">10⁴ cm²</bdi>، فالنتيجة <bdi dir=\"ltr\">≈ 215 cm²</bdi>.</p><p>الحساب ده بمدخلات جديدة ومستقلة، وما محتاج قطر من مثال السلايد.</p>"
+        "w": "<p>في الأنبوب السائل بيتبخر عند الطرف الساخن، البخار بيتحرك للطرف البارد ويتكثف، والسائل بيرجع. انتقال الحرارة الكامنة بيخلي الأنبوب ينقل قدرة كبيرة بفرق حرارة صغير.</p><p>القضيب الصلب بنحسبو بقانون Fourier: <bdi dir=\"ltr\" style=\"display:block;text-align:left;margin-block:3px;overflow-wrap:anywhere\">A = Q̇ L/(k ΔT) = 140×0.24/(390×4) = 0.02154 m²</bdi>. كل متر مربع <bdi dir=\"ltr\">10⁴ cm²</bdi>، فالنتيجة <bdi dir=\"ltr\">≈ 215 cm²</bdi>.</p><p>الحساب ده بمدخلات جديدة ومستقلة، وما محتاج قطر من مثال السلايد.</p>"
       }
     ]
   }
