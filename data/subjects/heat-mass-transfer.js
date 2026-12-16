@@ -290,7 +290,10 @@ window.M37_SUBJECT_HEAT_MASS_TRANSFER = (function(){
       var foot = box.querySelector('.hmt2-foot');
       foot.innerHTML = '<div class="hmt2-feedback" tabindex="-1"><p class="hmt2-verdict ' + (ok ? 'is-correct' : 'is-wrong') + '">' + (ok ? '✓ Correct' : '✗ Not quite') + '</p>' +
         '<p><strong>Correct answer:</strong> ' + esc(q.o[q.a]) + '</p>' + expl(q) + '</div>';
-      foot.appendChild(nb); foot.querySelector('.hmt2-feedback').focus(); return;
+      foot.appendChild(nb);
+      var feedback = foot.querySelector('.hmt2-feedback'), header = document.getElementById('site-head');
+      feedback.style.scrollMarginTop = ((header ? header.offsetHeight : 0) + 10) + 'px';
+      feedback.focus({preventScroll:true}); feedback.scrollIntoView({block:'start', behavior:'instant'}); return;
     }
     if (t.closest('.hmt2-next')){
       if (st.i + 1 < st.qs.length){ st.i++; runQuestion(box, st); } else runFinish(box, st);
