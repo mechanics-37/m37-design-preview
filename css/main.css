@@ -612,6 +612,9 @@ html,body{overflow-x:hidden}
 .m37hub .hmt2-story-step>div{padding-inline:0}
 .m37hub .hmt2-story-qty{white-space:nowrap}
 .m37hub .hmt2-story-given{margin:5px 0 10px;padding-inline-start:1.3em}
+.m37hub .hmt2-socratic [hidden]{display:none!important}
+.m37hub .hmt2-story-lock{font-size:.85rem;color:var(--muted);margin:7px 0}
+.m37hub .hmt2-story-equation math{font-size:1.08em;margin:2px auto}
 .m37hub .hmt2-story-equation{padding:6px 8px;border:1px solid var(--line);border-radius:6px;text-align:center;font-family:var(--mono,monospace);font-size:.84rem;overflow-wrap:anywhere}
 .m37hub .hmt2-story-number{display:flex;flex-wrap:wrap;align-items:end;gap:5px 8px;margin:6px 0}
 .m37hub .hmt2-story-number label{display:grid;gap:3px;min-width:0;flex:1 1 135px}
