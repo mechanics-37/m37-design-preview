@@ -316,6 +316,25 @@ window.M37_SUBJECT_HEAT_MASS_TRANSFER = (function(){
     submitButton.onclick = function(){ submit(false); };
     if (expiredOnLoad) submit(true); else save();
   }
+  function socraticUnlock(box,ok){
+    var next=box.querySelector(':scope > .hmt2-story-unlock');
+    if(!next) return;
+    var label=box.querySelector(':scope > .hmt2-story-lock');
+    if(!ok && !next.hidden){
+      next.querySelectorAll('details[open]').forEach(function(d){d.open=false;});
+      next.querySelectorAll('form').forEach(function(f){f.reset();});
+      next.querySelectorAll('[role=status]').forEach(function(msg){msg.textContent=''; delete msg.dataset.result;});
+      next.querySelectorAll('.hmt2-story-unlock').forEach(function(el){el.hidden=true;});
+      next.querySelectorAll('.hmt2-story-lock').forEach(function(el){el.hidden=false;});
+    }
+    next.hidden=!ok; label.hidden=ok;
+  }
+  document.addEventListener('input',function(e){
+    var f=e.target.closest('.hmt2-story-number');
+    if(!f) return;
+    var msg=f.querySelector('[role=status]');
+    msg.textContent=''; delete msg.dataset.result; socraticUnlock(f.parentElement,false);
+  });
   document.addEventListener('submit', function(e){
     var f=e.target;
     if(!f.matches('.hmt2-story-number')) return;
@@ -326,6 +345,7 @@ window.M37_SUBJECT_HEAT_MASS_TRANSFER = (function(){
     var msg=f.querySelector('[role=status]');
     msg.textContent=ok?'صحيح. جرّب الخطوة التالية.':(valid?f.dataset.retry:'أدخل رقماً فقط. الوحدة مبيّنة بجانب الحقل.');
     msg.dataset.result=ok?'correct':'retry';
+    socraticUnlock(f.parentElement,ok);
   });
   document.addEventListener('click', function(e){
     var t = e.target; if (!t || !t.closest) return;
@@ -334,6 +354,13 @@ window.M37_SUBJECT_HEAT_MASS_TRANSFER = (function(){
       var p = loadP(); p[b.getAttribute('data-k')] = true; saveP(p);
       var note = document.createElement('p'); note.className = 'note done-note'; note.style.marginTop = '10px'; note.textContent = b.closest('.hmt2-teaching') ? 'تمت القراءة ✓' : '✓ Done.';
       b.replaceWith(note); refreshUI(parseInt(b.getAttribute('data-k'), 10)); return;
+    }
+    var diagram=t.closest('.hmt2-story-diagram-choice');
+    if(diagram){
+      var d=diagram.closest('.hmt2-story-diagram-check'), msg=d.querySelector('[role=status]'), ok=diagram.dataset.diagramChoice==='2';
+      d.querySelectorAll('.hmt2-story-diagram-choice').forEach(function(btn){btn.setAttribute('aria-pressed',btn===diagram?'true':'false');});
+      msg.textContent=diagram.dataset.diagramFeedback; msg.dataset.result=ok?'correct':'retry';
+      socraticUnlock(d,ok); return;
     }
     var choice = t.closest('.hmt2-story-choice');
     if (choice){
@@ -489,11 +516,23 @@ window.M37_SUBJECT_HEAT_MASS_TRANSFER = (function(){
     function drawer(title,body){return '<details class="hmt2-l2-box hmt2-story-drawer"><summary>'+title+'</summary><div class="hmt2-l2-boxbody">'+body+'</div></details>';}
     function guide(rows,numbered){var tag=numbered?'ol':'ul';return '<'+tag+'>'+rows.map(function(pair){return '<li><strong>'+pair[0]+':</strong> '+format(pair[1])+'</li>';}).join('')+'</'+tag+'>';}
     function numerical(check){return '<form class="hmt2-story-number" data-value="'+check[0]+'" data-tol="'+check[1]+'" data-retry="'+esc(check[3])+'"><label><span>'+format(check[2])+'</span><input type="text" inputmode="decimal" autocomplete="off" dir="ltr" maxlength="24"></label><button class="btn ghost" type="submit">تحقّق</button><p role="status"></p></form>';}
+    // KaTeX 0.18.2 pre-rendered MathML. No external script, font or runtime dependency.
+    var math = {
+      "q″ = k ΔT / L": "<span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msup><mi>q</mi><mrow><mo mathvariant=\"normal\">′</mo><mo mathvariant=\"normal\">′</mo></mrow></msup><mo>=</mo><mfrac><mrow><mi>k</mi><mtext> </mtext><mi mathvariant=\"normal\">Δ</mi><mi>T</mi></mrow><mi>L</mi></mfrac></mrow><annotation encoding=\"application/x-tex\">q&#x27;&#x27;=\\frac{k\\,\\Delta T}{L}</annotation></semantics></math></span>",
+      "q″ = (385 × 2) / 0.0015": "<span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msup><mi>q</mi><mrow><mo mathvariant=\"normal\">′</mo><mo mathvariant=\"normal\">′</mo></mrow></msup><mo>=</mo><mfrac><mrow><mn>385</mn><mo>×</mo><mn>2</mn></mrow><mn>0.0015</mn></mfrac></mrow><annotation encoding=\"application/x-tex\">q&#x27;&#x27;=\\frac{385\\times 2}{0.0015}</annotation></semantics></math></span>",
+      "ṁ_h cp (T_h,in − T_h,out)": "<span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mover accent=\"true\"><mi>m</mi><mo>˙</mo></mover><mi>h</mi></msub><msub><mi>c</mi><mi>p</mi></msub><mo stretchy=\"false\">(</mo><msub><mi>T</mi><mrow><mi>h</mi><mo separator=\"true\">,</mo><mrow><mi mathvariant=\"normal\">i</mi><mi mathvariant=\"normal\">n</mi></mrow></mrow></msub><mo>−</mo><msub><mi>T</mi><mrow><mi>h</mi><mo separator=\"true\">,</mo><mrow><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">u</mi><mi mathvariant=\"normal\">t</mi></mrow></mrow></msub><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">\\dot m_h c_p (T_{h,\\mathrm{in}}-T_{h,\\mathrm{out}})</annotation></semantics></math></span>",
+      "= ṁ_c cp (T_c,out − T_c,in)": "<span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mo>=</mo><msub><mover accent=\"true\"><mi>m</mi><mo>˙</mo></mover><mi>c</mi></msub><msub><mi>c</mi><mi>p</mi></msub><mo stretchy=\"false\">(</mo><msub><mi>T</mi><mrow><mi>c</mi><mo separator=\"true\">,</mo><mrow><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">u</mi><mi mathvariant=\"normal\">t</mi></mrow></mrow></msub><mo>−</mo><msub><mi>T</mi><mrow><mi>c</mi><mo separator=\"true\">,</mo><mrow><mi mathvariant=\"normal\">i</mi><mi mathvariant=\"normal\">n</mi></mrow></mrow></msub><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">=\\dot m_c c_p(T_{c,\\mathrm{out}}-T_{c,\\mathrm{in}})</annotation></semantics></math></span>",
+      "ΔT_c = (1 / 0.5) × (80 − 60)": "<span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">Δ</mi><msub><mi>T</mi><mi>c</mi></msub><mo>=</mo><mfrac><mn>1</mn><mn>0.5</mn></mfrac><mo stretchy=\"false\">(</mo><mn>80</mn><mo>−</mo><mn>60</mn><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">\\Delta T_c=\\frac{1}{0.5}(80-60)</annotation></semantics></math></span>",
+      "2 × (90 − 70) = 1 × ΔT_c": "<span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mn>2</mn><mo stretchy=\"false\">(</mo><mn>90</mn><mo>−</mo><mn>70</mn><mo stretchy=\"false\">)</mo><mo>=</mo><mn>1</mn><mo>×</mo><mi mathvariant=\"normal\">Δ</mi><msub><mi>T</mi><mi>c</mi></msub></mrow><annotation encoding=\"application/x-tex\">2(90-70)=1\\times\\Delta T_c</annotation></semantics></math></span>",
+      "Q̇_c = 0.5 × 4.18 × (35 − 20)": "<span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mover accent=\"true\"><mi>Q</mi><mo>˙</mo></mover><mi>c</mi></msub><mo>=</mo><mn>0.5</mn><mo>×</mo><mn>4.18</mn><mo>×</mo><mo stretchy=\"false\">(</mo><mn>35</mn><mo>−</mo><mn>20</mn><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">\\dot Q_c=0.5\\times 4.18\\times(35-20)</annotation></semantics></math></span>"
+    };
     function guided(g){
       function step(n){
         if(n===g.steps.length) return '';
-        var row=g.steps[n], eq=row[2]?'<div class="hmt2-story-equation" dir="ltr" lang="en">'+row[2].split(' | ').map(function(eqLine){return '<div>'+esc(eqLine)+'</div>';}).join('')+'</div>':'';
-        return checkpoint(row[0],'<p>'+format(row[1])+'</p>'+eq+(row[3]?numerical(row[3]):'')+step(n+1),false,true);
+        var row=g.steps[n], eq=row[2]?'<div class="hmt2-story-equation" dir="ltr" lang="en">'+row[2].split(' | ').map(function(eqLine){return '<div>'+(math[eqLine] || esc(eqLine))+'</div>';}).join('')+'</div>':'';
+        var next=step(n+1);
+        if(row[3] && next) next='<p class="hmt2-story-lock">الخطوة التالية مقفلة. تحقّق من إجابتك أولاً.</p><div class="hmt2-story-unlock" hidden>'+next+'</div>';
+        return checkpoint(row[0],'<p>'+format(row[1])+'</p>'+eq+(row[3]?numerical(row[3]):'')+next,false,true);
       }
       var data=g.given?'<ul class="hmt2-story-given">'+g.given.map(function(line){return '<li>'+format(line)+'</li>';}).join('')+'</ul>':'';
       return checkpoint(g.label,'<p class="hmt2-story-question">'+format(g.q)+'</p>'+data+step(0),g.open);
@@ -501,7 +540,7 @@ window.M37_SUBJECT_HEAT_MASS_TRANSFER = (function(){
     var content=s.concepts.map(function(block){return '<section class="hmt2-story-idea"><h4>'+block.title+'</h4>'+block.paras.map(function(p){return '<p>'+format(p)+'</p>';}).join('')+(block.figure?[].concat(block.figure).map(fig).join(''):'')+guided(block.mini)+'</section>';}).join('');
     var take='<div class="hmt2-story-takeaway">'+guided(s.takeaway)+'</div>';
     var practice='<fieldset class="hmt2-story-practice"><legend>طبّق في مسألة جديدة</legend><p>'+format(s.practice.q)+'</p>'+guided(s.practice.guided)+'<div>'+s.practice.options.map(function(pair,n){return '<button class="hmt2-story-choice" type="button" aria-pressed="false" data-choice="'+n+'">'+format(pair[0])+'</button>';}).join('')+'</div><p class="hmt2-story-feedback" aria-live="polite"></p></fieldset>';
-    var reading=fig('storypredict')+guided(s.read);
+    var reading=fig('storypredict')+'<div class="hmt2-story-diagram-check"><p>أي فتحتين تقعان عند الطرف الأيمن، بحيث تقارن درجتي المائعين في المكان نفسه؟</p><div>'+[['B وC','هاتان فتحتا الخروج، لكنهما عند طرفين مختلفين. انظر إلى الخط المنقّط.'],['A وC','هاتان الفتحتان عند الطرف الأيسر. ابحث عن الطرف الذي يشير إليه الخط المنقّط.'],['B وD','صحيح. جرّب الآن تتبّع المسارين والتحقق من وظيفة كل فتحة.']].map(function(pair,n){return '<button class="hmt2-story-choice hmt2-story-diagram-choice" aria-pressed="false" data-diagram-choice="'+n+'" data-diagram-feedback="'+esc(pair[1])+'" type="button">'+format(pair[0])+'</button>';}).join('')+'</div><p role="status" class="hmt2-story-feedback"></p><p class="hmt2-story-lock">اختر الزوج الصحيح لفتح خطوات قراءة الرسم.</p><div class="hmt2-story-unlock" hidden>'+guided(s.read)+'</div></div>';
     var wallReview=fig('storywall').replace(/l2-storywall-(title|desc)/g,'l2-storywall-review-$1');
     var done=isDone(loadP(),m,i,'read')?'<p class="note done-note">تمت القراءة ✓</p>':doneBtn(m,i,'read','علّم الدرس كمقروء');
     return '<div class="hmt2-teaching hmt2-story hmt2-socratic" dir="rtl" lang="ar">'+(s.note?'<p class="hmt2-story-note">'+format(s.note)+'</p>':'')+'<div class="hmt2-story-intro"><h4>من أين تمر الحرارة؟</h4><p>'+format(s.intro)+'</p></div>'+content+take+practice+
