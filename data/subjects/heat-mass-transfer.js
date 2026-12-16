@@ -400,19 +400,40 @@ window.M37_SUBJECT_HEAT_MASS_TRANSFER = (function(){
         if(part.charAt(0)==='<') return part;
         return part.replace(/[\p{Script=Latin}\p{Script=Greek}0-9₀-₉ₐ-ₜᵢᵣᵤᵥᶠ⁰-⁹¹²³̇ṁ°·×≈≠−–+%=.,:;!/$()\[\]→∞⅓\-\s]+/gu, function(run){
           if(!/[\p{Script=Latin}\p{Script=Greek}0-9]/u.test(run)) return run;
-          var core = run.trim();
-          return run.replace(core, '<bdi class="hmt2-inline" dir="ltr">'+core+'</bdi>');
+          var outer = /^(\s*)(.*?)(\s*)$/s.exec(run), core = outer[2], before = '', after = '';
+          while (/^[.,:;!]/.test(core)) { before += core[0]; core = core.slice(1); }
+          while (/[.,:;!]$/.test(core)) { after = core.slice(-1)+after; core = core.slice(0,-1); }
+          if (/^\([\p{Script=Latin}\p{Script=Greek}–-]+\)$/u.test(core)) {
+            before += '('; after = ')'+after; core = core.slice(1,-1);
+          }
+          ['()', '[]'].forEach(function(br){
+            var d = Array.from(core).reduce(function(n,ch){return n+(ch===br[0]?1:ch===br[1]?-1:0);},0);
+            if (d>0 && core.endsWith(br[0])) { after = br[0]+after; core = core.slice(0,-1).trimEnd(); }
+            else if (d<0 && core.endsWith(br[1])) { after = br[1]+after; core = core.slice(0,-1).trimEnd(); }
+            else if (d>0 && core.startsWith(br[0])) { before += br[0]; core = core.slice(1).trimStart(); }
+            else if (d<0 && core.startsWith(br[1])) { before += br[1]; core = core.slice(1).trimStart(); }
+          });
+          return outer[1]+before+(before?'&#8288;':'')+'<bdi class="hmt2-inline" dir="ltr">'+core+'</bdi>'+(after?'&#8288;':'')+after+outer[3];
         });
-      }).join('');
+      }).join('').replace(/<\/bdi>([؟،؛])/g, '</bdi>&#8288;$1');
     };
     var trail = c.concepts.map(function(block){return '<details class="hmt2-concept"><summary>'+format(block[0])+'</summary><div>'+block[1].map(function(p){return '<p>'+format(p)+'</p>';}).join('')+'</div></details>';}).join('');
     var formula = '<details class="hmt2-l2-box hmt2-l2-formula"><summary>القوانين وشروط استخدامها</summary><div class="hmt2-l2-boxbody">'+
       (c.formulas.length ? c.formulas.map(function(f){return '<div class="hmt2-l2-eqrow"><h5>'+f.name+'</h5><div class="hmt2-l2-eq" dir="ltr" lang="en" tabindex="0" aria-label="'+f.name+'">'+f.eq+'</div><p>'+format(f.note)+'</p></div>';}).join('') : '<p>هذا الدرس قراءة تصنيفية، بدون معادلات جديدة.</p>')+
       (c.tools.length ? '<ul>'+c.tools.map(function(t){return '<li>'+format(t)+'</li>';}).join('')+'</ul>' : '')+'<p class="hmt2-add"><strong>أضف لورقة القوانين:</strong> '+format(c.add)+'</p></div></details>';
+    function studyFigure(id){
+      var fig = (window.M37_HMT2_L2_FIGURES || {})[id] || '';
+      return fig.replace(/<figcaption>([^<]+)<\/figcaption>/, function(_, t){return '<figcaption>'+format(t)+'</figcaption>';});
+    }
+    function showStep(st){
+      if(typeof st==='string') return '<li>'+format(st)+'</li>';
+      var math = st.math ? '<div class="hmt2-l2-eq hmt2-step-math" dir="ltr" lang="en">'+st.math.map(function(row){return '<div>'+row.split('|').map(function(term){return '<span>'+term+'</span>';}).join('<wbr>')+'</div>';}).join('')+'</div>' : '';
+      return '<li>'+format(st.text)+math+(st.after?format(st.after):'')+'</li>';
+    }
     var examples = c.examples.map(function(e){
-      var fig = (window.M37_HMT2_L2_FIGURES || {})[e.figure] || '';
-      fig = fig.replace(/<figcaption>([^<]+)<\/figcaption>/, function(_, t){return '<figcaption>'+format(t)+'</figcaption>';});
-      return '<div class="hmt2-l2-example"><h5>'+format(e.title)+'</h5>'+(e.type==='walk'?fig:'')+'<p>'+format(e.prompt)+'</p><details class="hmt2-reveal"><summary>'+(e.type==='walk'?'اكشف طريقة القراءة':'اكشف الحل خطوة بخطوة')+'</summary><div>'+(e.type==='calc'?fig:'')+'<ol>'+e.steps.map(function(t){return '<li>'+format(t)+'</li>';}).join('')+'</ol></div></details></div>';
+      var fig = studyFigure(e.figure), sketch = studyFigure(e.sketch);
+      var content = (e.type==='walk'?fig:'')+'<p>'+format(e.prompt)+'</p>'+sketch+'<details class="hmt2-reveal"><summary>'+(e.type==='walk'?'اكشف طريقة القراءة':'اكشف الحل خطوة بخطوة')+'</summary><div>'+(e.type==='calc'?fig:'')+'<ol>'+e.steps.map(showStep).join('')+'</ol></div></details>';
+      return e.optional ? '<details class="hmt2-l2-example hmt2-l2-optional"><summary>'+format(e.title)+'</summary><div>'+content+'</div></details>' : '<div class="hmt2-l2-example"><h5>'+format(e.title)+'</h5>'+content+'</div>';
     }).join('');
     var recall='<details class="hmt2-l2-box hmt2-recall"><summary>استرجاع سريع · ٣ أسئلة</summary><div class="hmt2-l2-boxbody">'+c.recall.map(function(pair){return '<details><summary>'+format(pair[0])+'</summary><p>'+format(pair[1])+'</p></details>';}).join('')+'</div></details>';
     var mins = ['٧–٩','٨–١٠','٩–١٢','٧–١٠','١٥–١٨','٨–١٢'][i];
