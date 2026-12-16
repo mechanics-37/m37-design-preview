@@ -265,14 +265,14 @@ window.M37_SUBJECT_HEAT_MASS_TRANSFER = (function(){
   function dashboard(){
     var cards = MODS.map(function(m){
       return '<a class="card' + (window.M37_HMT2_CONTENT && window.M37_HMT2_CONTENT[m.id] ? '' : ' soon') + '" href="#/heat-mass-transfer/module/' + m.id + '"><h3>Module ' + m.id + ': ' + esc(m.title) + '</h3>' + ARL(m.arTitle) +
-        (window.M37_HMT2_CONTENT && window.M37_HMT2_CONTENT[m.id] ? '<span class="badge ready">✓ Content ready</span>' : '<span class="badge wait">⏳ Coming soon</span>') +
+        (window.M37_HMT2_CONTENT && window.M37_HMT2_CONTENT[m.id] ? '<span class="badge ready">✓ Content ready</span>' : '<span class="badge wait" dir="rtl" lang="ar">قريباً</span>') +
         '<span class="badge wait">' + m.lessons.length + ' lessons</span>' +
         (m.notFinal ? '<span class="badge wait" dir="rtl" lang="ar">خارج الفاينل</span>' : '') +
         '<div class="desc">' + esc(m.desc) + '</div></a>';
     }).join('');
     var p = loadP();
     var rows = MODS.map(function(m){
-      if (!hasContent(m)) return '<div class="progress-row"><span class="lbl" style="color:var(--muted)">Module ' + m.id + ': ' + esc(m.title) + '</span><span class="soon-note" dir="rtl" lang="ar">لسه ما اترفع ليها محتوى</span></div>';
+      if (!hasContent(m)) return '<div class="progress-row"><span class="lbl" style="color:var(--muted)">Module ' + m.id + ': ' + esc(m.title) + '</span><span class="soon-note" dir="rtl" lang="ar">قريباً</span></div>';
       var pc = modulePct(m, p);
       return '<div class="progress-row"><span class="lbl">Module ' + m.id + ': ' + esc(m.title) + '</span><span class="p-bar"><div style="width:' + pc + '%"></div></span><span class="pct">' + pc + '%</span></div>';
     }).join('');
