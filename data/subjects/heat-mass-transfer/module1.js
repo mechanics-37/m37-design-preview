@@ -1,1053 +1,464 @@
-/* Heat and Mass Transfer II, Module 1 (Boiling and Condensation) content: explanations, quiz questions with answers, extra questions.
-   Built from the course lecture on boiling and condensation; every numeric answer was recomputed independently. A flag marks any answer that needs a second look. */
+/* Lecture 1: Boiling and Condensation. Original questions; source mapping is in the review ledger. */
 window.M37_HMT2_CONTENT = window.M37_HMT2_CONTENT || {};
 window.M37_HMT2_CONTENT[1] = [
- {
-  "exp": [
-   "التبخر (evaporation) بيحصل على السطح الفاصل بين السائل والبخار فقط، لما ضغط البخار يكون أقل من ضغط التشبع للسائل في درجة الحرارة دي. ما فيه فقاعات ولا حركة واضحة في السائل.",
-   "الغليان (boiling) بيحصل على السطح الفاصل بين الجسم الصلب والسائل: لما السائل يلمس سطح ساخن درجة حرارته أعلى من درجة التشبع بشكل كافي، وتتكوّن فقاعات بخار على السطح نفسو.",
-   "الغليان الحر (pool boiling): ما فيه تيار جبري للسائل. أي حركة في السائل بتيجي من تيارات الحمل الطبيعي ومن حركة الفقاعات بالطفو.",
-   "الغليان الجبري (flow boiling): فيه تيار جبري للسائل، يعني السائل بتدفّع بمضخة أو وسيلة خارجية وهو بيغلي داخل أنبوب أو على سطح.",
-   "الغليان تحت-المبرد (subcooled boiling): جسم السائل الرئيسي درجة حرارته أقل من درجة التشبع، لكن السطح ساخن كفاية عشان تتكوّن فقاعات عليه.",
-   "الغليان المشبع (saturated boiling): كل السائل في درجة حرارة التشبع، والفقاعات البتتكوّن بتكبر وتطلع لأعلى من غير ما تتكثف."
-  ],
-  "quiz": [
-   {
-    "q": "Evaporation occurs at the liquid-vapor interface when the vapor pressure is:",
-    "o": [
-     "Equal to the saturation pressure of the liquid.",
-     "Greater than the saturation pressure of the liquid.",
-     "Less than the saturation pressure of the liquid.",
-     "Equal to the atmospheric pressure."
-    ],
-    "a": 2,
-    "w": "التبخر بيحصل لما ضغط البخار يكون أقل من ضغط التشبع في درجة الحرارة دي."
-   },
-   {
-    "q": "Boiling differs from evaporation in that boiling occurs:",
-    "o": [
-     "At the liquid-vapor interface away from any solid surface.",
-     "At a solid-liquid interface when the surface temperature is sufficiently above the saturation temperature.",
-     "Only at the saturation temperature of the liquid.",
-     "Only in the presence of bulk fluid motion."
-    ],
-    "a": 1,
-    "w": "الغليان بيحصل على السطح الصلب نفسو لما حرارته تتجاوز درجة التشبع، والتبخر بيحصل على سطح السائل الحر من غير فقاعات."
-   },
-   {
-    "q": "Boiling is called pool boiling when:",
-    "o": [
-     "The fluid is forced to move by a pump.",
-     "There is no bulk fluid flow, and motion is due to natural convection and bubble movement.",
-     "The liquid temperature is below saturation.",
-     "Vapor condenses on the heating surface."
-    ],
-    "a": 1,
-    "w": "الغليان الحر ما فيه تيار جبري؛ الحركة من الحمل الطبيعي وطفو الفقاعات بس."
-   },
-   {
-    "q": "In flow boiling, the bulk fluid motion is produced by:",
-    "o": [
-     "Buoyancy forces only.",
-     "Density differences only.",
-     "An external means such as a pump.",
-     "Surface tension forces."
-    ],
-    "a": 2,
-    "w": "الغليان الجبري السائل فيه بتدفّع بوسيلة خارجية زي المضخة، زي الحمل الجبري بالظبط."
-   },
-   {
-    "q": "Subcooled boiling takes place when:",
-    "o": [
-     "The bulk liquid temperature equals the saturation temperature.",
-     "The bulk liquid temperature is below the saturation temperature.",
-     "The heating surface is below the saturation temperature.",
-     "The vapor pressure is above the saturation pressure."
-    ],
-    "a": 1,
-    "w": "تحت-المبرد يعني جسم السائل أبرد من درجة التشبع لكن السطح ساخن كفاية لتكوين فقاعات."
-   },
-   {
-    "q": "In saturated boiling, the temperature of the liquid is:",
-    "o": [
-     "Below the saturation temperature.",
-     "Equal to the saturation temperature.",
-     "Above the saturation temperature.",
-     "Equal to the surface temperature."
-    ],
-    "a": 1,
-    "w": "في الغليان المشبع كل السائل في درجة التشبع، والفقاعات بتكبر وتطلع من غير ما تتكثف."
-   },
-   {
-    "q": "Water in an open pan on a stove starts to form vapor bubbles on the bottom of the pan while the bulk of the water is still below 100°C. This process is best described as:",
-    "o": [
-     "Saturated pool boiling.",
-     "Subcooled pool boiling.",
-     "Flow boiling.",
-     "Evaporation."
-    ],
-    "a": 1,
-    "w": "السطح ساخن فوق درجة التشبع وجسم الموية لسه أقل منها، يعني غليان تحت-مبرد، وما فيه تيار جبري فيعني غليان حر."
-   },
-   {
-    "q": "The motion of the liquid in pool boiling is caused by:",
-    "o": [
-     "A mechanical stirrer.",
-     "Natural convection currents and the motion of bubbles under buoyancy.",
-     "Forced circulation by a pump.",
-     "Radiation from the heating surface."
-    ],
-    "a": 1,
-    "w": "في الغليان الحر الحركة بتيجي من تيارات الحمل الطبيعي وحركة الفقاعات بالطفو بس."
-   }
-  ],
-  "extra": [
-   {
-    "q": "Any vapor formation at the free surface of a liquid is called boiling.",
-    "tf": true,
-    "a": false,
-    "w": "الغليان بيحصل على السطح الصلب الساخن؛ تكوّن البخار على السطح الحر دا تبخر، مش غليان."
-   },
-   {
-    "q": "In flow boiling, the fluid may be forced to move inside a heated pipe or over a heated surface.",
-    "tf": true,
-    "a": true,
-    "w": "الغليان الجبري ممكن يكون داخل أنبوب مسخن (داخلي) أو على سطح مسخن (خارجي)."
-   },
-   {
-    "q": "Subcooled boiling and saturated boiling differ mainly in:",
-    "o": [
-     "The pressure of the system.",
-     "The temperature of the main body of the liquid relative to the saturation temperature.",
-     "The material of the heating surface.",
-     "The direction of bubble motion."
-    ],
-    "a": 1,
-    "w": "الفرق في درجة حرارة جسم السائل: أقل من التشبع يعني تحت-مبرد، مساوية ليها يعني مشبع."
-   },
-   {
-    "q": "Boiling heat transfer is usually classified by two independent criteria: the presence of bulk fluid motion and:",
-    "o": [
-     "The type of container.",
-     "The temperature of the bulk liquid relative to saturation.",
-     "The size of the vapor bubbles.",
-     "The color of the heating surface."
-    ],
-    "a": 1,
-    "w": "التصنيف بيتم بمعيارين: وجود تيار جبري (حر/جبري) ودرجة حرارة جسم السائل (تحت-مبرد/مشبع)."
-   },
-   {
-    "q": "Water boiling inside a heated tube of a boiler, driven by a circulation pump, is an example of:",
-    "o": [
-     "Pool boiling.",
-     "Evaporation.",
-     "Internal flow boiling.",
-     "Natural convection boiling."
-    ],
-    "a": 2,
-    "w": "فيه تيار جبري بمضخة داخل أنبوب، يعني غليان جبري داخلي."
-   },
-   {
-    "q": "For boiling to start on a heated surface, the surface temperature must be:",
-    "o": [
-     "Equal to the liquid temperature.",
-     "Sufficiently above the saturation temperature of the liquid.",
-     "Below the saturation temperature.",
-     "Equal to the vapor pressure."
-    ],
-    "a": 1,
-    "w": "الغليان بيبدأ لما حرارة السطح تتجاوز درجة التشبع بشكل كافي عشان الفقاعات تتكوّن."
-   }
-  ]
- },
- {
-  "exp": [
-   "شكل الغليان بيتغير حسب فرق الحرارة الزائد <span dir=\"ltr\">ΔT<sub>excess</sub> = T<sub>s</sub> − T<sub>sat</sub></span>، وعلاقة الفيض الحراري بفرق الحرارة الزائد دي بتسمى منحنى الغليان (boiling curve).",
-   "الحمل الطبيعي (لحد النقطة A): الفقاعات ما بتتكوّن إلا لما السائل يتسخن درجات قليلة فوق التشبع (حوالي <span dir=\"ltr\">2–6°C</span> للموية)، وفي الحالة دي السائل بيكون فائق التسخين شوية (حالة مستقرة ظاهرياً). انتقال الحرارة هنا بالحمل الطبيعي بس.",
-   "الغليان النووي (nucleate boiling): الفقاعات بتتكوّن بمعدل متزايد وفي مواقع تكوين أكتر كل ما مشينا على المنحنى ناحية النقطة C. المنطقة A–B فقاعات منعزلة، والمنطقة B–C أعمدة بخار مستمرة.",
-   "في المنطقة A–B التحريك الناتج عن سحب السائل للسطح هو السبب الأساسي في زيادة معامل انتقال الحرارة، والفيض العالي بييجي من تأثيرين مع بعض: سحب السائل والتبخر من عليه.",
-   "بعد النقطة B الفيض بيزيد بمعدل أبطأ مع زيادة <span dir=\"ltr\">ΔT<sub>excess</sub></span> لحد ما يوصل أقصى قيمة في النقطة C: الفيض الحرج (critical heat flux, CHF)، ودي نقطة مهمة جداً في التصميم.",
-   "الغليان الانتقالي (transition boiling): بعد النقطة C الفيض بينقص لأنو جزء كبير من السطح بيتغطى بطبقة بخار بتعمل زي العازل. في النمط دا الغليان النووي والفيلمي بيحصلو مع بعض جزئياً.",
-   "الغليان الفيلمي (film boiling): بعد النقطة D السطح بيتغطى كلو بطبقة بخار مستقرة، وطبقة البخار دي هي المسؤولة عن انتقال الحرارة الضعيف. النقطة D اللي عندها الفيض أقل ما يمكن بتسمى نقطة Leidenfrost.",
-   "في الغليان الفيلمي الفيض بيبدأ يزيد تاني مع زيادة <span dir=\"ltr\">ΔT<sub>excess</sub></span> بسبب الإشعاع من السطح للسائل.",
-   "ظاهرة الحرق (burnout): لما القدرة المطبقة على السطح تتجاوز قيمة النقطة C ولو شوية، حرارة السطح بتقفز فجأة للنقطة E، وممكن توصل لدرجة انصهار السطح نفسو. عشان كده أجهزة التسخين بنتحكم فيها عشان ما تتجاوز الفيض الحرج.",
-   "في التبريد من النقطة E بالتدريج، المنحنى ما بيرجع بنفس الطريق: بيفضل في الغليان الفيلمي لحد النقطة D، وبعد داك بينزل فجأة للغليان النووي."
-  ],
-  "quiz": [
-   {
-    "q": "Pool boiling takes different forms depending on the excess temperature, which is defined as:",
-    "o": [
-     "ΔT_excess = T_sat − T_s",
-     "ΔT_excess = T_s − T_sat",
-     "ΔT_excess = T_s − T_∞",
-     "ΔT_excess = T_f − T_sat"
-    ],
-    "a": 1,
-    "w": "فرق الحرارة الزائد هو حرارة السطح ناقص حرارة التشبع."
-   },
-   {
-    "q": "For water, bubbles do not form on the heating surface until the liquid is superheated by about:",
-    "o": [
-     "0.1 to 0.5°C.",
-     "2 to 6°C.",
-     "20 to 30°C.",
-     "100°C."
-    ],
-    "a": 1,
-    "w": "الفقاعات بتحتاج تسخين زائد حوالي 2 لـ 6 درجات فوق التشبع للموية، وقبلها انتقال الحرارة بالحمل الطبيعي بس."
-   },
-   {
-    "q": "Up to point A on the boiling curve, heat transfer from the heating surface to the liquid is by:",
-    "o": [
-     "Nucleate boiling.",
-     "Film boiling.",
-     "Natural convection.",
-     "Radiation."
-    ],
-    "a": 2,
-    "w": "قبل ما تتكوّن الفقاعات، انتقال الحرارة بيتم بتيارات الحمل الطبيعي بس."
-   },
-   {
-    "q": "In region A-B of the nucleate boiling regime, the increased heat transfer is primarily caused by:",
-    "o": [
-     "Radiation through the vapor film.",
-     "The stirring and agitation from liquid entrainment to the heater surface, combined with evaporation.",
-     "The insulating effect of a stable vapor film.",
-     "Conduction through a continuous vapor layer."
-    ],
-    "a": 1,
-    "w": "في المنطقة A–B التحريك الناتج عن سحب السائل للسطح هو اللي بيزوّد المعامل، والفيض العالي من سحب السائل والتبخر مع بعض."
-   },
-   {
-    "q": "In region B-C of the boiling curve, the vapor forms:",
-    "o": [
-     "Isolated bubbles.",
-     "Numerous continuous columns of vapor in the liquid.",
-     "A stable vapor film covering the surface.",
-     "Droplets on the surface."
-    ],
-    "a": 1,
-    "w": "في B–C الفقاعات بتبقى أعمدة بخار مستمرة كتيرة، أما في A–B بتكون فقاعات منعزلة."
-   },
-   {
-    "q": "The critical (maximum) heat flux occurs at which point on the boiling curve?",
-    "o": [
-     "Point A.",
-     "Point B.",
-     "Point C.",
-     "Point D."
-    ],
-    "a": 2,
-    "w": "أقصى فيض حراري بينحصل في النقطة C، نهاية الغليان النووي."
-   },
-   {
-    "q": "In the transition boiling regime, the heat flux decreases with increasing excess temperature because:",
-    "o": [
-     "The liquid stops evaporating.",
-     "A large fraction of the heater surface becomes covered by a vapor film that acts as insulation.",
-     "Natural convection currents stop.",
-     "The saturation temperature decreases."
-    ],
-    "a": 1,
-    "w": "طبقة البخار بتغطي جزء كبير من السطح وبتعمل زي العازل، فالفيض بينقص رغم زيادة فرق الحرارة."
-   },
-   {
-    "q": "The Leidenfrost point on the boiling curve corresponds to:",
-    "o": [
-     "The maximum heat flux.",
-     "The onset of nucleate boiling.",
-     "The minimum heat flux, where the surface is completely covered by a stable vapor film.",
-     "The start of natural convection."
-    ],
-    "a": 2,
-    "w": "نقطة Leidenfrost هي النقطة D: أقل فيض حراري، وبعدها السطح متغطي كلو بطبقة بخار مستقرة."
-   },
-   {
-    "q": "When the power applied to a heated surface is increased slightly past point C, the surface temperature:",
-    "o": [
-     "Decreases suddenly.",
-     "Remains constant.",
-     "Increases suddenly to point E, possibly melting the surface.",
-     "Follows the curve back to point A."
-    ],
-    "a": 2,
-    "w": "دي ظاهرة الحرق: أي زيادة بسيطة فوق الفيض الحرج بتخلي حرارة السطح تقفز فجأة للنقطة E، وممكن السطح ينصهر."
-   }
-  ],
-  "extra": [
-   {
-    "q": "The heat flux in film boiling increases again with excess temperature mainly because of radiation to the liquid.",
-    "tf": true,
-    "a": true,
-    "w": "في الغليان الفيلمي الإشعاع بيبقى مؤثر وبيعيد الفيض للزيادة مع فرق الحرارة."
-   },
-   {
-    "q": "In the transition boiling regime, both nucleate and film boiling occur partially.",
-    "tf": true,
-    "a": true,
-    "w": "الغليان الانتقالي خليط: جزء من السطح نووي وجزء مغطى بفيلم بخار."
-   },
-   {
-    "q": "A liquid slightly above its saturation temperature without bubble formation is in a metastable state.",
-    "tf": true,
-    "a": true,
-    "w": "قبل تكوّن الفقاعات السائل بيكون فائق التسخين شوية في حالة مستقرة ظاهرياً (metastable)."
-   },
-   {
-    "q": "When cooling a surface gradually from point E, the boiling curve is retraced exactly back through point C.",
-    "tf": true,
-    "a": false,
-    "w": "التبريد بيفضل في الغليان الفيلمي لحد النقطة D وبعدين بينزل فجأة للنووي، ما بيرجع بنفس الطريق."
-   },
-   {
-    "q": "The low heat transfer rates in the film boiling region are caused by:",
-    "o": [
-     "The absence of any vapor.",
-     "The vapor film between the heater surface and the liquid.",
-     "The low saturation temperature.",
-     "The absence of gravity."
-    ],
-    "a": 1,
-    "w": "طبقة البخار بين السطح والسائل هي المسؤولة عن ضعف انتقال الحرارة في الغليان الفيلمي."
-   },
-   {
-    "q": "The critical heat flux is of prime engineering importance mainly because:",
-    "o": [
-     "It marks the start of boiling.",
-     "Exceeding it can cause a sudden large rise in surface temperature and burnout.",
-     "It is where radiation starts.",
-     "It is where condensation begins."
-    ],
-    "a": 1,
-    "w": "تجاوز الفيض الحرج بيسبب قفزة كبيرة في حرارة السطح وظاهرة الحرق، عشان كده بنصمم تحتو."
-   }
-  ]
- },
- {
-  "exp": [
-   "أنماط الغليان مختلفة جداً في طبيعتها، فكل نمط ليه علاقاته الخاصة. في نمط الحمل الطبيعي بنستخدم علاقات الحمل الطبيعي العادية.",
-   "في الغليان النووي ما فيه علاقة نظرية عامة؛ بنستخدم علاقات تجريبية، وانتقال الحرارة بيعتمد بقوة على طبيعة مواقع التكوين ونوع وحالة السطح.",
-   "أشهر علاقة للغليان النووي علاقة روزينو (Rohsenow, 1952): <span dir=\"ltr\">q̇<sub>nucleate</sub> = μ<sub>l</sub> h<sub>fg</sub> [g(ρ<sub>l</sub>−ρ<sub>v</sub>)/σ]<sup>1/2</sup> [c<sub>pl</sub>(T<sub>s</sub>−T<sub>sat</sub>)/(C<sub>sf</sub> h<sub>fg</sub> Pr<sub>l</sub><sup>n</sup>)]<sup>3</sup></span>.",
-   "ثابت <span dir=\"ltr\">C<sub>sf</sub></span> والأس n بيعتمدو على تركيبة السائل والسطح (زي موية على ستانلس مصقول: <span dir=\"ltr\">C<sub>sf</sub> = 0.0130, n = 1.0</span>).",
-   "علاقة روزينو بتنفع لأي شكل هندسي لأنو الغليان النووي أساساً ما بيعتمد على شكل السطح أو اتجاهه، وهي للأسطح النضيفة والناعمة نسبياً.",
-   "دقة العلاقة محدودة: الخطأ في الفيض الحراري لفرق حرارة معين ممكن يوصل <span dir=\"ltr\">±100%</span>، وفي فرق الحرارة لفيض معين حوالي <span dir=\"ltr\">±30%</span>.",
-   "الفيض الحرج (CHF) حددوه Kutateladze (1948) وZuber (1958) نظرياً: <span dir=\"ltr\">q̇<sub>max</sub> = C<sub>cr</sub> h<sub>fg</sub> [σ g ρ<sub>v</sub><sup>2</sup> (ρ<sub>l</sub>−ρ<sub>v</sub>)]<sup>1/4</sup></span>، والثابت <span dir=\"ltr\">C<sub>cr</sub></span> بيعتمد على شكل السخان وقيمته عموماً حوالي 0.15.",
-   "الفيض الحرج ما بيعتمد على تركيبة السائل مع السطح ولا على اللزوجة والموصلية والحرارة النوعية للسائل. بيزيد مع الضغط لحد حوالي تلت الضغط الحرج وبعدين بينقص لحد ما يصفر عند الضغط الحرج. وبيتناسب طردي مع <span dir=\"ltr\">h<sub>fg</sub></span>، فالموية بتديني فيض حرج عالي.",
-   "أقل فيض حراري (عند نقطة Leidenfrost) من علاقة Zuber: <span dir=\"ltr\">q̇<sub>min</sub> = 0.09 ρ<sub>v</sub> h<sub>fg</sub> [σ g (ρ<sub>l</sub>−ρ<sub>v</sub>)/(ρ<sub>l</sub>+ρ<sub>v</sub>)<sup>2</sup>]<sup>1/4</sup></span> لصفيحة أفقية كبيرة، وخطأها ممكن يتجاوز 50%.",
-   "الغليان الفيلمي على أسطوانة أو كرة أفقية قطرها D: <span dir=\"ltr\">q̇<sub>film</sub> = C<sub>film</sub> [g k<sub>v</sub><sup>3</sup> ρ<sub>v</sub>(ρ<sub>l</sub>−ρ<sub>v</sub>) [h<sub>fg</sub>+0.4c<sub>pv</sub>(T<sub>s</sub>−T<sub>sat</sub>)] / (μ<sub>v</sub> D (T<sub>s</sub>−T<sub>sat</sub>))]<sup>1/4</sup> (T<sub>s</sub>−T<sub>sat</sub>)</span>.",
-   "فوق حوالي <span dir=\"ltr\">300°C</span> الإشعاع عبر طبقة البخار بيبقى مؤثر، والآليتين بيأثروا على بعض سلباً فالفيض الكلي أقل من مجموعهم: <span dir=\"ltr\">q̇<sub>total</sub> = q̇<sub>film</sub> + (3/4) q̇<sub>rad</sub></span>.",
-   "تحسين الغليان النووي: الخشونة والاتساخ بيزودو مواقع التكوين فبيزودو انتقال الحرارة (تأثيرها بينقص مع الزمن). وفيه أسطح مصنّعة بتحسن الأداء بشكل دائم: انتقال الحرارة يزيد لحد 10 مرات والفيض الحرج لحد 3 مرات.",
-   "مثال محلول: موية بتغلي عند 1 atm في قدر ستانلس مصقول قطره <span dir=\"ltr\">30 cm</span> وحرارة قاعه <span dir=\"ltr\">108°C</span>: بعلاقة روزينو <span dir=\"ltr\">q̇ = 7.21×10<sup>4</sup> W/m²</span> والقدرة الكلية <span dir=\"ltr\">≈ 5.1 kW</span> ومعدل التبخر <span dir=\"ltr\">≈ 2.26 g/s</span>.",
-   "مثال محلول: سخان نيكل قطره <span dir=\"ltr\">1 cm</span> في موية عند 1 atm: الفيض الحرج <span dir=\"ltr\">≈ 1.02×10<sup>6</sup> W/m²</span> (بـ <span dir=\"ltr\">C<sub>cr</sub> = 0.12</span> من جدول أبعاد السخان).",
-   "مثال محلول: سلك نحاس مصقول قطره <span dir=\"ltr\">5 mm</span> عند <span dir=\"ltr\">350°C</span> في موية: غليان فيلمي، الفيض <span dir=\"ltr\">≈ 5.93×10<sup>4</sup> W/m²</span> والإشعال مهمل لانبعاثية السلك الصغيرة، والقدرة لكل متر طول <span dir=\"ltr\">≈ 936 W</span>."
-  ],
-  "quiz": [
-   {
-    "q": "In the nucleate boiling regime, heat transfer rates are determined using:",
-    "o": [
-     "General theoretical relations.",
-     "Experimentally based correlations.",
-     "Natural convection relations.",
-     "Radiation relations."
-    ],
-    "a": 1,
-    "w": "ما فيه علاقة نظرية عامة للغليان النووي؛ بنستخدم علاقات تجريبية زي علاقة روزينو."
-   },
-   {
-    "q": "The Rohsenow correlation for nucleate boiling is applicable to:",
-    "o": [
-     "Any geometry, since nucleate boiling is essentially independent of surface geometry and orientation.",
-     "Horizontal flat plates only.",
-     "Vertical cylinders only.",
-     "Rough and dirty surfaces only."
-    ],
-    "a": 0,
-    "w": "الغليان النووي ما بيعتمد على شكل السطح أو اتجاهه، فالعلاقة بتنفع لأي شكل، لكن للأسطح النضيفة الناعمة نسبياً."
-   },
-   {
-    "q": "The error involved in the Rohsenow correlation is about 100% for the heat transfer rate for a given excess temperature, and about ___ for the excess temperature for a given heat transfer rate:",
-    "o": [
-     "10%",
-     "30%",
-     "50%",
-     "200%"
-    ],
-    "a": 1,
-    "w": "الخطأ حوالي 100% في الفيض لفرق حرارة معين، وحوالي 30% في فرق الحرارة لفيض معين."
-   },
-   {
-    "q": "Water is boiled at 1 atm in a mechanically polished stainless steel pan (C_sf = 0.0130, n = 1.0). The bottom inner surface is at 108°C and its diameter is 30 cm. Using the Rohsenow relation with σ = 0.0589 N/m, ρ_l = 957.9 kg/m³, ρ_v = 0.6 kg/m³, h_fg = 2257 kJ/kg, μ_l = 0.282×10⁻³ kg/m·s, c_pl = 4217 J/kg·°C and Pr_l = 1.75, the rate of heat transfer to the water is closest to:",
-    "o": [
-     "5.1 kW",
-     "1.0 kW",
-     "10.2 kW"
-    ],
-    "a": 0,
-    "w": "بعلاقة روزينو الفيض ≈ 7.21×10⁴ W/m²، نضربه في مساحة القاع π(0.3)²/4 ≈ 0.0707 m² فتطلع القدرة ≈ 5.1 kW."
-   },
-   {
-    "q": "A pan delivers 5097 W to boiling water at 1 atm (h_fg = 2257 kJ/kg). The rate of evaporation is closest to:",
-    "o": [
-     "0.23 g/s",
-     "2.26 g/s",
-     "22.6 g/s"
-    ],
-    "a": 1,
-    "w": "معدل التبخر = القدرة على حرارة التبخير: 5097 / (2257×10³) ≈ 2.26×10⁻³ kg/s يعني حوالي 2.26 جرام في الثانية."
-   },
-   {
-    "q": "The critical heat flux in nucleate pool boiling was determined theoretically by:",
-    "o": [
-     "Rohsenow in 1952.",
-     "Kutateladze in 1948 and Zuber in 1958.",
-     "Nusselt in 1916.",
-     "Griffith in 1983."
-    ],
-    "a": 1,
-    "w": "Kutateladze في روسيا 1948 وZuber في أمريكا 1958 حددو الفيض الحرج نظرياً."
-   },
-   {
-    "q": "The constant C_cr in the critical heat flux relation depends on the heater geometry, but its value is generally about:",
-    "o": [
-     "0.015",
-     "0.15",
-     "1.5",
-     "15"
-    ],
-    "a": 1,
-    "w": "C_cr حوالي 0.15 عموماً وبتتغير حسب شكل السخان."
-   },
-   {
-    "q": "For water at 1 atm (σ = 0.0589 N/m, ρ_l = 957.9, ρ_v = 0.6 kg/m³, h_fg = 2257 kJ/kg), the maximum heat flux for a large horizontal plate (C_cr = 0.15) is closest to:",
-    "o": [
-     "1.27×10⁵ W/m²",
-     "1.27×10⁶ W/m²",
-     "1.02×10⁷ W/m²"
-    ],
-    "a": 1,
-    "w": "q_max = 0.15 × 2257×10³ × [0.0589 × 9.81 × 0.6² × 957.3]^0.25 ≈ 1.27×10⁶ W/m²."
-   },
-   {
-    "q": "The critical heat flux increases with pressure up to about:",
-    "o": [
-     "One-third of the critical pressure, then decreases to zero at the critical pressure.",
-     "The critical pressure, then remains constant.",
-     "Twice the critical pressure.",
-     "Half of the atmospheric pressure."
-    ],
-    "a": 0,
-    "w": "الفيض الحرج بيزيد مع الضغط لحد تلت الضغط الحرج تقريباً، وبعدين بينقص لحد ما يصفر عند الضغط الحرج."
-   },
-   {
-    "q": "A 1-cm-diameter nickel-plated steel heating element boils water at 1 atm. With C_cr = 0.12 (from the heater dimension parameter L* ≈ 2.0), the maximum heat flux in the nucleate boiling regime is closest to:",
-    "o": [
-     "1.02×10⁵ W/m²",
-     "1.02×10⁶ W/m²",
-     "5.10×10⁶ W/m²"
-    ],
-    "a": 1,
-    "w": "q_max = 0.12 × 2257×10³ × [0.0589 × 9.81 × 0.6² × 957.3]^0.25 ≈ 1.02×10⁶ W/m²."
-   }
-  ],
-  "extra": [
-   {
-    "q": "The critical heat flux is independent of the fluid-heating surface combination, as well as the viscosity, thermal conductivity and specific heat of the liquid.",
-    "tf": true,
-    "a": true,
-    "w": "الفيض الحرج ما بيعتمد على تركيبة السائل مع السطح ولا على خواص السائل دي؛ بيعتمد أساساً على h_fg والخواص الفاصلة بين الطورين."
-   },
-   {
-    "q": "Large maximum heat fluxes can be obtained using fluids with a large enthalpy of vaporization, such as water.",
-    "tf": true,
-    "a": true,
-    "w": "الفيض الحرج بيتناسب طردي مع h_fg، فالسوائل زي الموية (h_fg كبيرة) بتديني فيض حرج عالي."
-   },
-   {
-    "q": "The minimum heat flux occurs at the Leidenfrost point and represents:",
-    "o": [
-     "The upper limit for the heat flux in the nucleate boiling regime.",
-     "The lower limit for the heat flux in the film boiling regime.",
-     "The heat flux at the start of natural convection.",
-     "The maximum radiation heat flux."
-    ],
-    "a": 1,
-    "w": "أقل فيض هو الحد الأدنى للفيض في نمط الغليان الفيلمي، عند النقطة D."
-   },
-   {
-    "q": "The minimum heat flux relation derived by Zuber for a large horizontal plate can be in error by:",
-    "o": [
-     "1% or less.",
-     "5%.",
-     "50% or more.",
-     "It is exact."
-    ],
-    "a": 2,
-    "w": "علاقة أقل فيض حراري خطأها ممكن يوصل 50% أو أكتر."
-   },
-   {
-    "q": "For film boiling on a horizontal cylinder at surface temperatures typically above 300°C:",
-    "o": [
-     "Radiation across the vapor film becomes significant and must be considered.",
-     "Radiation is always negligible.",
-     "The vapor film disappears.",
-     "The heat flux drops to zero."
-    ],
-    "a": 0,
-    "w": "فوق 300 درجة تقريباً الإشعاع عبر طبقة البخار بيبقى مؤثر ولازم نحسبو، والفيض الكلي = فيض الفيلم + 3/4 فيض الإشعاع."
-   },
-   {
-    "q": "In film boiling, the total heat flux with radiation considered is:",
-    "o": [
-     "q_film + q_rad",
-     "q_film + (3/4) q_rad",
-     "q_film − q_rad",
-     "(3/4)(q_film + q_rad)"
-    ],
-    "a": 1,
-    "w": "الآليتين بيأثروا على بعض سلباً، فالكلي أقل من مجموعهم: فيض الفيلم + تلاتة أرباع فيض الإشعاع."
-   },
-   {
-    "q": "A 5-mm-diameter polished copper heating element (ε = 0.05) at 350°C boils water at 1 atm. The excess temperature is 250°C (much larger than 30°C), so the regime and the heat flux are closest to:",
-    "o": [
-     "Nucleate boiling, 5.9×10⁶ W/m²",
-     "Film boiling, 5.9×10⁴ W/m²",
-     "Natural convection, 5.9×10² W/m²"
-    ],
-    "a": 1,
-    "w": "فرق 250 درجة أكبر بكثير من 30، يعني غليان فيلمي، وبعلاقة الغليان الفيلمي الفيض ≈ 5.93×10⁴ W/m² والإشعاع مهمل هنا."
-   },
-   {
-    "q": "A 5-mm-diameter copper element has a film-boiling heat flux of 5.96×10⁴ W/m². With radiation negligible, the heat transfer rate per metre of element is closest to:",
-    "o": [
-     "93.6 W",
-     "936 W",
-     "9360 W"
-    ],
-    "a": 1,
-    "w": "القدرة لكل متر = الفيض × πD = 5.96×10⁴ × π × 0.005 ≈ 936 واط لكل متر طول."
-   },
-   {
-    "q": "Surface roughness and dirt enhance nucleate boiling heat transfer because they:",
-    "o": [
-     "Increase the vapor film thickness.",
-     "Serve as additional nucleation sites.",
-     "Reduce the surface tension to zero.",
-     "Prevent bubble formation."
-    ],
-    "a": 1,
-    "w": "الشوائب والخشونة بتعمل مواقع تكوين إضافية للفقاعات، لكن تأثيرها بينقص مع الزمن."
-   },
-   {
-    "q": "Specially manufactured enhanced surfaces can increase nucleate boiling heat transfer by a factor of up to ___, and the critical heat flux by a factor of up to ___:",
-    "o": [
-     "2 and 1.5",
-     "10 and 3",
-     "100 and 10",
-     "3 and 10"
-    ],
-    "a": 1,
-    "w": "الأسطح المحسّنة ممكن تزيد انتقال الحرارة لحد 10 مرات والفيض الحرج لحد 3 مرات."
-   }
-  ]
- },
- {
-  "exp": [
-   "في الغليان الجبري (flow boiling) السائل بتدفّع بوسيلة خارجية زي مضخة وهو بيمر بعملية تغير طور، والغليان هنا بيجمع تأثيرات الحمل الجبري والغليان الحر مع بعض.",
-   "الغليان الجبري بينقسم لخارجي (external) وداخلي (internal).",
-   "في الجريان الخارجي: كل ما زادت سرعة السائل، زاد فيض الغليان النووي وزاد معاه الفيض الحرج.",
-   "في الجريان الداخلي داخل أنبوب، الجريان ثنائي الطور بيمر بأنماط متتالية حسب نسبة البخار للسائل: جريان سائل منفرد، فقاعي (bubbly)، رصاصي/قابس (slug)، حلقي (annular)، ضبابي (mist)، وبخار منفرد.",
-   "في منطقة الدخول السائل تحت-مبرد وانتقال الحرارة ليه بالحمل الجبري (لو أهملنا الغليان تحت-المبرد).",
-   "الجريان الفقاعي: فقاعات منفردة عند جودة بخار (mass quality) منخفضة. الجريان القابس: الفقاعات بتندمج في قوابس بخار عند جودة متوسطة.",
-   "الجريان الحلقي: قلب الجريان بخار بس والسائل فيلم على الحيطة، ومعاملات انتقال الحرارة فيه عالية جداً.",
-   "الجريان الضبابي: بتحصل فيه قفزة نقصان حادة في معامل انتقال الحرارة. وفي النهاية السائل كلو بيتبخر ويبقى بخار منفرد فائق السخونية."
-  ],
-  "quiz": [
-   {
-    "q": "Flow boiling exhibits the combined effects of:",
-    "o": [
-     "Conduction and radiation.",
-     "Convection and pool boiling.",
-     "Condensation and evaporation.",
-     "Diffusion and radiation."
-    ],
-    "a": 1,
-    "w": "الغليان الجبري بيجمع تأثير الحمل الجبري وتأثير الغليان الحر مع بعض."
-   },
-   {
-    "q": "In external flow boiling, the higher the fluid velocity:",
-    "o": [
-     "The lower the nucleate boiling heat flux.",
-     "The higher the nucleate boiling heat flux and the critical heat flux.",
-     "The lower the critical heat flux.",
-     "Velocity has no effect."
-    ],
-    "a": 1,
-    "w": "في الجريان الخارجي زيادة السرعة بتزيد فيض الغليان النووي والفيض الحرج مع بعض."
-   },
-   {
-    "q": "The correct order of two-phase flow regimes along a heated tube is:",
-    "o": [
-     "Bubbly, liquid single-phase, slug, annular, mist, vapor single-phase.",
-     "Liquid single-phase, bubbly, slug, annular, mist, vapor single-phase.",
-     "Vapor single-phase, mist, annular, slug, bubbly, liquid single-phase.",
-     "Liquid single-phase, annular, bubbly, slug, vapor single-phase, mist."
-    ],
-    "a": 1,
-    "w": "الترتيب: سائل منفرد، فقاعي، قابس، حلقي، ضبابي، بخار منفرد."
-   },
-   {
-    "q": "In the annular flow regime:",
-    "o": [
-     "The core of the flow is liquid and vapor is at the wall.",
-     "The core of the flow is vapor only and liquid is adjacent to the wall, with very high heat transfer coefficients.",
-     "Individual bubbles rise at low quality.",
-     "The heat transfer coefficient drops sharply."
-    ],
-    "a": 1,
-    "w": "الجريان الحلقي قلبه بخار والسائل فيلم على الحيطة، وفيه معاملات انتقال حرارة عالية جداً."
-   },
-   {
-    "q": "The mist flow regime is characterized by:",
-    "o": [
-     "A sharp decrease in the heat transfer coefficient.",
-     "The highest heat transfer coefficients.",
-     "Pure liquid flow.",
-     "The start of boiling."
-    ],
-    "a": 0,
-    "w": "في الجريان الضبابي معامل انتقال الحرارة بينقص فجأة لأنو الحيطة بتبقى شبه جافة."
-   },
-   {
-    "q": "Slug flow occurs at:",
-    "o": [
-     "Very low mass qualities.",
-     "Moderate mass qualities, where bubbles coalesce into slugs of vapor.",
-     "Very high mass qualities.",
-     "Zero quality."
-    ],
-    "a": 1,
-    "w": "الجريان القابس بيحصل عند جودة بخار متوسطة لما الفقاعات تندمج في قوابس."
-   }
-  ],
-  "extra": [
-   {
-    "q": "In the inlet region of a heated tube with subcooled liquid, heat transfer to the liquid is by forced convection (assuming no subcooled boiling).",
-    "tf": true,
-    "a": true,
-    "w": "قبل ما يبدأ الغليان، السائل تحت-مبرد وانتقال الحرارة بالحمل الجبري العادي."
-   },
-   {
-    "q": "In the vapor single-phase region at the end of the tube, the vapor is superheated.",
-    "tf": true,
-    "a": true,
-    "w": "بعد ما السائل كلو يتبخر، البخار بيفضل يتسخن فوق درجة التشبع."
-   },
-   {
-    "q": "Bubbly flow consists of:",
-    "o": [
-     "A vapor core with liquid film at the wall.",
-     "Individual bubbles at low mass qualities.",
-     "Large slugs of vapor.",
-     "Superheated vapor only."
-    ],
-    "a": 1,
-    "w": "الجريان الفقاعي فقاعات منفردة عند جودة منخفضة."
-   },
-   {
-    "q": "Flow boiling is classified as:",
-    "o": [
-     "Natural and forced.",
-     "External and internal.",
-     "Laminar and turbulent.",
-     "Film and dropwise."
-    ],
-    "a": 1,
-    "w": "الغليان الجبري بينقسم لخارجي (على سطح) وداخلي (داخل أنبوب)."
-   },
-   {
-    "q": "Compared with pool boiling alone, flow boiling inside a tube generally involves:",
-    "o": [
-     "No phase change.",
-     "Only natural convection effects.",
-     "The combined effects of forced convection and pool boiling.",
-     "Only radiation."
-    ],
-    "a": 2,
-    "w": "الغليان الجبري خليط من الحمل الجبري والغليان الحر."
-   }
-  ]
- },
- {
-  "exp": [
-   "التكثيف (condensation) بيحصل لما درجة حرارة البخار تنزل تحت درجة التشبع. بنركز هنا على التكثيف على الأسطح الصلبة، وليه شكلين: تكثيف فيلمي وتكثيف قطري.",
-   "التكثيف الفيلمي (film condensation): المكثّف بيبلّل السطح ويكوّن فيلم سائل بغطي السطح، والفيلم دا بيعمل مقاومة لانتقال الحرارة.",
-   "التكثيف القطري (dropwise condensation): البخار المكثّف بيكوّن قطرات على السطح بتنزلق لما تكبر، فما فيه فيلم يقاوم انتقال الحرارة، ومعدلات انتقال الحرارة ممكن تكون أكتر من 10 مرات من الفيلمي.",
-   "في التكثيف الفيلمي على صفيحة رأسية: الفيلم بيبدأ يتكوّن من أعلى الصفيحة وينزل بالجاذبية، وسماكته δ بتزيد في اتجاه الجريان x. الحرارة الكامنة h_fg بتتحرر أثناء التكثيف وبتنتقل عبر الفيلم للصفيحة.",
-   "شرط التكثيف: حرارة السطح T_s لازم تكون أقل من حرارة التشبع. حرارة الفيلم عند السطح الفاصل مع البخار = T_sat وبتنقص تدريجياً لـ T_s عند الحيطة.",
-   "أنماط جريان الفيلم بتحددها رقم رينولدز <span dir=\"ltr\">Re = ρ<sub>l</sub> V<sub>l</sub> D<sub>h</sub> / μ<sub>l</sub></span> بالقطر الهيدروليكي <span dir=\"ltr\">D<sub>h</sub> = 4δ</span>: <span dir=\"ltr\">Re &lt; 30</span> صفائحي بلا موجات، <span dir=\"ltr\">30 &lt; Re &lt; 1800</span> صفائحي-موجي، <span dir=\"ltr\">Re &gt; 1800</span> مضطرب. ورينولدز بيزيد في اتجاه الجريان لتحت.",
-   "افتراضات تحليل نسلت (Nusselt): الصفيحة والبخار في حرارتين ثابتتين وتوزيع الحرارة خطي عبر الفيلم، انتقال الحرارة عبر الفيلم بالتوصيل الخالص، البخار ساكن (ما بيجرّ الفيلم)، الجريان صفائحي وخواصه ثابتة، وعجلة الفيلم مهملة.",
-   "نتيجة التحليل: سماكة الفيلم <span dir=\"ltr\">δ(x) = [4μ<sub>l</sub>k<sub>l</sub>(T<sub>sat</sub>−T<sub>s</sub>)x / (gρ<sub>l</sub>(ρ<sub>l</sub>−ρ<sub>v</sub>)h<sub>fg</sub>)]<sup>1/4</sup></span>، والمعامل المحلي <span dir=\"ltr\">h<sub>x</sub> = k<sub>l</sub>/δ</span>.",
-   "متوسط المعامل على الصفيحة: <span dir=\"ltr\">h<sub>avg</sub> = (4/3) h<sub>x=L</sub> = 0.943 [gρ<sub>l</sub>(ρ<sub>l</sub>−ρ<sub>v</sub>)h<sub>fg</sub>k<sub>l</sub><sup>3</sup> / (μ<sub>l</sub>(T<sub>sat</sub>−T<sub>s</sub>)L)]<sup>1/4</sup></span> للنمط الصفائحي (<span dir=\"ltr\">Re &lt; 30</span>).",
-   "علاقة نسلت بتقلّل انتقال الحرارة عن الحقيقة لأنها بتتجاهل التوزيع غير الخطي للحرارة وتبريد المكثّف تحت التشبع. التصحيح: نستبدل <span dir=\"ltr\">h<sub>fg</sub></span> بـ <span dir=\"ltr\">h*<sub>fg</sub> = h<sub>fg</sub> + 0.68 c<sub>pl</sub>(T<sub>sat</sub>−T<sub>s</sub>)</span>.",
-   "في النمط الصفائحي ممكن نكتب <span dir=\"ltr\">h<sub>avg</sub> ≅ 1.47 k<sub>l</sub> Re<sup>−1/3</sup> (g/ν<sub>l</sub><sup>2</sup>)<sup>1/3</sup></span> لـ <span dir=\"ltr\">ρ<sub>v</sub> ≪ ρ<sub>l</sub></span>، ونتايجها متوافقة جداً مع التجارب.",
-   "النمط الصفائحي-الموجي (wavy): الموجات على سطح الفيلم بتزيد انتقال الحرارة بحوالي 20% في المتوسط وممكن تتجاوز 50%. علاقة Kutateladze: <span dir=\"ltr\">h = Re k<sub>l</sub>/(1.08 Re<sup>1.22</sup> − 5.2) · (g/ν<sub>l</sub><sup>2</sup>)<sup>1/3</sup></span>، مع <span dir=\"ltr\">Re = [4.81 + 3.70 L k<sub>l</sub>(T<sub>sat</sub>−T<sub>s</sub>)/(μ<sub>l</sub> h*<sub>fg</sub>) · (g/ν<sub>l</sub><sup>2</sup>)<sup>1/3</sup>]<sup>0.820</sup></span>.",
-   "النمط المضطرب (turbulent) علاقة Labuntsov (1957): <span dir=\"ltr\">h = Re k<sub>l</sub>/[8750 + 58 Pr<sup>−0.5</sup>(Re<sup>0.75</sup> − 253)] · (g/ν<sub>l</sub><sup>2</sup>)<sup>1/3</sup></span>، والخواص بتتقيّم في درجة حرارة الفيلم.",
-   "مثال محلول: بخار مشبع عند 1 atm بيتكثف على صفيحة رأسية <span dir=\"ltr\">2 m × 3 m</span> حرارتها <span dir=\"ltr\">80°C</span>: بنفترض صفائحي-موجي ونتحقق: <span dir=\"ltr\">h*<sub>fg</sub> = 2314 kJ/kg</span>، <span dir=\"ltr\">Re = 1287</span> (بين 30 و1800 ✓)، <span dir=\"ltr\">h = 5850 W/m²·°C</span>، القدرة <span dir=\"ltr\">Q̇ = 7.02×10<sup>5</sup> W</span>، ومعدل التكثيف <span dir=\"ltr\">0.303 kg/s</span>."
-  ],
-  "quiz": [
-   {
-    "q": "Condensation occurs when the temperature of a vapor is reduced:",
-    "o": [
-     "Above its saturation temperature.",
-     "Below its saturation temperature.",
-     "To the critical temperature.",
-     "To the film temperature."
-    ],
-    "a": 1,
-    "w": "التكثيف بيحصل لما حرارة البخار تنزل تحت درجة التشبع."
-   },
-   {
-    "q": "In film condensation, the surface is blanketed by a liquid film, which:",
-    "o": [
-     "Enhances heat transfer.",
-     "Serves as a resistance to heat transfer.",
-     "Has no effect on heat transfer.",
-     "Prevents condensation."
-    ],
-    "a": 1,
-    "w": "فيلم السائل بيغطي السطح وبيعمل مقاومة لانتقال الحرارة."
-   },
-   {
-    "q": "Heat transfer rates in dropwise condensation can be more than ___ times larger than in film condensation:",
-    "o": [
-     "2",
-     "5",
-     "10",
-     "100"
-    ],
-    "a": 2,
-    "w": "التكثيف القطري معدلاته أكتر من 10 مرات من الفيلمي لأنو ما فيه فيلم يقاوم."
-   },
-   {
-    "q": "For film condensation on a vertical plate, the dimensionless parameter controlling the transition between flow regimes is:",
-    "o": [
-     "The Nusselt number.",
-     "The Reynolds number, with hydraulic diameter D_h = 4δ.",
-     "The Grashof number.",
-     "The Prandtl number."
-    ],
-    "a": 1,
-    "w": "التحكم في الانتقال بين الأنماط برقم رينولدز، والقطر الهيدروليكي للفيلم = 4δ."
-   },
-   {
-    "q": "The three prime flow regimes of condensate on a vertical plate are:",
-    "o": [
-     "Laminar for Re &lt; 30, wavy-laminar for 30 &lt; Re &lt; 1800, turbulent for Re &gt; 1800.",
-     "Laminar for Re &lt; 2300, turbulent for Re &gt; 2300.",
-     "Wavy for Re &lt; 30, laminar for 30 &lt; Re &lt; 1800, turbulent for Re &gt; 1800.",
-     "Turbulent for Re &lt; 30, laminar for Re &gt; 1800."
-    ],
-    "a": 0,
-    "w": "صفائحي بلا موجات لحد 30، صفائحي-موجي لحد 1800، ومضطرب فوق 1800."
-   },
-   {
-    "q": "Which of the following is NOT one of the Nusselt analysis assumptions for laminar film condensation?",
-    "o": [
-     "The temperature across the liquid film varies linearly.",
-     "Heat transfer across the film is by pure conduction.",
-     "The vapor exerts a large drag force on the condensate.",
-     "The flow of the condensate is laminar with constant properties."
-    ],
-    "a": 2,
-    "w": "نسلت بيفترض البخار ساكن وما بيأثر بأي سحب على الفيلم، عكس الاختيار دا."
-   },
-   {
-    "q": "The average heat transfer coefficient over the whole vertical plate is related to the local coefficient at x = L by:",
-    "o": [
-     "h_avg = h_x=L",
-     "h_avg = (4/3) h_x=L",
-     "h_avg = (3/4) h_x=L",
-     "h_avg = 2 h_x=L"
-    ],
-    "a": 1,
-    "w": "h_avg = (1/L)∫h_x dx = (4/3) h_x عند x = L."
-   },
-   {
-    "q": "The modified latent heat of vaporization that accounts for the nonlinear temperature profile and condensate subcooling is:",
-    "o": [
-     "h*_fg = h_fg − 0.68 c_pl(T_sat − T_s)",
-     "h*_fg = h_fg + 0.68 c_pl(T_sat − T_s)",
-     "h*_fg = h_fg + c_pv(T_s − T_sat)",
-     "h*_fg = 0.68 h_fg"
-    ],
-    "a": 1,
-    "w": "h*_fg = h_fg + 0.68 c_pl (T_sat − T_s)، والتعديل بيحسب تبريد المكثف تحت التشبع وعدم خطية التوزيع."
-   },
-   {
-    "q": "Saturated steam at 1 atm condenses on a 2-m-high, 3-m-wide vertical plate held at 80°C. With h*_fg = 2314 kJ/kg, k_l = 0.675 W/m·°C, μ_l = 0.315×10⁻³ kg/m·s and ν_l = 0.326×10⁻⁶ m²/s, the wavy-laminar relation gives Re ≈ 1287 and the condensation heat transfer coefficient is closest to:",
-    "o": [
-     "585 W/m²·°C",
-     "5850 W/m²·°C",
-     "58,500 W/m²·°C"
-    ],
-    "a": 1,
-    "w": "h = Re k_l/(1.08 Re^1.22 − 5.2) × (g/ν_l²)^(1/3) = 1287×0.675/(1.08×1287^1.22 − 5.2) × (9.81/(0.326×10⁻⁶)²)^(1/3) ≈ 5850 W/m²·°C."
-   }
-  ],
-  "extra": [
-   {
-    "q": "The Reynolds number of the condensate increases in the flow direction down the plate.",
-    "tf": true,
-    "a": true,
-    "w": "كل ما نزلنا لتحت الفيلم بيسمك والتدفق بيزيد، فرينولدز بيزيد في اتجاه الجريان."
-   },
-   {
-    "q": "The waves at the liquid-vapor interface in wavy-laminar flow increase the heat transfer on average by about:",
-    "o": [
-     "1%.",
-     "20%, and it can exceed 50%.",
-     "100%.",
-     "They decrease it."
-    ],
-    "a": 1,
-    "w": "الموجات بتزيد انتقال الحرارة بحوالي 20% في المتوسط وممكن تتجاوز 50%."
-   },
-   {
-    "q": "Saturated steam at 100°C condenses on one face of a 2 m × 3 m plate held at 80°C. The average coefficient is 5850 W/m²·°C. The heat transfer rate is closest to:",
-    "o": [
-     "7.02×10⁴ W",
-     "7.02×10⁵ W",
-     "7.02×10⁶ W"
-    ],
-    "a": 1,
-    "w": "Q = h A (T_sat − T_s) = 5850 × (2×3) × 20 = 7.02×10⁵ واط."
-   },
-   {
-    "q": "Steam condenses on a plate at a heat transfer rate of 702 kW. With the modified latent heat h*_fg = 2314 kJ/kg, the condensate mass flow rate is closest to:",
-    "o": [
-     "0.0303 kg/s",
-     "0.303 kg/s",
-     "3.03 kg/s"
-    ],
-    "a": 1,
-    "w": "ṁ = Q/h*_fg = 7.02×10⁵ / 2314×10³ ≈ 0.303 kg/s، يعني حوالي 303 جرام في الثانية."
-   },
-   {
-    "q": "Condensate leaves a vertical plate of width 0.5 m at a rate of 0.0075 kg/s (μ_l = 0.30×10⁻³ kg/m·s). The Reynolds number (Re = 4ṁ/(b μ_l)) and the flow regime are:",
-    "o": [
-     "Re = 50, wavy-laminar.",
-     "Re = 200, wavy-laminar.",
-     "Re = 25, laminar (wave-free)."
-    ],
-    "a": 1,
-    "w": "Re = 4×0.0075/(0.5×0.30×10⁻³) = 0.03/0.00015 = 200، بين 30 و1800 يعني صفائحي-موجي."
-   },
-   {
-    "q": "Condensate (μ_l = 0.30×10⁻³ kg/m·s) leaves a vertical plate of width 0.5 m at 0.0011 kg/s. The Reynolds number and flow regime are:",
-    "o": [
-     "Re ≈ 29, laminar (wave-free).",
-     "Re ≈ 200, wavy-laminar.",
-     "Re ≈ 2000, turbulent."
-    ],
-    "a": 0,
-    "w": "Re = 4×0.0011/(0.5×0.30×10⁻³) ≈ 29 أقل من 30، يعني صفائحي بلا موجات."
-   },
-   {
-    "q": "For the turbulent flow of condensate on vertical plates (Labuntsov relation), the physical properties of the condensate are evaluated at:",
-    "o": [
-     "The saturation temperature.",
-     "The wall temperature.",
-     "The film temperature.",
-     "The critical temperature."
-    ],
-    "a": 2,
-    "w": "خواص المكثف بتتقيّم في درجة حرارة الفيلم T_f = (T_sat + T_s)/2."
-   }
-  ]
- },
- {
-  "exp": [
-   "الصفيحة المائلة: في النمط الصفائحي بنستبدل g بـ <span dir=\"ltr\">g cosθ</span> (θ الزاوية من الرأسي)، فـ <span dir=\"ltr\">h<sub>inclined</sub> = h<sub>vert</sub> (cosθ)<sup>1/4</sup></span>. مثال: نفس الصفيحة السابقة بميلان 30°: <span dir=\"ltr\">h = 5643 W/m²·°C</span> والتكثيف نقص حوالي 3.3%.",
-   "الأنابيب الرأسية: بتتحسب بنفس علاقات الصفيحة الرأسية طالما قطر الأنبوب كبير بالنسبة لسماكة الفيلم.",
-   "الأنبوب الأفقي: <span dir=\"ltr\">h<sub>horiz</sub> = 0.729 [gρ<sub>l</sub>(ρ<sub>l</sub>−ρ<sub>v</sub>)h*<sub>fg</sub>k<sub>l</sub><sup>3</sup> / (μ<sub>l</sub>(T<sub>sat</sub>−T<sub>s</sub>)D)]<sup>1/4</sup></span>، وللكرة نفس الصيغة بثابت 0.815. معامل الأنبوب الأفقي عادة أعلى من الصفيحة الرأسية لأنو مسار تصريف الفيلم قصير.",
-   "حزم الأنابيب: المكثّف النازل من الأنابيب العليا بيزيد سماكة الفيلم على اللي تحتها، فمتوسط المعامل لعمود من N أنبوب: <span dir=\"ltr\">h<sub>horiz,N</sub> = h<sub>horiz,1</sub> / N<sup>1/4</sup></span>.",
-   "مثال محلول: مكثّف محطة قدرة بخارية عند <span dir=\"ltr\">7.38 kPa</span> (حرارة التشبع <span dir=\"ltr\">40°C</span>) على أنبوب أفقي قطره <span dir=\"ltr\">3 cm</span> سطحه <span dir=\"ltr\">30°C</span>: <span dir=\"ltr\">h = 9294 W/m²·°C</span>، القدرة لكل متر <span dir=\"ltr\">≈ 8760 W</span>، والتكثيف <span dir=\"ltr\">3.6 g/s</span> لكل متر.",
-   "مثال محلول: 12 أنبوب في 3 صفوف رأسية: <span dir=\"ltr\">h = 9294/3<sup>1/4</sup> = 7062 W/m²·°C</span>، والقدرة الكلية لكل متر <span dir=\"ltr\">≈ 79.9 kW</span>.",
-   "التكثيف القطري من أكتر الآليات فعالية: القطرات بتكبر وتندمج وتنزلق، فمساحة أصغر بتديني نفس انتقال الحرارة. التحدي الحقيقي مش تحقيقه، لكن استدامته لفترات طويلة.",
-   "علاقات Griffith (1983) للتكثيف القطري للبخار على أسطح نحاس: <span dir=\"ltr\">h<sub>dropwise</sub> = 51,104 + 2044 T<sub>sat</sub></span> لـ <span dir=\"ltr\">22°C &lt; T<sub>sat</sub> &lt; 100°C</span>، و<span dir=\"ltr\">255,310 W/m²·°C</span> لـ <span dir=\"ltr\">T<sub>sat</sub> &gt; 100°C</span>.",
-   "تطبيق خاص: أنبوب الحرارة (heat pipe) بيستخدم دورة تبخر وتكثيف فبينقل حرارة كبيرة بفرق حرارة صغير جداً: مثال أنبوب بطول <span dir=\"ltr\">30 cm</span> بينقل <span dir=\"ltr\">180 W</span> بفرق <span dir=\"ltr\">3°C</span> بس، وقضيب نحاس يعمل نفس الشغل لازم يكون قطره حوالي 40 ضعف قطره."
-  ],
-  "quiz": [
-   {
-    "q": "For laminar film condensation on an inclined plate, the heat transfer coefficient is obtained from the vertical-plate relation by:",
-    "o": [
-     "Multiplying by sin θ.",
-     "Replacing g by g cos θ, so h_inclined = h_vert (cos θ)^1/4.",
-     "Replacing g by g tan θ.",
-     "It is unchanged by inclination."
-    ],
-    "a": 1,
-    "w": "في الصفيحة المائلة بنستبدل g بـ g cosθ، فالمعامل بيضرب في (cosθ)^0.25."
-   },
-   {
-    "q": "A plate with a vertical film-condensation coefficient of 5850 W/m²·°C is tilted 30° from the vertical. Its new heat transfer coefficient is closest to:",
-    "o": [
-     "5643 W/m²·°C",
-     "5066 W/m²·°C",
-     "5850 W/m²·°C"
-    ],
-    "a": 0,
-    "w": "h = 5850 × (cos 30°)^0.25 = 5850 × 0.9645 ≈ 5643 W/m²·°C."
-   },
-   {
-    "q": "Vertical tubes can be treated with the vertical-plate condensation relations provided that:",
-    "o": [
-     "The tube diameter is small compared with the film thickness.",
-     "The tube diameter is large relative to the film thickness.",
-     "The tube is insulated.",
-     "The vapor velocity is high."
-    ],
-    "a": 1,
-    "w": "طالما القطر كبير بالنسبة لسماكة الفيلم، الانحناء مهمل وعلاقات الصفيحة الرأسية بتنفع."
-   },
-   {
-    "q": "Steam at 7.38 kPa (T_sat = 40°C) condenses on a horizontal tube of 3 cm outer diameter held at 30°C. With h*_fg = 2435 kJ/kg, ρ_l = 994 kg/m³, k_l = 0.623 W/m·°C and μ_l = 0.720×10⁻³ kg/m·s, the horizontal-tube relation gives h ≈ 9294 W/m²·°C. The rate of heat transfer to the cooling water per metre of tube is closest to:",
-    "o": [
-     "876 W",
-     "8760 W",
-     "87,600 W"
-    ],
-    "a": 1,
-    "w": "Q = h π D L ΔT = 9294 × π × 0.03 × 1 × 10 ≈ 8760 واط لكل متر."
-   },
-   {
-    "q": "For a vertical tier of N horizontal tubes, the average heat transfer coefficient is related to that of a single tube by:",
-    "o": [
-     "h_N = h_1 × N^1/4",
-     "h_N = h_1 / N^1/4",
-     "h_N = h_1 / N",
-     "h_N = h_1 (independent of N)"
-    ],
-    "a": 1,
-    "w": "المكثف النازل بيسمك الفيلم على الأنابيب التحتانية، فالمتوسط بينقص: h_1/N^0.25."
-   },
-   {
-    "q": "For 12 horizontal tubes arranged in 3 vertical tiers (h for a single tube = 9294 W/m²·°C), the average coefficient for all 12 tubes is closest to:",
-    "o": [
-     "3098 W/m²·°C",
-     "7062 W/m²·°C",
-     "9294 W/m²·°C"
-    ],
-    "a": 1,
-    "w": "h = 9294 / 3^0.25 = 9294/1.316 ≈ 7062 W/m²·°C."
-   },
-   {
-    "q": "For a bank of 12 horizontal tubes (D = 3 cm, ΔT = 10°C, average h = 7062 W/m²·°C), the total heat transfer rate per metre of tube length is closest to:",
-    "o": [
-     "7.99 kW",
-     "79.9 kW",
-     "799 kW"
-    ],
-    "a": 1,
-    "w": "المساحة = 12 × π × 0.03 × 1 ≈ 1.131 m²، وQ = 7062 × 1.131 × 10 ≈ 79,870 واط ≈ 79.9 كيلوواط."
-   },
-   {
-    "q": "The real challenge in dropwise condensation is:",
-    "o": [
-     "To achieve it in the first place.",
-     "To sustain it for prolonged periods of time.",
-     "To calculate its coefficient.",
-     "To prevent droplets from forming."
-    ],
-    "a": 1,
-    "w": "التحدي مش الوصول للتكثيف القطري، لكن الحفاظ عليه فترات طويلة."
-   },
-   {
-    "q": "Using the Griffith correlation for dropwise condensation of steam on copper at T_sat = 80°C, the heat transfer coefficient is closest to:",
-    "o": [
-     "2.15×10⁵ W/m²·°C",
-     "5.11×10⁴ W/m²·°C",
-     "2.55×10³ W/m²·°C"
-    ],
-    "a": 0,
-    "w": "h = 51,104 + 2044×80 = 51,104 + 163,520 ≈ 2.15×10⁵ W/m²·°C، أعلى بكتير من أي قيمة فيلمية."
-   }
-  ],
-  "extra": [
-   {
-    "q": "The heat transfer coefficient for condensation on a horizontal tube is usually higher than on a vertical plate because the drainage path of the film is short.",
-    "tf": true,
-    "a": true,
-    "w": "الفيلم على الأنبوب الأفقي بينزل مسافة قصيرة (نصف المحيط)، فبيفضل رقيق والمعامل عالي."
-   },
-   {
-    "q": "Large heat transfer coefficients in dropwise condensation allow designers to achieve a specified heat transfer rate with a smaller surface area.",
-    "tf": true,
-    "a": true,
-    "w": "معاملات التكثيف القطري العالية بتخلينا نصمم مساحات أصغر لنفس الأداء."
-   },
-   {
-    "q": "For the single horizontal tube of the quiz (Q̇ = 8760 W per metre, h*_fg = 2435 kJ/kg), the rate of condensation per metre is closest to:",
-    "o": [
-     "0.36 g/s",
-     "3.6 g/s",
-     "36 g/s"
-    ],
-    "a": 1,
-    "w": "ṁ = Q/h*_fg = 8760 / 2435×10³ ≈ 0.0036 kg/s = 3.6 جرام في الثانية لكل متر."
-   },
-   {
-    "q": "If the tube bank had 4 vertical tiers instead of 3 (16 tubes total, single-tube h = 9294 W/m²·°C), the average coefficient would be closest to:",
-    "o": [
-     "2324 W/m²·°C",
-     "6572 W/m²·°C",
-     "8365 W/m²·°C"
-    ],
-    "a": 1,
-    "w": "h = 9294 / 4^0.25 = 9294/1.414 ≈ 6572 W/m²·°C."
-   },
-   {
-    "q": "A cylindrical heat pipe 30 cm long dissipates 180 W with a temperature difference of only 3°C. To conduct the same heat at the same ΔT, a copper rod (k = 401 W/m·°C) of the same length would need a cross-sectional area of about:",
-    "o": [
-     "4.5 cm²",
-     "45 cm²",
-     "449 cm²"
-    ],
-    "a": 2,
-    "w": "A = Q̇ L/(k ΔT) = 180×0.3/(401×3) ≈ 0.0449 m² ≈ 449 cm²، يعني قطر حوالي 24 سم، عشان كده أنبوب الحرارة أقوى بمراحل من التوصيل الصلب."
-   },
-   {
-    "q": "For dropwise condensation of steam on copper at T_sat = 120°C, the Griffith correlation gives:",
-    "o": [
-     "h = 51,104 + 2044×120 W/m²·°C",
-     "h = 255,310 W/m²·°C",
-     "h = 9294 W/m²·°C"
-    ],
-    "a": 1,
-    "w": "فوق 100 درجة العلاقة الثانية: h = 255,310 W/m²·°C ثابتة."
-   },
-   {
-    "q": "A sphere and a long horizontal tube have the same diameter and surface temperature in the same saturated vapor. In the laminar film-condensation correlation, the geometry factors are 0.815 for the sphere and 0.729 for the tube. If the tube has an average coefficient of 8000 W/m²·K, the sphere's average coefficient is closest to:",
-    "o": [
-     "7160 W/m²·K",
-     "8000 W/m²·K",
-     "8940 W/m²·K",
-     "10000 W/m²·K"
-    ],
-    "a": 2,
-    "w": "القطر وفرق الحرارة وخواص السائل نفسهم في الحالتين، فالجزء المرفوع للقوة ¼ بيتلغي في النسبة. بنضرب معامل الأنبوب في نسبة الثوابت: h_sphere = 8000 × (0.815/0.729) ≈ 8944 W/m²·K."
-   },
-   {
-    "q": "Condensation heat transfer on a tube in a bank is not influenced by the neighboring tubes unless:",
-    "o": [
-     "The tubes are made of copper.",
-     "The condensate from the tubes above drips on it.",
-     "The vapor velocity is zero.",
-     "The tubes are vertical."
-    ],
-    "a": 1,
-    "w": "التأثير الوحيد هو المكثف النازل من الأنابيب اللي فوق، وعشان كده المعامل بينقص مع عدد الصفوف الرأسية."
-   }
-  ]
- }
+  {
+    "exp": [
+      "التبخر بيحصل عند سطح السائل الحر؛ لو الضغط الجزئي للبخار فوق السطح أقل من ضغط التشبع عند حرارة السطح، في تبخر صافي. الغليان على سخان بيبدأ لما حرارة السطح تسمح بتكوّن فقاعات بخار عند السطح الملامس للسائل.",
+      "عندنا تصنيفين مستقلين. مصدر حركة السائل: طبيعي (Pool boiling) أو مفروض بمضخة مثلاً (Flow boiling). وحالة السائل بعيد من السخان: تحت التشبع (Subcooled boiling) أو عند التشبع (Saturated boiling).",
+      "قارن حرارة جسم السائل مع <bdi dir=\"ltr\">T_sat</bdi> عند ضغط المسألة، ما مع 100°C تلقائياً. قارن حرارة الجدار مع <bdi dir=\"ltr\">T_sat</bdi> عشان تحدد فرق حرارة الغليان؛ راقب الفقاعات عشان تعرف لو بدأ الغليان فعلاً."
+    ],
+    "quiz": [
+      {
+        "id": "phase-pump",
+        "q": "A pump moves water through a heated channel at a pressure for which T_sat = 120°C. The bulk liquid is at 112°C, the wall is at 135°C, and vapor bubbles form at the wall. Which description best fits?",
+        "o": [
+          "Saturated flow boiling; vapor bubbles grow throughout the bulk.",
+          "Subcooled pool boiling; bubbles tend to collapse away from the wall.",
+          "Subcooled flow boiling; bubbles tend to collapse away from the wall.",
+          "Single-phase forced convection; no local boiling is possible."
+        ],
+        "a": 2,
+        "w": "<p>المضخة هي الدليل على الغليان الجبري. الجدار أعلى من التشبع بـ <bdi dir=\"ltr\">135 − 120 = 15 K</bdi> وفي فقاعات فعلاً، إذن حصل غليان عند الجدار.</p><p>جسم السائل أقل من التشبع بـ <bdi dir=\"ltr\">120 − 112 = 8 K</bdi>، فالبخار في الفقاعات ممكن يتكثف بعيد من الجدار. سخونة الجدار ما معناها السائل الرئيسي وصل للتشبع.</p>"
+      },
+      {
+        "id": "phase-interface",
+        "q": "Water at 45°C stands in a shallow pan. Its free surface slowly recedes without bubbles. What change most directly reduces the driving force for this mass loss at unchanged surface temperature?",
+        "o": [
+          "Raise the water-vapor partial pressure in the air toward saturation.",
+          "Raise the total air pressure while keeping the water-vapor partial pressure unchanged.",
+          "Lower the water-vapor partial pressure in the air further.",
+          "Reduce the pan bottom temperature without changing the surface conditions."
+        ],
+        "a": 0,
+        "w": "<p>السائل قاعد ينقص من السطح الحر من غير فقاعات؛ دي حالة تبخر. القوى الدافعة هنا مرتبطة بالفرق بين ضغط تشبع الموية عند حرارة السطح والضغط الجزئي لبخار الموية في الهواء.</p><p>رفع الضغط الجزئي للبخار نحو التشبع بيقلل الفرق. تغيير الضغط الكلي براهو ما هو نفس تغيير الضغط الجزئي.</p>"
+      },
+      {
+        "id": "phase-pool",
+        "q": "At the measured pressure a liquid saturates at 88°C. Its well-mixed bulk is at 88°C and a heater at 98°C produces rising vapor bubbles. No pump or imposed stream is present. How should the boiling be classified?",
+        "o": [
+          "Subcooled pool boiling, because the liquid is cooler than the heater.",
+          "Saturated flow boiling, because the liquid visibly moves.",
+          "Subcooled flow boiling, because the wall is 10 K above the bulk.",
+          "Saturated pool boiling, because the bulk is at saturation and the motion is not imposed."
+        ],
+        "a": 3,
+        "w": "<p>عشان تحدد التشبع قارن حرارة السائل مع <bdi dir=\"ltr\">T_sat = 88°C</bdi>، ما مع حرارة السخان. وبما إنهم متساويين فالغليان مشبع.</p><p>الحركة ناتجة من الحمل الطبيعي والفقاعات. وجود حركة بالعين ما بكفي نسميها Flow boiling؛ لازم يكون في تيار مفروض.</p>"
+      }
+    ],
+    "extra": [
+      {
+        "id": "phase-change-mode",
+        "q": "A pumped channel initially has wall boiling with its bulk liquid 12 K below saturation. At the same pressure the bulk reaches saturation while wall bubbles continue and the pump runs unchanged. Which label changes?",
+        "o": [
+          "Flow becomes pool but subcooled remains.",
+          "Subcooled becomes saturated but flow remains.",
+          "Both classifications change.",
+          "Neither changes, since vapor was present at both times."
+        ],
+        "a": 1,
+        "w": "<p>الضغط ثابت، فحرارة التشبع ثابتة. الدليل المتغيّر هو حرارة جسم السائل: كانت أقل من التشبع ووصلت ليهو.</p><p>المضخة لسه شغالة، فمصدر الحركة ما اتغيّر. ظهور الفقاعات ما بحدد وحده تصنيف مشبع أو تحت التشبع.</p>"
+      }
+    ]
+  },
+  {
+    "exp": [
+      "في منحنى الغليان الحر المحور الأفقي <bdi dir=\"ltr\">ΔT = T_s − T_sat</bdi> والرأسي <bdi dir=\"ltr\">q″</bdi> (فيض الحرارة بوحدة W/m²). عند تسخين سطح مبلول: حمل طبيعي، بعده فقاعات منفصلة ثم تجمعات بخار في الغليان النووي، وبعدها نقطة الفيض الحرج CHF.",
+      "بين CHF وقاع Leidenfrost يحصل الغليان الانتقالي: جزء من السطح مغطى ببخار عازل وجزء لسه بيتبلل. بعد القاع يتكون غشاء بخار مستقر؛ وجود الغشاء، ما مجرد تجاوز حرارة مثال معيّن، هو الفيصل.",
+      "لو بتتحكم في القدرة، زيادة بسيطة فوق CHF ممكن تنط بحرارة الجدار للفرع الفيلمي وتعمل Burnout. لو بتتحكم في حرارة الجدار نفسها تقدر تمشي خلال الفرع الانتقالي. في التبريد من الفرع الفيلمي الانهيار وإعادة البلل قرب Leidenfrost ممكن ينزلوا حرارة الجدار فجأة."
+    ],
+    "quiz": [
+      {
+        "id": "curve-control",
+        "q": "A measured pool-boiling curve has a peak C (ΔT = 32 K, q″ = 980 kW/m²), then a falling branch to a minimum D (ΔT = 95 K, q″ = 24 kW/m²), then a rising stable-film branch. A power-controlled heater initially operates just below C. If imposed flux rises above 980 kW/m², what is the immediate engineering concern?",
+        "o": [
+          "The wall may jump to a much hotter film-boiling state instead of following the falling branch.",
+          "The wall temperature must fall along C–D until the flux matches the imposed power.",
+          "At C the film ruptures and rewets the wall as it would on cooling through D.",
+          "The wall stays in nucleate boiling because the minimum at D is below the applied flux."
+        ],
+        "a": 0,
+        "w": "<p>النقطة C هي أكبر فيض يقدر يطلعو الفرع النووي في الحالة دي. فرع C–D كل نقاطو أقل من الفيض المفروض الجديد؛ ما بقدر يوازن القدرة دي.</p><p>المعدن يسخن لحد ما يصل فرع يقدر يصرف الفيض، أو يتلف قبل يصلو. C حد الغليان النووي، وD حد تاني على جهة الفيلم، ما نفس النقطة.</p>"
+      },
+      {
+        "id": "curve-return",
+        "q": "A power-controlled heater is initially on the stable film-boiling branch of a measured curve. The stable film branch ends at a minimum heat flux of 28 kW/m². Power is reduced until the flux drops below that minimum. What response is consistent with the boiling curve?",
+        "o": [
+          "The wall stays film-covered and retraces the branch through CHF with no temperature jump.",
+          "The vapor film can collapse, the surface rewets, and wall temperature can drop abruptly.",
+          "Vapor first forms at the heated surface; the wall must jump to a higher temperature.",
+          "The minimum is an upper safety limit for nucleate boiling and marks burnout on heating."
+        ],
+        "a": 1,
+        "w": "<p>الغشاء المستقر محتاج على الأقل الفيض عند القاع. لما الفيض ينزل تحته، مافي نقطة مستقرة للفيلم على الفرع ده.</p><p>بتحصل إعادة بلل وتنقص مقاومة انتقال الحرارة؛ عند نفس القدرة الصغيرة الجدار ما محتاج يفضل ساخن شديد. ما بنرجع بنفس المسار عبر CHF.</p>"
+      },
+      {
+        "id": "curve-transition",
+        "q": "On a temperature-controlled boiling test, raising wall superheat from 45 to 65 K reduces q″. Video shows wet patches alternating with vapor-covered patches on the heater. What physical interpretation fits both observations?",
+        "o": [
+          "Single-phase convection; the larger temperature difference stops buoyancy.",
+          "Early nucleate boiling; generation of attached bubbles increases wetting as q″ falls.",
+          "Transition boiling; more insulating vapor coverage reduces q″ despite the higher wall temperature.",
+          "Stable film boiling; a continuous film has already covered the entire wall."
+        ],
+        "a": 2,
+        "w": "<p>العامل الحاسم هو البلل المتقطع: الغشاء ما مستمر، لكن البخار بقى يغطي جزء أكبر من السطح. مقاومة البخار العالية ممكن تغلب أثر زيادة فرق الحرارة.</p><p>الغليان الفيلمي المستقر محتاج غشاء متصل، والغليان النووي ما بفسّر الميل السالب مع زيادة تغطية البخار بالطريقة دي.</p>"
+      }
+    ],
+    "extra": [
+      {
+        "id": "curve-universal",
+        "q": "At ΔT = 55 K a new fluid/heater pair gives a continuous, stable vapor blanket as independently observed. An old water curve had intermittent wetting at 55 K. Which classification should be used for the new pair?",
+        "o": [
+          "Transition boiling, because 55 K has the same meaning for every fluid.",
+          "Natural convection, since a continuous film means no boiling.",
+          "Nucleate boiling, because CHF is reached only at 100 K.",
+          "Stable film boiling, because film continuity is observed and the old thresholds do not transfer."
+        ],
+        "a": 3,
+        "w": "<p>55 K في المثال القديم وصف لنظام معيّن، ما حد عام. في الجهاز الجديد الملاحظة المباشرة بتقول إن الغشاء متصل ومستقر.</p><p>الغشاء المتقطع مع مناطق بتتبلل بيديك غليان انتقالي، أما هنا السطح معزول بغشاء مستمر.</p>"
+      }
+    ]
+  },
+  {
+    "exp": [
+      "الغليان قبل ظهور الفقاعات ممكن يتحلل بعلاقات الحمل الطبيعي. بعد بداية الغليان النووي بنستخدم علاقة تجريبية زي Rohsenow؛ ثوابت <bdi dir=\"ltr\">C_sf</bdi> و<bdi dir=\"ltr\">n</bdi> لازم تناسب السائل والسطح. للخواص الثابتة العلاقة فيها <bdi dir=\"ltr\">q″ ∝ (ΔT)³</bdi>. ما بنمدّها للفرع الانتقالي أو الفيلمي.",
+      "فيض CHF الأكبر للفرع النووي. في صيغة Kutateladze–Zuber المعامل <bdi dir=\"ltr\">C_cr</bdi> بيعتمد على الهندسة. الصيغة الكلاسيكية ما فيها معامل للسائل–السطح، لكن تغيير السطح بشكل هندسي ممكن يغيّر CHF المقاس. الضغط والخواص بتأثر؛ اتجاه العلاقة مع الضغط ما خطي على كل المدى.",
+      "أقل فيض مستقر للغليان الفيلمي عند Leidenfrost؛ علاقة Zuber للصفيحة الأفقية الكبيرة تقدير تقريبي وقد يكون خطؤه كبير. الرمز على يسار معادلة سلايد 17 مطبوع q_max، لكن سياق السلايد والمنحنى يقصد <bdi dir=\"ltr\">q″_min</bdi>.",
+      "في الغليان الفيلمي بناخد خواص البخار عند متوسط حرارة الجدار والتشبع. مع وجود إشعاع، وفق العلاقة التقريبية في المحاضرة <bdi dir=\"ltr\">q″_total ≈ q″_film + ¾ q″_rad</bdi>. احسب الإشعاع باستخدام Kelvin قبل ما تحكم عليه؛ الأثر بيعتمد على الانبعاثية ودرجات الحرارة المطلقة.",
+      "الخشونة أو التجاويف بتزيد مواقع تكوّن الفقاعات؛ تحسين نقل الحرارة عند نفس حرارة الجدار مختلف من زيادة حد CHF. عشان تتحول من الفيض للقدرة استخدم <bdi dir=\"ltr\">Q̇ = q″ A</bdi>، ومعدل التبخر لصافي حرارة بتدخل سائل مشبع من غير فواقد <bdi dir=\"ltr\">ṁ = Q̇/h_fg</bdi>."
+    ],
+    "quiz": [
+      {
+        "id": "pool-forward",
+        "q": "A known nucleate-boiling surface has area 0.042 m² and wall temperature 109°C. Saturated water at 100°C on a mechanically polished stainless-steel surface: C_sf = 0.013, n = 1, μ_l = 0.282×10⁻³ Pa·s, h_fg = 2257 kJ/kg, ρ_l = 957.9 kg/m³, ρ_v = 0.60 kg/m³, σ = 0.0589 N/m, c_pl = 4217 J/(kg·K), Pr_l = 1.75 and g = 9.81 m/s². Neglect other losses. What heat rate and evaporation rate are closest?",
+        "o": [
+          "103 kW and 45.5 g/s",
+          "4.31 kW and 0.00191 g/s",
+          "4.31 kW and 1.91 g/s",
+          "4.31 W and 1.91 g/s"
+        ],
+        "a": 2,
+        "w": "<p>النمط معروف إنو نووي، وصفة السطح معطاة، فبنستخدم Rohsenow. فرق الحرارة <bdi dir=\"ltr\">ΔT = 109 − 100 = 9 K</bdi>. نحول <bdi dir=\"ltr\">h_fg = 2257 kJ/kg = 2.257×10⁶ J/kg</bdi>.</p><p>المعامل الأول <bdi dir=\"ltr\">K = μ_l h_fg √(g(ρ_l−ρ_v)/σ) ≈ 2.541×10⁵ W/m²</bdi>. النسبة داخل القوس <bdi dir=\"ltr\">(4217×9)/(0.013×2257000×1.75) ≈ 0.7392</bdi> بلا وحدات. إذن <bdi dir=\"ltr\">q″ = K×0.7392³ ≈ 102632 W/m²</bdi>.</p><p>القدرة <bdi dir=\"ltr\">Q̇ = q″ A = 102632×0.042 ≈ 4311 W</bdi>. لسائل مشبع ومن غير فواقد، <bdi dir=\"ltr\">ṁ = Q̇/h_fg ≈ 0.00191 kg/s = 1.91 g/s</bdi>. <bdi dir=\"ltr\">103 kW/m²</bdi> فيض، ما قدرة الجهاز؛ لازم تضرب في المساحة.</p>"
+      },
+      {
+        "id": "pool-chf",
+        "q": "A power-controlled cylindrical heater in saturated water has a dimensionless characteristic radius L* = 2.5. A supplied geometry table gives C_cr = 0.12 for this short cylinder for L* > 1.2 and 0.15 for a large horizontal plate. Use h_fg = 2257 kJ/kg, σ = 0.0589 N/m, ρ_l = 957.9 kg/m³, ρ_v = 0.60 kg/m³, and g = 9.81 m/s². An operating proposal imposes 1.10 MW/m². Which result follows from the classical CHF estimate?",
+        "o": [
+          "q″_CHF ≈ 1.27 MW/m²; the proposal is below it.",
+          "q″_CHF ≈ 19.1 kW/m²; this is the nucleate maximum.",
+          "q″_CHF ≈ 1.02 MW/m²; the proposal exceeds it.",
+          "q″_CHF ≈ 1.02 kW/m²; the proposal exceeds it."
+        ],
+        "a": 2,
+        "w": "<p>الهندسة أسطوانة و<bdi dir=\"ltr\">L* = 2.5 &gt; 1.2</bdi>، فنختار <bdi dir=\"ltr\">C_cr = 0.12</bdi> من الجدول، ما 0.15 بتاع الصفيحة الكبيرة.</p><p>بعد تحويل <bdi dir=\"ltr\">h_fg</bdi> لجول لكل كيلوجرام: <bdi dir=\"ltr\">q″_CHF = 0.12×2257000×[0.0589×9.81×0.60²×(957.9−0.60)]^(1/4) ≈ 1.017×10⁶ W/m²</bdi>.</p><p>المقترح <bdi dir=\"ltr\">1.10 &gt; 1.017 MW/m²</bdi>، يعني أعلى من الحد المتوقع. أقل فيض الفيلم عند Leidenfrost ما بنستخدمو بديل لحد الفرع النووي.</p>"
+      },
+      {
+        "id": "pool-min",
+        "q": "A large horizontal plate is initially in stable film boiling in saturated water. Use h_fg = 2257 kJ/kg, σ = 0.0589 N/m, ρ_l = 957.9 kg/m³, ρ_v = 0.60 kg/m³, and g = 9.81 m/s². Using the minimum-film-flux relation q″_min = 0.09ρ_v h_fg [σg(ρ_l−ρ_v)/(ρ_l+ρ_v)²]^(1/4), is steady film predicted at an imposed 15 kW/m² on cooling?",
+        "o": [
+          "Yes; the minimum is approximately 11.5 kW/m².",
+          "No; q″_min is about 19.1 kW/m², above the imposed flux.",
+          "Yes; a flux below 19.1 kW/m² sustains the film.",
+          "No; the minimum is the same as the CHF, approximately 1.27 MW/m²."
+        ],
+        "a": 1,
+        "w": "<p>دي بداية الانهيار من جهة الفيلم؛ بنحسب أقل فيض مستقر، ما أكبر فيض نووي. <bdi dir=\"ltr\">h_fg = 2.257×10⁶ J/kg</bdi>.</p><p>التعويض <bdi dir=\"ltr\">q″_min = 0.09×0.60×2257000×[0.0589×9.81×957.3/(958.5)²]^(1/4) ≈ 19091 W/m² = 19.1 kW/m²</bdi>.</p><p>القيمة <bdi dir=\"ltr\">15 &lt; 19.1 kW/m²</bdi>، فحسب التقدير الغشاء المستقر ما بيستمر. ده حد تقريبي خاص بفرضيات العلاقة، ما حد تصميم مضمون.</p>"
+      },
+      {
+        "id": "pool-film",
+        "q": "A horizontal cylinder (D = 8.0 mm, heated length L = 0.45 m) is at 380°C in water saturating at 100°C. A continuous stable vapor film is observed. Use C_film = 0.62, ε = 0.72, g = 9.81 m/s², σ_SB = 5.67×10⁻⁸ W/(m²·K⁴), h_fg = 2257 kJ/kg, ρ_l = 958 kg/m³ and vapor-film properties k_v = 0.038 W/(m·K), ρ_v = 0.43 kg/m³, c_pv = 1980 J/(kg·K), μ_v = 1.85×10⁻⁵ Pa·s. Neglect end area and use q″_total = q″_film + ¾ q″_rad. What total heat rate is closest?",
+        "o": [
+          "666 W",
+          "741 W",
+          "723 W",
+          "6.4 W"
+        ],
+        "a": 2,
+        "w": "<p>الغشاء المستمر هو دليل النمط الفيلمي. <bdi dir=\"ltr\">ΔT = 280 K</bdi> و<bdi dir=\"ltr\">D = 0.008 m</bdi>. نصحح الحرارة الكامنة في العلاقة: <bdi dir=\"ltr\">h′ = 2257000 + 0.4×1980×280 = 2478760 J/kg</bdi>.</p><p>علاقة الفيلم <bdi dir=\"ltr\">q″_film = 0.62[g k_v³ ρ_v(ρ_l−ρ_v)h′/(μ_v D ΔT)]^(1/4) ΔT ≈ 58.9 kW/m²</bdi>. خواص البخار عند متوسط <bdi dir=\"ltr\">(380+100)/2 = 240°C</bdi>. وحساب الإشعاع لازم Kelvin: <bdi dir=\"ltr\">T_s = 380+273.15 = 653.15 K</bdi> و<bdi dir=\"ltr\">T_sat = 100+273.15 = 373.15 K</bdi>. <bdi dir=\"ltr\">q″_rad = 0.72×5.67×10⁻⁸(653.15⁴−373.15⁴) ≈ 6.64 kW/m²</bdi>.</p><p>التصحيح بضيف <bdi dir=\"ltr\">¾×6.64 ≈ 4.98 kW/m²</bdi>، حوالي 8.5% من الفيض الفيلمي؛ ما بنهملو هنا. نضرب الفيض الكلي <bdi dir=\"ltr\">63.89 kW/m²</bdi> في مساحة السطح الجانبي <bdi dir=\"ltr\">π×0.008×0.45</bdi>، فالقدرة <bdi dir=\"ltr\">≈ 723 W</bdi>. إهمال الإشعاع بيدي 666 W، وإضافة كل الإشعاع بغير تصحيح بتدي 741 W. قيمة 6.4 W تقريب مساحة الطرفين بدل مساحة السطح الجانبي.</p>"
+      }
+    ],
+    "extra": [
+      {
+        "id": "pool-inverse",
+        "q": "An observed nucleate-boiling surface must transfer 95.0 kW/m². Saturated water at 100°C on a mechanically polished stainless-steel surface: C_sf = 0.013, n = 1, μ_l = 0.282×10⁻³ Pa·s, h_fg = 2257 kJ/kg, ρ_l = 957.9 kg/m³, ρ_v = 0.60 kg/m³, σ = 0.0589 N/m, c_pl = 4217 J/(kg·K), Pr_l = 1.75 and g = 9.81 m/s². What wall temperature is predicted by inversion of the Rohsenow relation?",
+        "o": [
+          "107.3°C",
+          "108.8°C",
+          "112.2°C",
+          "100.9°C"
+        ],
+        "a": 1,
+        "w": "<p>المطلوب حرارة الجدار، فبنحل معادلة Rohsenow عكسياً. نحول الفيض <bdi dir=\"ltr\">95000 W/m²</bdi> والحرارة الكامنة <bdi dir=\"ltr\">2257000 J/kg</bdi>.</p><p>بنحسب <bdi dir=\"ltr\">K = μ_l h_fg √(g(ρ_l−ρ_v)/σ) ≈ 254145 W/m²</bdi>. لأن النسبة داخل قوس تكعيبي، <bdi dir=\"ltr\">ΔT = (95000/254145)^(1/3) (0.013×2257000×1.75/4217) = 8.77 K</bdi>.</p><p>نضيف فرق الحرارة لحرارة التشبع: <bdi dir=\"ltr\">T_s = 108.77°C</bdi>. الجذر التربيعي غلط لأنو الأس الخارجي في Rohsenow تلاتة، ما اتنين.</p>"
+      },
+      {
+        "id": "pool-enhance",
+        "q": "At fixed fluid, pressure and heater size, a microstructured surface gives a greater q″ in nucleate boiling at the same wall temperature and a higher measured CHF. A classical CHF correlation uses fluid properties and a geometry factor, with no explicit surface-wetting parameter. Which inference is sound?",
+        "o": [
+          "The measured CHF cannot change; it must be an instrument error.",
+          "Higher nucleate flux and higher measured CHF are distinct effects; the classical model may miss a surface effect.",
+          "The result proves all rough surfaces triple CHF.",
+          "The better nucleate heat transfer means stable film formed earlier in the test."
+        ],
+        "a": 1,
+        "w": "<p>الخشونة بتقدر تزيد مواقع تكوّن الفقاعات، فترفع الفيض في الفرع النووي عند نفس فرق الحرارة. قيمة الفيض عند نقطة تشغيل مختلفة من الحد الأقصى للفرع.</p><p>عدم وجود متغيّر للسطح في نموذج كلاسيكي ما دليل إنو السطح ما بأثّر على القياس. نتيجة سطح هندسي معيّن ما بتتعمم على أي خشونة.</p>"
+      }
+    ]
+  },
+  {
+    "exp": [
+      "الغليان الجبري يجمع أثر الحمل الجبري وتكوّن البخار. خارجي لو التيار بيمر فوق سطح؛ داخلي لو بيمر داخل مجرى. في المقارنة الخارجية ضمن نفس الظروف، سرعة أعلى ممكن ترفع انتقال الحرارة والفيض الحرج.",
+      "لو مشينا على طول أنبوب مسخن، النمط النموذجي: سائل فقط، فقاعات منفصلة، Slugs كبيرة، Annular (قلب بخار مع قطرات ممكنة وغشاء سائل على الجدار)، Mist (قطرات في البخار بعد فقد الغشاء)، ثم بخار فقط. الترتيب التفصيلي بيتأثر بالاتجاه والظروف؛ العبرة بالمكان الموجود فيه السائل والبخار.",
+      "الفرق بين Annular وMist إن الغشاء في Annular لسه بيبلل الجدار. Dryout يعني الغشاء اختفى؛ عند نفس الفيض ممكن حرارة الجدار تعلى لأن معامل انتقال الحرارة نقص."
+    ],
+    "quiz": [
+      {
+        "id": "flow-pattern",
+        "q": "At station A in a heated tube, elongated vapor pockets nearly fill the cross-section and are separated by liquid plugs. At B downstream, a vapor core flows continuously while a liquid film wets the wall. What are the two regimes?",
+        "o": [
+          "A annular; B slug",
+          "A bubbly; B mist",
+          "A slug; B annular",
+          "A mist; B vapor-only"
+        ],
+        "a": 2,
+        "w": "<p>في A البخار متجمع في جيوب طويلة لكن السائل لسه بفصل الجيوب: دي Slug flow. الفقاعات الصغيرة المتفرقة كانت حتكون Bubbly.</p><p>في B في قلب بخار مستمر وغشاء سائل على الحيطة، فالنمط Annular. وجود الغشاء بيفرقه عن Mist حتى لو قلب البخار فيه قطرات.</p>"
+      },
+      {
+        "id": "flow-dryout",
+        "q": "At unchanged heat flux, a heated tube shows a sudden wall-temperature rise downstream. Imaging shows the wall film disappearing while liquid droplets remain in the vapor core. Which diagnosis and heat-transfer change fit?",
+        "o": [
+          "Onset of bubbly flow; local coefficient rises.",
+          "Dryout into mist flow; local coefficient drops.",
+          "Exit to single-phase vapor; no droplets remain.",
+          "Transition into wet annular flow; liquid resistance vanishes."
+        ],
+        "a": 1,
+        "w": "<p>السطح بقى جاف، لكن في قطرات لسه في البخار: دي Mist بعد Dryout، ما بخار أحادي الطور.</p><p>مع فقد الغشاء المبلل بيقل معامل انتقال الحرارة. لو <bdi dir=\"ltr\">q″</bdi> ثابت، فرق حرارة الجدار اللازم لنقل نفس الفيض بيزيد، وده يفسّر القفزة.</p>"
+      },
+      {
+        "id": "flow-external",
+        "q": "Two otherwise identical flat boiling surfaces are swept by saturated liquid from a pump. The second has greater sweep speed. At the same wall superheat in nucleate boiling, which paired trend is expected for this external-flow comparison?",
+        "o": [
+          "Higher nucleate heat flux; lower CHF.",
+          "Lower nucleate heat flux; higher CHF.",
+          "Higher nucleate heat flux; unchanged CHF.",
+          "Higher nucleate heat flux; higher CHF."
+        ],
+        "a": 3,
+        "w": "<p>التيار مفروض وبيمر فوق سطح، ما داخل أنبوب، فده غليان جبري خارجي. التشبع تصنيف تاني مستقل.</p><p>في مقارنة المحاضرة، زيادة السرعة تقوي الحمل مع الغليان وممكن ترفع الفيض النووي والحد الحرج. وجود المضخة ما بحدد داخلي ولا خارجي.</p>"
+      }
+    ],
+    "extra": [
+      {
+        "id": "flow-inlet",
+        "q": "A pumped liquid enters a heated tube subcooled. At the first station the wall is below the local saturation temperature and imaging shows no vapor. Farther downstream isolated bubbles are visible at the wall. What mechanism best describes the first station?",
+        "o": [
+          "Single-phase forced convection",
+          "Nucleate boiling masked by dryout",
+          "Annular flow with a vapor core",
+          "Film boiling with no measurable vapor"
+        ],
+        "a": 0,
+        "w": "<p>في المحطة الأولى مافي طور بخار، والحيطة لسه تحت حرارة التشبع؛ ما عندنا دليل على غليان محلي. السائل بيتحرك بسبب المضخة وبيتسخن بالحمل الجبري.</p><p>الفقاعات البتعرفنا إن الغليان بدأ مرصودة في محطة تانية، ما بنعمم وصفها على المدخل.</p>"
+      }
+    ]
+  },
+  {
+    "exp": [
+      "عشان يتكثف البخار على سطح لازم <bdi dir=\"ltr\">T_s &lt; T_sat</bdi> عند ضغط البخار. لو المكثّف بلّل السطح كغشاء، الغشاء يقاوم انتقال الحرارة؛ لو اتجمع في قطرات مع مناطق مكشوفة، المقاومة ممكن تقل.",
+      "في Nusselt للصفيحة الرأسية: بخار ساكن تقريباً، سطح بحرارة ثابتة، خواص ثابتة وغشاء صفائحي، الحرارة بتعبر الفيلم بالتوصيل. من ميزان القوى يطلع تصريف المكثّف متناسب مع <bdi dir=\"ltr\">δ³</bdi>؛ وميزان الطاقة المحلي يدي <bdi dir=\"ltr\">dṁ/dx ∝ 1/δ</bdi>. بجمعهم <bdi dir=\"ltr\">δ³ dδ ∝ dx</bdi>، وبعد التكامل <bdi dir=\"ltr\">δ ∝ x^(1/4)</bdi>.",
+      "المعامل المحلي <bdi dir=\"ltr\">h_x = k_l/δ(x) ∝ x^(−1/4)</bdi>. المتوسط من بداية الصفيحة لنهايتها <bdi dir=\"ltr\">h̄ = (1/L)∫₀ᴸ h_x dx = (4/3)h_L</bdi>. السطح فوق الفيلم رقيق ومعامل انتقاله أكبر، عشان كده المتوسط أعلى من قيمة النهاية.",
+      "لو العرض <bdi dir=\"ltr\">b</bdi> ومعدل المكثّف عند أسفلها <bdi dir=\"ltr\">ṁ</bdi>، يبقى <bdi dir=\"ltr\">Re = 4ṁ/(b μ_l)</bdi>. التقسيم التقريبي في السلايدات: أقل من 30 صفائحي بلا موجات، من 30 لحد 1800 صفائحي موجي، وبعدها مضطرب. لو حسبت Re من افتراض أولي، اتأكد بعد الحل إنو في مدى العلاقة.",
+      "باستخدام <bdi dir=\"ltr\">X = (g/ν_l²)^(1/3)</bdi> وتقريب <bdi dir=\"ltr\">ρ_v ≪ ρ_l</bdi>: الصفائحي الملس <bdi dir=\"ltr\">h̄ = 1.47 k_l Re^(−1/3) X</bdi>؛ الموجي <bdi dir=\"ltr\">h̄ = Re k_l X/(1.08 Re^1.22−5.2)</bdi>؛ المضطرب <bdi dir=\"ltr\">h̄ = Re k_l X/[8750 + 58 Pr_l^(−1/2)(Re^0.75−253)]</bdi>. خواص السائل بتتقيّم عند حرارة الفيلم، وفرق الحرارة بين البخار المشبع والجدار.",
+      "رسم المحاضرة في سلايد 48 بيقارن <bdi dir=\"ltr\">h̄(ν_l²/g)^(1/3)/k_l</bdi> مع <bdi dir=\"ltr\">Re</bdi>؛ في الفرع المضطرب منحنيات <bdi dir=\"ltr\">Pr_l</bdi> المختلفة بتدي قيم مختلفة عند نفس Re.",
+      "التصحيح <bdi dir=\"ltr\">h*_fg = h_fg + 0.68 c_pl (T_sat − T_s)</bdi> يحسب أثر تبريد المكثف والتوزيع غير الخطي في تحليل المحاضرة. حل الصفيحة فيه <bdi dir=\"ltr\">Q̇ = h̄ A(T_sat−T_s)</bdi>؛ وضمن تقريب المحاضرة <bdi dir=\"ltr\">ṁ = Q̇/h*_fg</bdi>."
+    ],
+    "quiz": [
+      {
+        "id": "condense-scale",
+        "q": "A vertical plate has a steady smooth laminar condensate film, constant wall temperature and negligible vapor shear. Point B is at x_B = 16 x_A. How do film thickness and local h change between A and B, and how does mean h above B compare with h_B?",
+        "o": [
+          "δ_B/δ_A = 2, h_B/h_A = 1/2, h̄/h_B = 4/3",
+          "δ_B/δ_A = 16, h_B/h_A = 1/16, h̄/h_B = 1",
+          "δ_B/δ_A = 1/2, h_B/h_A = 2, h̄/h_B = 4/3",
+          "δ_B/δ_A = 2, h_B/h_A = 1/2, h̄/h_B = 3/4"
+        ],
+        "a": 0,
+        "w": "<p>نقيس x من أعلى الصفيحة. ميزان القوى بيدي توزيع سرعة الفيلم؛ بتكاملو عبر السماكة نلقى <bdi dir=\"ltr\">ṁ ∝ δ³</bdi>. ومن التوصيل عبر الفيلم <bdi dir=\"ltr\">dṁ/dx ∝ 1/δ</bdi>. إذن <bdi dir=\"ltr\">δ³dδ ∝ dx</bdi>، وبالتكامل من بداية الفيلم <bdi dir=\"ltr\">δ⁴ ∝ x</bdi>.</p><p>النسبة <bdi dir=\"ltr\">δ_B/δ_A = 16^(1/4) = 2</bdi>. وبما إنو <bdi dir=\"ltr\">h_x = k_l/δ</bdi> يبقى <bdi dir=\"ltr\">h_B/h_A = 1/2</bdi>، ما 2؛ زيادة السمك معناها مقاومة أكبر.</p><p>قرب أعلى الصفيحة الفيلم أرق، فمعامل انتقال الحرارة أكبر من قيمتو عند B. فعلاً المتوسط <bdi dir=\"ltr\">h̄ = (1/x_B)∫₀ˣᴮ h_B (x/x_B)^(−1/4) dx = (4/3)h_B</bdi>. الرقم 3/4 بقلب نسبة المتوسط للقيمة المحلية.</p>"
+      },
+      {
+        "id": "condense-smooth",
+        "q": "A smooth vertical plate drains 0.7875 g/s of condensate at the bottom. Assume ρ_v ≪ ρ_l, use b = 0.50 m, μ_l = 0.315×10⁻³ Pa·s, ν_l = 0.326×10⁻⁶ m²/s, k_l = 0.675 W/(m·K), and g = 9.81 m/s². Using the lecture correlations, which outlet flow classification and average h are closest?",
+        "o": [
+          "Re = 5, smooth laminar, 26.2 kW/(m²·K)",
+          "Re = 20, smooth laminar, 16.5 kW/(m²·K)",
+          "Re = 20, wavy laminar, 16.5 kW/(m²·K)",
+          "Re = 20,000, turbulent, 16.5 kW/(m²·K)"
+        ],
+        "a": 1,
+        "w": "<p>نحول التصريف <bdi dir=\"ltr\">0.7875 g/s = 0.0007875 kg/s</bdi>. <bdi dir=\"ltr\">Re = 4×0.0007875/(0.50×0.000315) = 20</bdi>، أقل من 30، فالنمط صفائحي من غير موجات.</p><p>نستخدم العلاقة الملساء <bdi dir=\"ltr\">h̄ = 1.47 k_l Re^(−1/3)(g/ν_l²)^(1/3)</bdi>. بالتعويض <bdi dir=\"ltr\">(g/ν_l²)^(1/3) ≈ 45194 m⁻¹</bdi>؛ <bdi dir=\"ltr\">h̄ ≈ 1.47×0.675×20^(−1/3)×45194 ≈ 16520 W/(m²·K)</bdi>.</p><p>القيمة 5 بتطلع لو نسيت عامل 4 في تعريف Re للفيلم؛ والقيمة 20000 معناها اتعاملت مع g/s كأنها kg/s.</p>"
+      },
+      {
+        "id": "condense-wavy",
+        "q": "A vertical plate drains 0.01654 kg/s at its bottom. Assume ρ_v ≪ ρ_l, use b = 0.50 m, μ_l = 0.315×10⁻³ Pa·s, ν_l = 0.326×10⁻⁶ m²/s, k_l = 0.675 W/(m·K), and g = 9.81 m/s². Which regime and average h follow from the lecture correlations?",
+        "o": [
+          "Re ≈ 105; wavy laminar; h̄ ≈ 10.32 kW/(m²·K)",
+          "Re ≈ 420; smooth laminar; h̄ ≈ 6.0 kW/(m²·K)",
+          "Re ≈ 420; wavy laminar; h̄ ≈ 7.50 kW/(m²·K)",
+          "Re ≈ 420; wavy laminar; h̄ ≈ 6.26 kW/(m²·K)"
+        ],
+        "a": 2,
+        "w": "<p>عند نهاية الصفيحة أول خطوة في الاختيار <bdi dir=\"ltr\">Re = 4×0.01654/(0.50×0.000315) ≈ 420</bdi>. ده أكبر من 30 وأقل من 1800، فالنمط موجي صفائحي.</p><p>نستخدم علاقة Kutateladze: <bdi dir=\"ltr\">h̄ = 420×0.675×45194/(1.08×420^1.22−5.2) ≈ 7502 W/(m²·K)</bdi>. قيمة <bdi dir=\"ltr\">45194 m⁻¹</bdi> من <bdi dir=\"ltr\">(g/ν_l²)^(1/3)</bdi>.</p><p>لو نسيت عامل 4 في Re بتطلع 105 وبتستخدم النمط الموجي برقم غلط، فيديك حوالي <bdi dir=\"ltr\">10.32 kW/(m²·K)</bdi>. ولو استخدمت أس 1.25 عوض 1.22 في المقام يطلع حوالي 6.26، وده أس ما موجود في العلاقة. علاقة الملس ما بتنطبق لأن شرطها <bdi dir=\"ltr\">Re &lt; 30</bdi>.</p>"
+      },
+      {
+        "id": "condense-turbulent",
+        "q": "At its bottom a vertical plate drains 0.0945 kg/s of condensate. Assume ρ_v ≪ ρ_l, use b = 0.50 m, μ_l = 0.315×10⁻³ Pa·s, ν_l = 0.326×10⁻⁶ m²/s, k_l = 0.675 W/(m·K), and g = 9.81 m/s². Take Pr_l = 2.0. Which branch and average h follow?",
+        "o": [
+          "Re = 600; wavy laminar; 5.89 kW/(m²·K)",
+          "Re = 2400; turbulent; 5.89 kW/(m²·K)",
+          "Re = 2400; wavy laminar; 5.10 kW/(m²·K)",
+          "Re = 2400; turbulent; 8.37 kW/(m²·K)"
+        ],
+        "a": 1,
+        "w": "<p>بنحسب Re عند نهاية الصفيحة من التصريف والعرض <bdi dir=\"ltr\">Re = 4×0.0945/(0.50×0.000315) = 2400</bdi>. ده أعلى من 1800؛ نختار النمط المضطرب.</p><p>علاقة Labuntsov: <bdi dir=\"ltr\">h̄ = Re k_l (g/ν_l²)^(1/3)/[8750 + 58 Pr_l^(−1/2)(Re^0.75−253)]</bdi>. نعوّض <bdi dir=\"ltr\">Re=2400, Pr_l=2.0, k_l=0.675, (g/ν_l²)^(1/3)=45194 m⁻¹</bdi>؛ الناتج <bdi dir=\"ltr\">≈ 5887 W/(m²·K)</bdi>.</p><p>الناتج متوسط المعامل على الصفيحة كلها، مش القيمة المحلية عند النهاية. لو قسمت على 8750 براهو، حتهمل الحد المعتمد على Pr وRe وتطلع حوالي <bdi dir=\"ltr\">8.37 kW/(m²·K)</bdi>.</p>"
+      }
+    ],
+    "extra": [
+      {
+        "id": "condense-balance",
+        "q": "Steam at 100°C condenses on just one face of a vertical plate 1.50 m high and 0.80 m wide, held at 82°C. A validated average h is 5300 W/(m²·K). Take h_fg = 2257 kJ/kg and c_pl = 4.218 kJ/(kg·K). Using h*_fg = h_fg + 0.68 c_pl ΔT, choose the heat rate and condensate mass flow.",
+        "o": [
+          "114.5 kW and 0.0507 kg/s (uncorrected latent heat)",
+          "229.0 kW and 0.0992 kg/s",
+          "95.4 kW and 0.0413 kg/s",
+          "114.5 kW and 0.0496 kg/s"
+        ],
+        "a": 3,
+        "w": "<p>البخار أعلى من الحيطة بـ <bdi dir=\"ltr\">ΔT = 18 K</bdi>. وجه واحد بس مبلول، فالمساحة <bdi dir=\"ltr\">A = 1.50×0.80 = 1.20 m²</bdi>. <bdi dir=\"ltr\">Q̇ = h̄ A ΔT = 5300×1.20×18 = 114480 W</bdi>.</p><p>نحسب تصحيح تبريد المكثّف: <bdi dir=\"ltr\">h*_fg = 2257 + 0.68×4.218×18 = 2308.6 kJ/kg = 2.3086×10⁶ J/kg</bdi>. يبقى <bdi dir=\"ltr\">ṁ = 114480/(2.3086×10⁶) ≈ 0.0496 kg/s</bdi>.</p><p>البديل 0.0507 بياخد <bdi dir=\"ltr\">h_fg</bdi> من غير التصحيح. استخدام الوجهين يضاعف الناتجين، لكن المعطى وجه واحد.</p>"
+      },
+      {
+        "id": "condense-unmeasured",
+        "q": "Steam at 100°C condenses on one face of a 1.25 m high, 0.60 m wide vertical plate held at 85°C. Neither average h nor drain rate is measured. Use g = 9.81 m/s², k_l = 0.672 W/(m·K), ν_l = 0.330×10⁻⁶ m²/s, μ_l = 0.320×10⁻³ Pa·s, h_fg = 2257 kJ/kg and c_pl = 4.22 kJ/(kg·K). Neglect vapor density. Trial wavy model: Re = [4.81 + 3.70 L k_l ΔT (g/ν_l²)^(1/3)/(μ_l h*_fg)]^0.820. Using the lesson relation for h̄, which result is self-consistent?",
+        "o": [
+          "Re ≈ 680, h̄ ≈ 6.65 kW/(m²·K), Q̇ ≈ 74.9 kW, ṁ ≈ 0.0325 kg/s.",
+          "Re ≈ 680, h̄ ≈ 6.65 kW/(m²·K), Q̇ ≈ 149.7 kW, ṁ ≈ 0.0651 kg/s.",
+          "Re ≈ 680, h̄ ≈ 6.65 kW/(m²·K), Q̇ ≈ 74.9 kW, ṁ ≈ 32.5 kg/s.",
+          "Re ≈ 680, h̄ ≈ 5.04 kW/(m²·K), Q̇ ≈ 56.7 kW, ṁ ≈ 0.0246 kg/s."
+        ],
+        "a": 0,
+        "w": "<p>ما عندنا تصريف نقيس بيهو Re، فبنبدأ بتجربة العلاقة الموجية. <bdi dir=\"ltr\">ΔT = 15 K</bdi>؛ <bdi dir=\"ltr\">h*_fg = [2257 + 0.68×4.22×15]×1000 = 2.3000×10⁶ J/kg</bdi>؛ و<bdi dir=\"ltr\">X = (g/ν_l²)^(1/3) ≈ 44828 m⁻¹</bdi>.</p><p>التعويض في علاقة Reynolds: <bdi dir=\"ltr\">Re = [4.81 + 3.70×1.25×0.672×15×44828/(0.000320×2.3000×10⁶)]^0.820 ≈ 680</bdi>. لأن <bdi dir=\"ltr\">30 &lt; 680 &lt; 1800</bdi> ما بنرفض الفرض الموجي.</p><p>معامل المتوسط <bdi dir=\"ltr\">h̄ = 680×0.672×44828/(1.08×680^1.22−5.2) ≈ 6655 W/(m²·K)</bdi>. وجه واحد مساحته <bdi dir=\"ltr\">1.25×0.60 = 0.75 m²</bdi>؛ <bdi dir=\"ltr\">Q̇ = 6655×0.75×15 ≈ 74866 W</bdi>؛ <bdi dir=\"ltr\">ṁ = 74866/(2.3000×10⁶) ≈ 0.03255 kg/s</bdi>.</p><p>فحص أخير: التصريف المحسوب يرجع <bdi dir=\"ltr\">4ṁ/(b μ_l) ≈ 678</bdi>، قريب من 680 بسبب تقريب العلاقات. مضاعفة المساحة خطأ لأن السؤال قال وجه واحد. معامل 5.04 تقريباً ناتج تطبيق علاقة الفيلم الأملس خارج مداها.</p>"
+      },
+      {
+        "id": "condense-model",
+        "q": "An experiment has a smooth draining condensate film, but fast vapor flows upward and strongly shears the liquid interface. What is the most direct reason to question a gravity-only Nusselt model?",
+        "o": [
+          "The derivation assumes negligible vapor shear, so the film momentum and thickness may differ.",
+          "The derivation requires turbulent condensation, not laminar.",
+          "The model predicts condensation only above T_sat.",
+          "The model assumes the latent heat is exactly zero."
+        ],
+        "a": 0,
+        "w": "<p>في موازنة القوى المبسطة الجاذبية مع أثر الطفو واللزوجة هم البحددوا حركة الفيلم؛ النموذج مفترض البخار قريب من السكون وما بجرّ سطح السائل.</p><p>لو في قص قوي من البخار، توزيع السرعة وسماكة الغشاء ممكن يتغيروا حتى لو الغشاء ناعم. لو التوصيل لسه هو الآلية الأساسية للحرارة، <bdi dir=\"ltr\">h_x ≈ k_l/δ</bdi> يفضل تقريب مفيد، لكن لازم تستعمل سمك الفيلم الحقيقي، ما سمك نموذج الجاذبية وحده.</p>"
+      }
+    ]
+  },
+  {
+    "exp": [
+      "للصفيحة المائلة، لو الفيلم صفائحي، نسبة المعامل للصفيحة الرأسية <bdi dir=\"ltr\">h̄_θ/h̄_vert = (cos θ)^(1/4)</bdi>، والزاوية محسوبة من الرأسي. الأنبوب الرأسي ينفع تعاملو زي الصفيحة الرأسية لو القطر كبير مقارنة بسمك الفيلم.",
+      "في التكثيف الفيلمي الصفائحي على أنبوب أفقي أو كرة، الصيغة الهندسية <bdi dir=\"ltr\">h̄ = C[g ρ_l(ρ_l−ρ_v) h*_fg k_l³/(μ_l D ΔT)]^(1/4)</bdi>؛ <bdi dir=\"ltr\">C = 0.729</bdi> للأنبوب و<bdi dir=\"ltr\">0.815</bdi> للكرة. المساحة: <bdi dir=\"ltr\">πDL</bdi> للسطح الجانبي و<bdi dir=\"ltr\">πD²</bdi> لسطح الكرة.",
+      "في حزمة أفقية يقع المكثّف من الأنابيب الأعلى على البتحتها. <bdi dir=\"ltr\">h̄_stack = h̄_single/N^(1/4)</bdi> حيث <bdi dir=\"ltr\">N</bdi> عدد الأنابيب فوق بعض في كل عمود؛ المساحة الكلية تشمل كل الأنابيب.",
+      "في التكثيف بالقطرات السطح ما بيتغطى كله بغشاء عازل. معامل كبير يعني مساحة أقل عند نفس القدرة وفرق الحرارة، لكن صعب نحافظ على التكثيف بالقطرات. علاقة Griffith المذكورة في المحاضرة خاصة ببخار الموية على النحاس وفي حدود درجات الحرارة المعطاة، ما لكل سطح.",
+      "أنبوب الحرارة بنقل الطاقة بالتبخر عند الطرف الساخن، انتقال البخار، التكثيف في الطرف البارد ورجوع السائل. نقارن بقضيب صلب عبر ميزان Fourier <bdi dir=\"ltr\">Q̇ = k A ΔT/L</bdi>.",
+      "الصفيحة الأفقية مذكورة ضمن أهداف المحاضرة، لكن ما في طريقة مستقلة ليها في الشرح والأمثلة المتاحة. ما بنستخدم معادلة الأنبوب الأفقي أو علاقة الميل حتى 90° كبديل."
+    ],
+    "quiz": [
+      {
+        "id": "geo-incline",
+        "q": "A plate has smooth laminar film condensation with h̄ = 6200 W/(m²·K) when vertical. It is inclined by 60° from vertical, remaining laminar. What new average coefficient is predicted by the inclined-film relation?",
+        "o": [
+          "4380 W/(m²·K)",
+          "5210 W/(m²·K)",
+          "5980 W/(m²·K)",
+          "6200 W/(m²·K)"
+        ],
+        "a": 1,
+        "w": "<p>قوة الجاذبية في اتجاه الفيلم صارت <bdi dir=\"ltr\">g cos(60°) = 0.5g</bdi>. لأن الجاذبية في العلاقة للقوة ¼: <bdi dir=\"ltr\">h̄_θ = 6200(0.5)^(1/4) ≈ 5214 W/(m²·K)</bdi>.</p><p>الـ5980 تقريباً بتطلع لو استخدمت <bdi dir=\"ltr\">sin 60°</bdi> كأن الزاوية محسوبة من الأفقي. والقيمة 4380 بتطلع من جذر تربيعي لـ0.5 بدل الجذر الرابع.</p>"
+      },
+      {
+        "id": "geo-horizontal-tube",
+        "q": "Laminar film condenses on the outer wall of a horizontal tube (D = 28 mm, cooled length 0.70 m, ΔT = T_sat − T_s = 12 K). Use C = 0.729, g = 9.81 m/s², ρ_l = 991 kg/m³, ρ_v = 0.084 kg/m³, h*_fg = 2448 kJ/kg, k_l = 0.631 W/(m·K), and μ_l = 0.680×10⁻³ Pa·s. Exclude ends. Which heat rate applies to the given segment?",
+        "o": [
+          "6.84 kW",
+          "9.77 kW",
+          "0.068 kW",
+          "7.64 kW"
+        ],
+        "a": 0,
+        "w": "<p>أنبوب أفقي مع فيلم صفائحي، فنختار معامل الشكل 0.729. نحول <bdi dir=\"ltr\">D = 0.028 m</bdi> و<bdi dir=\"ltr\">h*_fg = 2.448×10⁶ J/kg</bdi>.</p><p>بالتعويض <bdi dir=\"ltr\">h̄ = 0.729[9.81×991×(991−0.084)×2.448×10⁶×0.631³/(0.000680×0.028×12)]^(1/4) ≈ 9251 W/(m²·K)</bdi>.</p><p>المساحة الجانبية <bdi dir=\"ltr\">π×0.028×0.70 ≈ 0.06158 m²</bdi>؛ <bdi dir=\"ltr\">Q̇ = h̄ A ΔT ≈ 6836 W = 6.84 kW</bdi>. الناتج حوالي <bdi dir=\"ltr\">9.77 kW/m</bdi> لكل متر، لكن الجزء المطلوب طولو 0.70 m.</p>"
+      },
+      {
+        "id": "geo-bank",
+        "q": "A condenser has 12 identical horizontal tubes in six separate vertical stacks, two tubes one above the other in each stack. A single tube would have h̄₁ = 8800 W/(m²·K). Each tube has D = 25 mm and cooled length 0.80 m; ΔT = 12 K. Using h̄_N = h̄₁/N^(1/4), what mean h̄ and total heat rate are closest?",
+        "o": [
+          "4728 W/(m²·K), 42.8 kW",
+          "7400 W/(m²·K), 11.2 kW",
+          "5623 W/(m²·K), 50.9 kW",
+          "7400 W/(m²·K), 67.0 kW"
+        ],
+        "a": 3,
+        "w": "<p>التصريف من الأنبوب الفوق بيأثر على الأنبوب التحته في نفس العمود. هنا <bdi dir=\"ltr\">N = 2</bdi>، ما 6 ولا 12، فـ <bdi dir=\"ltr\">h̄_N = 8800/2^(1/4) ≈ 7400 W/(m²·K)</bdi>.</p><p>المساحة الكلية بتشمل كل الأنابيب: <bdi dir=\"ltr\">A = 12π×0.025×0.80 ≈ 0.7540 m²</bdi>. بالتالي <bdi dir=\"ltr\">Q̇ = 7400×0.7540×12 ≈ 66953 W = 66.95 kW</bdi>.</p><p>لو حسبت مساحة عمود واحد، تطلع قريب من 11.2 kW وده قدرة العمود بس، مش قدرة المكثّف الكامل.</p>"
+      },
+      {
+        "id": "geo-dropwise",
+        "q": "A copper surface initially gives dropwise steam condensation at T_sat = 73°C. For 22°C < T_sat < 100°C use h_D = 51,104 + 2044 T_sat in W/(m²·K), with T_sat in °C. An alternative film design has h_F = 6500 W/(m²·K). Both transfer 45.0 kW at ΔT = 15 K. What is the idealized area comparison and its main practical qualification?",
+        "o": [
+          "Dropwise ≈ 0.0117 m² versus film ≈ 0.462 m²; use the high-temperature constant.",
+          "Dropwise ≈ 0.0150 m² versus film ≈ 0.462 m²; the small area assumes dropwise behavior persists.",
+          "Dropwise ≈ 0.462 m² versus film ≈ 0.0150 m²; droplets require larger area.",
+          "Dropwise ≈ 0.0150 m² versus film ≈ 0.462 m²; the initial observation guarantees long-term performance."
+        ],
+        "a": 1,
+        "w": "<p>درجة التشبع <bdi dir=\"ltr\">73°C</bdi> داخل مدى العلاقة المعطاة؛ <bdi dir=\"ltr\">h_D = 51104 + 2044×73 = 200316 W/(m²·K)</bdi>. القيمة الثابتة للمدى الأعلى ما بتنطبق هنا.</p><p>من <bdi dir=\"ltr\">A = Q̇/(h ΔT)</bdi>: للقطرات <bdi dir=\"ltr\">A_D = 45000/(200316×15) ≈ 0.0150 m²</bdi>، وللفيلم <bdi dir=\"ltr\">A_F = 45000/(6500×15) ≈ 0.462 m²</bdi>.</p><p>التغطية بالغشاء بتضيف مقاومة؛ عشان كده مساحة الفيلم أكبر. لكن تصميم المساحة الصغيرة ما مضمون لو القطرات اتحولت لغشاء مع الزمن.</p>"
+      }
+    ],
+    "extra": [
+      {
+        "id": "geo-vertical-tube",
+        "q": "Two vertical tubes have the same wall conditions and smooth laminar condensate films of representative thickness 0.20 mm. Their outer diameters are 40 mm and 0.60 mm. For which tube is a local flat-plate approximation best justified geometrically?",
+        "o": [
+          "Both; a vertical axis alone is sufficient.",
+          "Only the 0.60 mm tube; the radius is closest to the film thickness.",
+          "Only the 40 mm tube; the film is thin compared with the diameter.",
+          "Neither; a curved surface can never be approximated as flat."
+        ],
+        "a": 2,
+        "w": "<p>الصفيحة نموذج تقريبي لما سماكة الفيلم تكون صغيرة جداً بالنسبة للقطر. الأنبوب الأول نسبتو <bdi dir=\"ltr\">δ/D = 0.20/40 = 0.005</bdi>، فالتغير في الانحناء عبر الفيلم صغير.</p><p>الأنبوب التاني <bdi dir=\"ltr\">δ/D = 0.20/0.60 ≈ 0.33</bdi>، ما نسبة صغيرة؛ اتجاهه رأسي لكن ده ما بيخلي الفيلم محلياً زي صفيحة.</p>"
+      },
+      {
+        "id": "geo-sphere",
+        "q": "For identical diameter and thermal conditions, use geometry factors 0.815 for laminar film condensation on a sphere and 0.729 for a horizontal tube. A comparable tube has h̄ = 7200 W/(m²·K). Which prediction for the sphere follows without knowing the tube length?",
+        "o": [
+          "h̄ ≈ 6440 W/(m²·K) and the total rate must be lower.",
+          "h̄ ≈ 7420 W/(m²·K); take the fourth root of the ratio of factors.",
+          "h̄ ≈ 8050 W/(m²·K); compare areas before making a claim about the total rate.",
+          "h̄ ≈ 8050 W/(m²·K) and its heat rate must be 12% higher."
+        ],
+        "a": 2,
+        "w": "<p>طالما القطر وفرق الحرارة والخواص نفسها، الحد المرفوع للقوة ¼ بيختصر في النسبة. ثوابت الشكل خارج القوس، فنحسب <bdi dir=\"ltr\">h̄_s = 7200×(0.815/0.729) ≈ 8049 W/(m²·K)</bdi>.</p><p>زيادة المعامل ما بالضرورة معناها زيادة نفس النسبة في القدرة. <bdi dir=\"ltr\">Q̇ = h̄ A ΔT</bdi> ومساحة الكرة مختلفة من مساحة الأنبوب، وطول الأنبوب ما معطى.</p>"
+      },
+      {
+        "id": "heatpipe-balance",
+        "q": "A heat pipe transfers 140 W over 0.24 m with a 4 K end-to-end difference. A solid copper rod of the same length has k = 390 W/(m·K). At steady state, neglect other losses. What cross-sectional area would the rod require, and what mainly carries heat inside the pipe?",
+        "o": [
+          "≈215 cm²; evaporation, vapor transport and condensation.",
+          "≈21.5 cm²; evaporation, vapor transport and condensation.",
+          "≈215 cm²; axial conduction through solid metal alone.",
+          "≈56 cm²; thermal radiation between the two ends."
+        ],
+        "a": 0,
+        "w": "<p>في الأنبوب السائل بيتبخر عند الطرف الساخن، البخار بيتحرك للطرف البارد ويتكثف، والسائل بيرجع. انتقال الحرارة الكامنة بيخلي الأنبوب ينقل قدرة كبيرة بفرق حرارة صغير.</p><p>القضيب الصلب بنحسبو بقانون Fourier: <bdi dir=\"ltr\">A = Q̇ L/(k ΔT) = 140×0.24/(390×4) = 0.02154 m²</bdi>. كل متر مربع <bdi dir=\"ltr\">10⁴ cm²</bdi>، فالنتيجة <bdi dir=\"ltr\">≈ 215 cm²</bdi>.</p><p>الحساب ده بمدخلات جديدة ومستقلة، وما محتاج قطر من مثال السلايد.</p>"
+      }
+    ]
+  }
 ];
+window.M37_HMT2_BLUEPRINT = {1: {"revision": "lecture1-rewrite-1", "minutes": 45, "groups": [["phase-interface"], ["phase-pump", "phase-pool"], ["curve-control"], ["curve-return"], ["curve-transition"], ["pool-forward"], ["pool-chf"], ["pool-min"], ["pool-film"], ["flow-dryout"], ["flow-pattern", "flow-external"], ["condense-scale"], ["condense-smooth"], ["condense-wavy"], ["condense-turbulent"], ["geo-incline", "geo-horizontal-tube"], ["geo-bank"], ["geo-dropwise"]]}};
