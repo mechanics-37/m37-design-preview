@@ -65,7 +65,7 @@ function subjectHeaderHtml(subj){
   var tabs = subj.sections.map(function(sec){
     if (sec.type === 'modules'){
       var items = (subj.modules || []).map(function(m){
-        return '<a href="#/' + subj.id + '/module/' + m.id + '">Module ' + m.id + ': ' + esc(m.title) + '</a>';
+        return '<a href="#/' + subj.id + '/module/' + m.id + '"' + (m.navLabel ? ' dir="rtl" lang="ar"' : '') + '>' + esc(m.navLabel || ('Module ' + m.id + ': ' + m.title)) + '</a>';
       }).join('');
       /* menu lives outside the scrolling nav strip: overflow-x on the strip would clip it on mobile */
       ddMenu = '<span class="dd-menu" id="dd-menu" role="menu">' + items + '</span>';
