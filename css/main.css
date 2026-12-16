@@ -557,3 +557,40 @@ html,body{overflow-x:hidden}
 .m37hub .hmt2-sample-scope{font-weight:700;margin-block:6px}
 @media(min-width:520px){.m37hub .hmt2-index ol{grid-template-columns:1fr 1fr}}
 .m37hub .hmt2-lesson .fq-meta>.badge{white-space:nowrap}
+
+/* Heat II worked lessons. Shared practice styling stays unchanged. */
+.m37hub .hmt2-teaching{margin-top:13px;min-width:0;font-size:.96rem;line-height:1.72}
+.m37hub .hmt2-teaching p{margin:0 0 .65em}
+.m37hub .hmt2-guide{background:var(--bg);border:1px solid var(--line);border-inline-start:4px solid var(--gold-bright);border-radius:9px;padding:11px 13px}
+.m37hub .hmt2-guide>div{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px}
+.m37hub .hmt2-guide div>strong{font-size:.82rem}
+.m37hub .hmt2-guide div>span{font-size:.77rem;color:var(--muted)}
+.m37hub .hmt2-guide p{font-size:1.05rem;font-weight:700;margin:4px 0 0}
+.m37hub .hmt2-teaching>h4{font-size:.87rem;margin:15px 2px 6px;color:var(--muted)}
+.m37hub .hmt2-teaching details{display:block;margin:5px 0;min-width:0}
+.m37hub .hmt2-teaching details>summary{display:list-item;cursor:pointer;padding:8px 11px;font-weight:700;line-height:1.45;color:inherit}
+.m37hub .hmt2-teaching details>summary::marker{color:var(--muted)}
+.m37hub .hmt2-teaching details>summary:focus-visible,.m37hub .hmt2-l2-eq:focus-visible{outline:2px solid var(--gold-bright);outline-offset:-2px;border-radius:4px}
+.m37hub .hmt2-concept{border-bottom:1px solid var(--line)}
+.m37hub .hmt2-concept>div{padding:2px 12px 2px}
+.m37hub .hmt2-teaching .hmt2-l2-box{border:1px solid var(--line);border-radius:8px;margin:8px 0}
+.m37hub .hmt2-l2-box>summary{border-radius:7px;background:var(--bg)}
+.m37hub .hmt2-l2-formula>summary{border-inline-start:3px solid var(--gold-bright)}
+.m37hub .hmt2-l2-boxbody{padding:7px 10px}
+.m37hub .hmt2-l2-boxbody ul,.m37hub .hmt2-reveal ol{padding-inline-start:1.3em;margin:4px 0 9px}
+.m37hub .hmt2-l2-boxbody li+li{margin-top:6px}
+.m37hub .hmt2-l2-eqrow{margin-bottom:8px}
+.m37hub .hmt2-l2-eqrow p{font-size:.88rem;margin:3px 1px}
+.m37hub .hmt2-l2-eqrow h5,.m37hub .hmt2-l2-example h5{font-size:.98rem;margin:4px 0;font-weight:750}
+.m37hub .hmt2-l2-eq{font-family:ui-monospace,'DejaVu Sans Mono',monospace;font-size:.9rem;line-height:1.95;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:5px 8px;text-align:left;overflow-x:auto;white-space:normal;max-width:100%;box-sizing:border-box}
+.m37hub .hmt2-teaching p.hmt2-add{padding:8px 9px;background:var(--bg);border-radius:6px;border-inline-start:3px solid var(--gold-bright);font-size:.88rem;margin:6px 0 2px}
+.m37hub .hmt2-l2-example+.hmt2-l2-example{border-top:1px solid var(--line);padding-top:10px;margin-top:12px}
+.m37hub .hmt2-teaching .hmt2-reveal{background:var(--bg);border-radius:6px;border:1px solid var(--line)}
+.m37hub .hmt2-reveal>div,.m37hub .hmt2-recall details>p{padding:3px 8px 5px}
+.m37hub .hmt2-recall details+details{border-top:1px solid var(--line)}
+.m37hub .hmt2-l2-figure{max-width:490px;margin:9px auto;background:#fff;border:1px solid #bdccd3;border-radius:8px;overflow:hidden;color:#223442}
+.m37hub .hmt2-l2-figure svg{display:block;width:100%;height:auto;direction:ltr;font:600 12px system-ui,sans-serif}
+.m37hub .hmt2-l2-figure figcaption{font-size:.82rem;padding:6px 8px 8px;border-top:1px solid #dce5e9}
+.m37hub .hmt2-teaching [dir=ltr]{unicode-bidi:isolate}
+@media(max-width:360px){.m37hub .hmt2-teaching{font-size:.92rem}.m37hub .hmt2-l2-boxbody{padding-inline:7px}.m37hub .hmt2-guide{padding-inline:9px}.m37hub .hmt2-l2-eq{font-size:.82rem}}
+.m37hub .hmt2-inline{display:inline-block;max-width:100%;overflow-wrap:normal;text-align:left;line-height:inherit}
