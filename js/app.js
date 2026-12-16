@@ -1,0 +1,208 @@
+/* Mechanics 37 - SPA shell: theme, shared header/footer, hash router (#/subject-id/section-id).
+   Tabs are generated from each subject's sections array - nothing is hardcoded per subject. */
+(function(){
+"use strict";
+
+/* ---------- theme (persisted) ---------- */
+var root = document.documentElement;
+function isDark(){
+  var t = root.getAttribute('data-theme');
+  if (t) return t === 'dark';
+  var saved = M37Store.getTheme();
+  if (saved) return saved === 'dark';
+  return window.matchMedia('(prefers-color-scheme: dark)').matches;
+}
+function syncThemeBtn(){
+  var b = document.getElementById('theme-toggle');
+  if (!b) return;
+  var d = isDark();
+  var sun = b.querySelector('.ic-sun'), moon = b.querySelector('.ic-moon');
+  if (sun) sun.style.display = d ? 'block' : 'none';
+  if (moon) moon.style.display = d ? 'none' : 'block';
+  b.setAttribute('aria-pressed', d ? 'true' : 'false');
+}
+document.addEventListener('click', function(e){
+  var b = e.target && e.target.closest ? e.target.closest('#theme-toggle') : null;
+  if (!b) return;
+  var d = !isDark();
+  root.setAttribute('data-theme', d ? 'dark' : 'light');
+  M37Store.setTheme(d ? 'dark' : 'light');
+  syncThemeBtn();
+});
+if (window.matchMedia) window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', syncThemeBtn);
+(function initTheme(){
+  var saved = M37Store.getTheme();
+  if (saved) root.setAttribute('data-theme', saved);
+})();
+
+/* ---------- emblem hydration (single shared copy in js/assets.js) ---------- */
+function hydrateEmblems(scope){
+  (scope || document).querySelectorAll('img[data-emblem]').forEach(function(img){
+    img.src = window.M37_EMBLEM;
+  });
+}
+
+var THEME_BTN = '<button class="theme-btn" id="theme-toggle" type="button" aria-label="تبديل الوضع الفاتح والداكن" aria-pressed="false"><svg class="ic-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="ic-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M19.4 4.6l-1.8 1.8M6.4 17.6l-1.8 1.8"/></svg></button>';
+
+function brandHtml(sub){
+  return '<a class="brand" href="#/" aria-label="صفحة ميكانيكا ٣٧"><span class="brand-emblem"><img src="" data-emblem alt="شعار دفعة ميكانيكا ٣٧"></span>' +
+    '<span><span class="brand-name">صفحة ميكانيكا ٣٧</span><br>' +
+    '<span class="brand-sub"><span class="latin">SUST <span class="sep">|</span> MECHANICS</span> · ' + sub + '</span></span></a>';
+}
+
+/* ---------- home header (brand + theme toggle only) ---------- */
+function homeHeaderHtml(){
+  return '<div class="wrap topbar-in">' +
+    brandHtml('مواد السمستر في مكان واحد') +
+    '<span class="count-badge" id="count-badge" role="status"></span>' +
+    THEME_BTN +
+  '</div>';
+}
+
+/* ---------- subject header: tabs generated from subject.sections ---------- */
+function subjectHeaderHtml(subj){
+  var ddMenu = '';
+  var tabs = subj.sections.map(function(sec){
+    if (sec.type === 'modules'){
+      var items = (subj.modules || []).map(function(m){
+        return '<a href="#/' + subj.id + '/module/' + m.id + '">Module ' + m.id + ': ' + esc(m.title) + '</a>';
+      }).join('');
+      /* menu lives outside the scrolling nav strip: overflow-x on the strip would clip it on mobile */
+      ddMenu = '<span class="dd-menu" id="dd-menu" role="menu">' + items + '</span>';
+      return '<span class="dd"><button class="dd-btn" id="dd-btn" type="button" aria-haspopup="true" aria-expanded="false">' + esc(sec.title) + ' ▾</button></span>';
+    }
+    var href = (sec.id === 'dashboard') ? '#/' + subj.id : '#/' + subj.id + '/' + sec.id;
+    return '<a href="' + href + '">' + esc(sec.title) + '</a>';
+  }).join('');
+  return '<div class="wrap topbar-in">' +
+    brandHtml(esc(subj.title)) +
+    '<nav class="topnav" aria-label="Subject navigation">' + tabs +
+      '<a href="#/">اللوحة الرئيسية</a>' +
+    '</nav>' +
+    ddMenu +
+    THEME_BTN +
+  '</div>';
+}
+
+function bindDropdown(){
+  var b = document.getElementById('dd-btn'), m = document.getElementById('dd-menu');
+  if (!b) return;
+  b.addEventListener('click', function(e){
+    e.stopPropagation();
+    var open = m.classList.toggle('open');
+    if (open && window.matchMedia('(min-width:1021px)').matches){
+      /* desktop: anchor the menu exactly under its button (it no longer lives inside .dd) */
+      var hr = head.getBoundingClientRect(), br = b.getBoundingClientRect();
+      m.style.top = (br.bottom - hr.top) + 'px';
+      m.style.insetInlineStart = (getComputedStyle(m).direction === 'rtl') ? (hr.right - br.right) + 'px' : (br.left - hr.left) + 'px';
+    } else {
+      m.style.top = ''; m.style.insetInlineStart = '';
+    }
+    b.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  document.addEventListener('click', function(){ m.classList.remove('open'); b.setAttribute('aria-expanded', 'false'); });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape'){ m.classList.remove('open'); b.setAttribute('aria-expanded', 'false'); b.focus(); }
+  });
+}
+
+/* ---------- shared chrome helpers ---------- */
+var head = document.getElementById('site-head');
+var app = document.getElementById('app');
+var HOME_TITLE = 'صفحة ميكانيكا ٣٧ | SUST Mechanics — Batch 37';
+
+function setChrome(mode, subj){
+  head.className = 'topbar ' + mode;
+  app.className = 'wrap ' + mode;
+  head.innerHTML = (mode === 'm37home') ? homeHeaderHtml() : subjectHeaderHtml(subj);
+  hydrateEmblems(head);
+  syncThemeBtn();
+  bindDropdown();
+}
+
+function go(html, t){
+  app.innerHTML = html;
+  document.title = t ? t + ' | Mechanics 37' : HOME_TITLE;
+  window.scrollTo(0,0);
+  markScrollable();
+}
+
+/* ---------- home route ---------- */
+function goHome(){
+  setChrome('m37home');
+  document.documentElement.lang = 'ar';
+  document.documentElement.dir = 'rtl';
+  go(homeView());
+  document.title = HOME_TITLE;
+  hydrateEmblems(app);
+  initHome();
+}
+
+/* ---------- subject routing ---------- */
+function routeSubject(subj, parts){
+  setChrome('m37hub', subj);
+  document.documentElement.lang = 'en';
+  document.documentElement.dir = 'ltr';
+  if (typeof subj.render === 'function'){
+    /* a subject may draw its own views (parts = route segments after the subject id) */
+    var out = subj.render(parts);
+    if (out){ go(out.html, out.title); return; }
+    location.replace('#/' + subj.id); return;
+  }
+  var sec = parts[0] || 'dashboard';
+  if (sec === 'dashboard'){ go(dashboardView(), 'Dashboard'); afterRender(); return; }
+  if (sec === 'module' && parts[1]){
+    var m = modById(parseInt(parts[1], 10));
+    if (m){ go(moduleView(m), 'Module ' + m.id + ': ' + m.title); afterRender(); bindMarkRead(m); bindFlashcards(); return; }
+  }
+  if (sec === 'quiz'){ go(quizCenterView(), 'Quiz Center'); afterRender(); return; }
+  if (sec === 'practice' && parts[1]){
+    var m2 = modById(parseInt(parts[1], 10));
+    if (m2){
+      if (parts[2] != null){ go(runPractice(m2, parseInt(parts[2], 10)), 'Practice Set ' + (parseInt(parts[2], 10)+1) + ' — Module ' + m2.id); afterRender(); practiceEngine(m2, parseInt(parts[2], 10)); }
+      else { go(practiceHomeView(m2), 'Practice Sets — Module ' + m2.id); afterRender(); }
+      return;
+    }
+  }
+  if (sec === 'exam' && parts[1]){
+    var m3 = modById(parseInt(parts[1], 10));
+    if (m3){ go(examView(m3), 'Full Quiz — Module ' + m3.id); afterRender(); examEngine(m3); return; }
+  }
+  if (sec === 'cheatsheet'){ go(cheatsheetView(), 'Command Cheat Sheet'); afterRender(); bindCheatsheet(); return; }
+  var secDef = subj.sections.find(function(s){ return s.id === sec; });
+  if (secDef && secDef.type === 'custom'){ go(customToolView(subj, secDef), secDef.title); afterRender(); mountCustomTool(subj, secDef); return; }
+  location.replace('#/' + subj.id);
+}
+
+/* ---------- router ---------- */
+function route(){
+  if (window.examTimer){ clearInterval(examTimer); examTimer = null; }
+  var h = location.hash.replace(/^#\/?/, '');
+  /* legacy hub hashes from the pre-SPA site */
+  var legacy = h.match(/^(m|practice|exam|quiz|cheatsheet)(\/|$)(.*)$/);
+  if (legacy){
+    var rest = legacy[3] ? '/' + legacy[3] : '';
+    var mapped = (legacy[1] === 'm' ? 'module' : legacy[1]) + rest;
+    location.replace('#/matlab/' + mapped);
+    return;
+  }
+  var parts = h.split('/').filter(function(x){ return x; });
+  if (!parts.length){ goHome(); return; }
+  var entry = window.M37_REGISTRY.byId(parts[0]);
+  if (!entry || !entry.open){ location.replace('#/'); return; }
+  var data = window['M37_SUBJECT_' + entry.id.toUpperCase().replace(/-/g, '_')];
+  if (!data || !data.sections){ location.replace('#/'); return; }
+  var subj = Object.assign({}, entry, data);
+  routeSubject(subj, parts.slice(1));
+}
+
+/* same-page in-app links (href equals current hash) fire no hashchange - re-run the router so they still work (e.g. exam-result Retake) */
+document.addEventListener('click', function(e){
+  var a = e.target && e.target.closest ? e.target.closest('a[href^="#/"]') : null;
+  if (a && a.getAttribute('href') === location.hash){ e.preventDefault(); route(); }
+});
+window.addEventListener('hashchange', route);
+route();
+})();
+
+

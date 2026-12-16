@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>MATLAB & Symbolic Math Hub | Mechanics 37</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml" />
+<script>
+/* The hub moved into the unified app: index.html#/matlab. Keep old links working. */
+(function(){
+  var h = location.hash.replace(/^#\/?/, '');
+  var map = { m:'module', practice:'practice', exam:'exam', quiz:'quiz', cheatsheet:'cheatsheet' };
+  var parts = h.split('/').filter(function(x){ return x; });
+  var target = 'index.html#/matlab';
+  if (parts.length && map[parts[0]]){
+    target = 'index.html#/matlab/' + map[parts[0]] + (parts.length > 1 ? '/' + parts.slice(1).join('/') : '');
+  }
+  location.replace(target);
+})();
+</script>
+</head>
+<body>
+<p><a href="index.html#/matlab">MATLAB &amp; Symbolic Math Hub — Mechanics 37</a></p>
+</body>
+</html>
