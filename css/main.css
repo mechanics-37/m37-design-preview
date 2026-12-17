@@ -709,3 +709,7 @@ html,body{overflow-x:hidden}
 [data-subject="matlab"] .lesson-heading-gloss{display:block;direction:ltr;unicode-bidi:isolate;text-align:right;line-height:1.45;font-size:.9em;color:var(--muted)}
 [data-subject="matlab"] :is(#q-body,#exam-body) .code{padding-top:38px;overflow-wrap:anywhere}
 [data-subject="matlab"] :is(#q-body,#exam-body) .copy-btn{left:auto;right:8px;min-height:27px}
+[data-subject="matlab"] .lesson-body .lesson-gloss{display:inline-block;max-width:100%;white-space:normal;direction:ltr;unicode-bidi:isolate}
+@media(max-width:400px){
+  [data-subject="matlab"] :is(#q-body,#exam-body) .code{padding-inline:10px}
+}
