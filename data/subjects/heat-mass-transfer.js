@@ -6,6 +6,7 @@ window.M37_SUBJECT_HEAT_MASS_TRANSFER = (function(){
      desc:"Evaporation versus boiling, the pool boiling curve and its regimes, boiling and condensation heat transfer correlations, flow boiling, and film and dropwise condensation.",
      ar:"الفرق بين التبخر والغليان، منحنى الغليان وأنماطه، علاقات انتقال الحرارة في الغليان والتكثيف، الغليان الجبري، والتكثيف الفيلمي والقطري.",
      arTitle:"الغليان والتكثيف",
+     guide:"lecture-1.html",
      lessons:[{en:"Boiling versus Evaporation, and Classification of Boiling",ar:"الفرق بين التبخر والغليان، وتصنيف الغليان",cv:"تعريف الغليان والتبخر، الغليان الحر والجبري، والغليان تحت-المبرد والمشبع."},{en:"The Pool Boiling Curve and Its Regimes",ar:"منحنى الغليان الحر وأنماطه",cv:"الحمل الطبيعي، الغليان النووي، الانتقالي والفيلمي، وظاهرة الحرق."},{en:"Pool Boiling Heat Transfer Correlations",ar:"علاقات انتقال الحرارة في الغليان الحر",cv:"علاقة روزينو، الفيض الحرج، أقل فيض حراري، الغليان الفيلمي، وتحسين الأداء."},{en:"Flow Boiling",ar:"الغليان الجبري",cv:"الغليان الجبري الخارجي والداخلي، وأنماط الجريان ثنائي الطور داخل الأنابيب."},{en:"Film Condensation on a Vertical Plate",ar:"التكثيف الفيلمي على صفيحة رأسية",cv:"تحليل نسلت، رقم رينولدز للتكثيف، وعلاقات الأنماط الثلاثة."},{en:"Condensation on Other Geometries and Dropwise Condensation",ar:"التكثيف على الأشكال الأخرى والتكثيف بالقطرات",cv:"الصفيحة المائلة، الأنابيب الأفقية وحزم الأنابيب، والتكثيف بالقطرات."}]},
     {id:2, title:"Heat Exchangers", lecture:"Lecture 2",
      desc:"Classification of heat exchangers and their types, the overall heat transfer coefficient and fouling, and design calculation methodology.",
@@ -76,7 +77,7 @@ window.M37_SUBJECT_HEAT_MASS_TRANSFER = (function(){
     return picked ? '<span class="badge ready">' + (newer ? 'Best ' : 'Earlier bank: ') + picked.score + '/' + picked.total + '</span>' : '';
   }
   function modulePct(m, p){
-    if (m.guide){
+    if (m.guide && m.id === 2){
       // Keep existing course progress and separately read the active guide's 21 activities.
       var earlier = Object.keys(p).filter(function(key){return /^2-[0-5]-read$/.test(key) && p[key];}).length / 6;
       var ids = ['storage','contact','fins','ports','local','mixed','shell','wall','ua','limiting','foul','temperature','ends','cmin','method','select','recovery'];
@@ -643,9 +644,9 @@ window.M37_SUBJECT_HEAT_MASS_TRANSFER = (function(){
       if (parts[0] === 'module' && parts[1]){
         var m = byId(parseInt(parts[1], 10));
         if (m){
-          if (m.guide && (!parts[2] || parts[2] === 'lesson')){
+          if (m.guide && (!parts[2] || (m.id === 2 && parts[2] === 'lesson'))){
             location.replace(new URL(m.guide, location.href).href);
-            return {html:'<p dir="rtl"><a href="'+m.guide+'">افتح فهرس المحاضرة الثانية</a></p>', title:m.title};
+            return {html:'<p dir="rtl"><a href="'+m.guide+'">افتح فهرس المحاضرة</a></p>', title:m.title};
           }
           if (hasContent(m) && parts[2] === 'lesson' && /^[1-9][0-9]*$/.test(parts[3]) && +parts[3] <= m.lessons.length) focusRoute('hmt2-lesson-' + parts[3]);
           else if (hasContent(m) && parts[2] === 'sample') focusRoute('hmt2-sample');
