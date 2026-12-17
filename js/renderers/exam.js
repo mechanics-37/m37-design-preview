@@ -164,14 +164,14 @@ function matlabBlockBank(){
   var m = [
     ['Integrator',['integrator','continuous integrator'],matlabIconText('1/s',46,24),'A block with one input, one output, and the mark 1 over s.',true,true,'1/s بيمثّل التكامل في مجال لابلاس مع شرط ابتدائي صفري.'],
     ['Derivative',['derivative','continuous derivative'],matlabIconText('du/dt',45,21),'A block with one input, one output, and the mark d u over d t.',true,true,'العلامة du/dt معناها مشتقة الدخل بالنسبة للزمن.'],
-    ['State-Space',['state space','state-space','state space block'],matlabIconText('ẋ = Ax + Bu',32,13)+matlabIconText('y = Cx + Du',53,13),'Two equations: x dot equals A x plus B u, and y equals C x plus D u.',true,true,'الأيقونة بتعرض معادلة الحالة ومعادلة الخرج.'],
-    ['Transfer Fcn',['transfer fcn','transfer function','transfer fcn block'],matlabIconText('num(s)',32,16)+matlabIconPath('M58 39H118')+matlabIconText('den(s)',56,16),'The numerator polynomial in s is drawn above the denominator polynomial in s.',true,true,'البلوك بيمثّل نسبة كثيرة حدود البسط إلى كثيرة حدود المقام.'],
-    ['Sum',['sum','add','sum block'],matlabIconPath('M54 27H68 M61 20V34 M54 50H68 M81 38H114'), 'Two ports marked plus and minus feed a single output.',false,true,'إشارات المنافذ بتحدّد الجمع والطرح.'],
-    ['Product',['product','multiply','product block'],matlabIconText('×',48,31),'A rectangular block marked with a multiplication cross, with inputs and one output.',true,true,'علامة الضرب بتحدّد البلوك البجمع المدخلات بالضرب، ما بالجمع.'],
-    ['Sine Wave',['sine wave','sinewave','sine wave block'],matlabIconPath('M53 39C66 13 75 13 88 39S110 65 123 39'),'A continuous smooth wave with one crest and trough and no input port.',false,true,'المنحنى الناعم الدوري هنا بيرمز لمصدر الموجة الجيبية.'],
-    ['Step',['step','step block'],matlabIconPath('M54 52H88V25H122'),'An output icon with a low flat line, one vertical jump, and a high flat line.',false,true,'خط ثابت وبعدو قفزة واحدة ثم مستوى ثابت جديد.'],
-    ['Scope',['scope','scope block'], '<rect x="57" y="19" width="62" height="37" rx="5" fill="none" stroke="#26241f" stroke-width="2"/>','There is an input but no output; the icon is a blank rounded oscilloscope screen.',true,false,'الأيقونة الشبيهة بالشاشة بتمثّل عرض شكل الإشارة عبر الزمن.'],
-    ['Constant',['constant','constant block'],matlabIconText('5',47,27),'A source with no input and the fixed number 5 at the center.',false,true,'الرقم الثابت جوه الأيقونة بيشير لقيمة الخرج الثابتة.']
+    ['State-Space',['state space','state-space'],matlabIconText('ẋ = Ax + Bu',32,13)+matlabIconText('y = Cx + Du',53,13),'Two equations: x dot equals A x plus B u, and y equals C x plus D u.',true,true,'الأيقونة بتعرض معادلة الحالة ومعادلة الخرج.'],
+    ['Transfer Fcn',['transfer fcn','transfer function'],matlabIconText('num(s)',32,16)+matlabIconPath('M58 39H118')+matlabIconText('den(s)',56,16),'The numerator polynomial in s is drawn above the denominator polynomial in s.',true,true,'البلوك بيمثّل نسبة كثيرة حدود البسط إلى كثيرة حدود المقام.'],
+    ['Sum',['sum','add'],matlabIconPath('M54 27H68 M61 20V34 M54 50H68 M81 38H114'), 'Two ports marked plus and minus feed a single output.',false,true,'إشارات المنافذ بتحدّد الجمع والطرح.'],
+    ['Product',['product','multiply'],matlabIconText('×',48,31),'A rectangular block marked with a multiplication cross, with inputs and one output.',true,true,'علامة الضرب بتحدّد البلوك البجمع المدخلات بالضرب، ما بالجمع.'],
+    ['Sine Wave',['sine wave','sinewave'],matlabIconPath('M53 39C66 13 75 13 88 39S110 65 123 39'),'A continuous smooth wave with one crest and trough and no input port.',false,true,'المنحنى الناعم الدوري هنا بيرمز لمصدر الموجة الجيبية.'],
+    ['Step',['step'],matlabIconPath('M54 52H88V25H122'),'An output icon with a low flat line, one vertical jump, and a high flat line.',false,true,'خط ثابت وبعدو قفزة واحدة ثم مستوى ثابت جديد.'],
+    ['Scope',['scope'], '<rect x="57" y="19" width="62" height="37" rx="5" fill="none" stroke="#26241f" stroke-width="2"/>','There is an input but no output; the icon is a blank rounded oscilloscope screen.',true,false,'الأيقونة الشبيهة بالشاشة بتمثّل عرض شكل الإشارة عبر الزمن.'],
+    ['Constant',['constant'],matlabIconText('5',47,27),'A source with no input and the fixed number 5 at the center.',false,true,'الرقم الثابت جوه الأيقونة بيشير لقيمة الخرج الثابتة.']
   ];
   return m.map(function(row){
     var icon = matlabIcon(row[2],row[3],row[4],row[5]);
@@ -192,7 +192,8 @@ function matlabMock(){
 }
 var MATLAB_MOCK_PARTS = {tf:'True or False', block:'Name the Block', mcq:'Multiple Choice'};
 function matlabIsCorrect(q, value){
-  function normalize(s){return s.toLowerCase().trim().replace(/[\s_-]+/g,'');}
+  // Accept one optional standalone 'block' suffix, then compare the full name.
+  function normalize(s){return s.toLowerCase().trim().replace(/\s+block$/,'').replace(/[\s_-]+/g,'');}
   return q.typed ? typeof value === 'string' && q.typed.some(function(a){return normalize(a) === normalize(value);}) : value === q.answer;
 }
 function matlabTypedField(i){
