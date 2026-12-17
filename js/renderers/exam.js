@@ -74,6 +74,7 @@ function runQuestionList(origQs, onFinish, ctx){
     bar.style.width = (i / qs.length * 100) + '%';
     var order = shuffle(q.options.map(function(_, j){ return j; }));
     var h = '<div class="cat-tag">' + esc(CATS[q.cat] || q.cat) + '</div><div class="q-question">' + fmtInline(q.q) + '</div>';
+    if (q.diagram) h += q.diagram;
     if (q.code) h += '<div class="code">' + esc(q.code) + '</div>';
     h += '<div id="opts">' + order.map(function(orig){
       return '<button class="q-opt" type="button" data-orig="' + orig + '">' + fmtInline(q.options[orig]) + '</button>';
@@ -110,20 +111,24 @@ function runQuestionList(origQs, onFinish, ctx){
     var h = '<div class="q-result"><div class="q-score">' + score + ' / ' + qs.length + '</div>' +
       '<p>' + Math.round(score / qs.length * 100) + '%</p><div class="q-result-actions" style="margin-top:10px">';
     if (wrong.length) h += '<button class="btn" id="redo-wrong" type="button">Redo the ' + wrong.length + ' you missed</button> ';
+    if (ctx.fullReview) h += '<button class="btn ghost" id="jump-to-set-review" type="button">Jump to review</button> ';
     h += '<a class="btn ghost" href="' + ctx.back + '">' + ctx.backLabel + '</a> <a class="btn ghost" href="#/matlab/module/' + ctx.mid + '">Module page</a></div></div>';
     if (ctx.fullReview) {
       prog.textContent = 'Set complete';
-      h += '<h3 style="text-align:left">Review your answers</h3><div class="q-review" id="set-review">' + qs.map(function(q, j){
+      h += '<h3 style="text-align:left">Review your answers</h3><div class="q-review" id="set-review" tabindex="-1">' + qs.map(function(q, j){
         var picked = picks[j], ok = picked === q.answer;
         return '<div class="item"><strong style="color:var(--' + (ok ? 'ok' : 'bad') + ')">' + (ok ? '✓ Correct' : '✗ Incorrect') + '</strong> · <strong>' + (j+1) + '. ' + fmtInline(q.q) + '</strong>' +
-          (q.code ? '<div class="code">' + esc(q.code) + '</div>' : '') +
+          (q.diagram || '') + (q.code ? '<div class="code">' + esc(q.code) + '</div>' : '') +
           '<div>Your answer: ' + fmtInline(q.options[picked]) + '</div>' +
           (ok ? '' : '<div>Correct answer: ' + fmtInline(q.options[q.answer]) + '</div>') +
           '<p class="ar" dir="rtl" lang="ar">' + esc(q.ar) + '</p></div>';
       }).join('') + '</div>';
     }
     body.innerHTML = h;
-    if (ctx.fullReview) { enhanceCodeBlocks(); window.scrollTo(0, 0); }
+    if (ctx.fullReview) {
+      enhanceCodeBlocks(); window.scrollTo(0, 0);
+      document.getElementById('jump-to-set-review').addEventListener('click', function(){ var review = document.getElementById('set-review'); review.scrollIntoView({block:'start'}); review.focus({preventScroll:true}); });
+    }
     var rb = document.getElementById('redo-wrong');
     if (rb) rb.addEventListener('click', function(){ qs = wrong.slice(); wrong = []; picks = []; i = 0; score = 0; render(); });
   }
@@ -139,7 +144,7 @@ function examView(m){
   }
   return '<nav class="back"><a href="#/matlab/module/' + m.id + '">← Module ' + m.id + '</a></nav>' +
     '<section class="exam-sec' + (m.setTitles ? ' m5-practice' : '') + '"><h2>Full Module Quiz — Module ' + m.id + '</h2>' +
-    '<div class="q-banner">50 questions drawn at random from the full bank of ' + qCount(m) + ', ' + EXAM_MINUTES + ' minutes, shuffled every attempt. Your answers and the timer are saved as you go — if you leave, come back to the same attempt. No feedback until the report.</div>' +
+    '<div class="q-banner">' + (m.blueprint ? '50 questions, 60 minutes. Each attempt draws five questions per topic, with a mix of code, decisions and flowcharts.' : '50 questions drawn at random from the full bank of ' + qCount(m) + ', ' + EXAM_MINUTES + ' minutes, shuffled every attempt.') + ' Your answers and the timer are saved as you go. No feedback until the report.</div>' +
     '<div class="qstrip" id="qstrip" aria-label="Question navigator"></div>' +
     '<div id="exam-body"></div>' +
     '<div class="exam-bar"><span class="timer" id="timer"></span>' +
@@ -147,20 +152,85 @@ function examView(m){
     '<button class="btn" id="exam-submit" type="button" style="margin-inline-start:auto">Submit quiz</button></div></section>';
 }
 var examTimer = null;
+/* Each seed uses five questions per topic, fixed cognitive and T/F counts, chart
+   coverage, and conflict masks. Randomise candidates before constraint search. */
+function blueprintOrder(bank, bp){
+  var types = Object.keys(bp.track), shapes = Object.keys(bp.charts);
+  var mask = Object.create(null);
+  bp.exclude.forEach(function(g, n){ g.forEach(function(id){ mask[id] = (mask[id] || 0) | (1 << n); }); });
+  var bins = [], K = bp.perSet, totalGroups = bank.length / 10;
+  for (var g = 0; g < totalGroups; g++){
+    var allowed = [], start = g * 10;
+    (function add(begin, ids, bits, tf, tracks, diagrams){
+      if (ids.length === K){ allowed.push({ids: ids, tf: tf, t: tracks, d: diagrams, bits: bits}); return; }
+      for (var n = begin; n <= start + 10 - (K - ids.length); n++){
+        var q = bank[n], group = mask[q.id] || 0, ti = types.indexOf(q.track), di = shapes.indexOf(q.diagramKind);
+        if ((bits & group) || ti < 0) continue;
+        var t = tracks.slice(), d = diagrams.slice(); t[ti]++;
+        if (di >= 0) d[di]++;
+        add(n + 1, ids.concat(n), bits | group, tf + (q.cat === 'tf' ? 1 : 0), t, d);
+      }
+    })(start, [], 0, 0, types.map(function(){return 0;}), shapes.map(function(){return 0;}));
+    if (!allowed.length) return null;
+    bins.push(shuffle(allowed));
+  }
+  /* Hardest coverage first; suffix minima/maxima prune impossible paths. */
+  bins.sort(function(a,b){
+    function priority(cs){return cs.reduce(function(v,c){return Math.max(v,c.d[1]*100+c.d[0]*10+c.d[2]);},0);}
+    return priority(b)-priority(a);
+  });
+  var stats = bins.map(function(cs){
+    var values = cs.map(function(c){return [c.tf].concat(c.t,c.d);});
+    return {min:values[0].map(function(_,j){return Math.min.apply(null, values.map(function(v){return v[j];}));}),
+      max:values[0].map(function(_,j){return Math.max.apply(null, values.map(function(v){return v[j];}));})};
+  });
+  var targets = [bp.tf].concat(types.map(function(k){return bp.track[k];}),shapes.map(function(k){return bp.charts[k];}));
+  var exact = 1 + types.length, impossible = new Set();
+  var mn = [targets.map(function(){return 0;})], mx = [mn[0]];
+  for (var s = bins.length - 1; s >= 0; s--){
+    mn.unshift(mn[0].map(function(v,j){return v+stats[s].min[j];}));
+    mx.unshift(mx[0].map(function(v,j){return v+stats[s].max[j];}));
+  }
+  function search(depth, left, bits){
+    for (var j = 0; j < left.length; j++){
+      if (left[j] > mx[depth][j] || (j < exact && left[j] < mn[depth][j])) return null;
+    }
+    if (depth === bins.length) return [];
+    var key = depth + ':' + left.join(',') + ':' + bits;
+    if (impossible.has(key)) return null;
+    var cs = bins[depth];
+    for (var n = 0; n < cs.length; n++){
+      var c = cs[n]; if (bits & c.bits) continue;
+      var v = [c.tf].concat(c.t,c.d);
+      var remaining = left.map(function(x,j){return j < exact ? x-v[j] : Math.max(0,x-v[j]);});
+      var chosen = search(depth+1,remaining,bits|c.bits);
+      if (chosen) return c.ids.concat(chosen);
+    }
+    impossible.add(key);
+    return null;
+  }
+  var ids = search(0, targets, 0);
+  return ids ? shuffle(ids) : null;
+}
+
 function newAttempt(m){
-  var order = shuffle(m.questions.map(function(_, i){ return i; })).slice(0, 50);
+  var order = m.blueprint ? blueprintOrder(m.questions,m.blueprint) : shuffle(m.questions.map(function(_, i){ return i; })).slice(0, 50);
+  if (!order) return null;
   var optOrder = {};
   order.forEach(function(qi){ optOrder[qi] = shuffle(m.questions[qi].options.map(function(_, j){ return j; })); });
-  return {order: order, optOrder: optOrder, answers: {}, flags: {}, bank: m.questions.length, endsAt: Date.now() + EXAM_MINUTES * 60000};
+  return {order: order, optOrder: optOrder, answers: {}, flags: {}, bank: m.questions.length, revision: m.blueprint ? m.blueprint.revision : null, endsAt: Date.now() + EXAM_MINUTES * 60000};
 }
 function examEngine(m){
   var qs = m.questions;
   if (qs.length < 50) return;
   var p = prog();
   var attempt = p.examAttempt[m.id];
-  if (!attempt || !attempt.order || attempt.order.length !== 50 || attempt.bank !== m.questions.length) attempt = null;
+  var changedBank = attempt && m.blueprint && attempt.revision !== m.blueprint.revision;
+  if (!attempt || !attempt.order || attempt.order.length !== 50 || attempt.bank !== m.questions.length || changedBank) attempt = null;
   var expiredOnLoad = attempt && Date.now() >= attempt.endsAt;
   if (!attempt) { attempt = newAttempt(m); }
+  if (!attempt){ document.getElementById('exam-body').textContent = 'This quiz could not assemble a balanced form. Your completed scores are unchanged.'; document.querySelector('.exam-bar').hidden = true; return; }
+  if (changedBank) { var alert = document.createElement('p'); alert.className = 'q-banner'; alert.textContent = 'The question bank changed since your last attempt. This is a new attempt; your completed scores are unchanged.'; document.querySelector('.exam-sec .q-banner').after(alert); }
   var submitted = false;
 
   function saveAttempt(){
@@ -178,6 +248,7 @@ function examEngine(m){
       '<div class="cat-tag">' + esc(CATS[q.cat] || q.cat) + '</div>' +
       '<fieldset><legend>' + (pos+1) + '. ' + fmtInline(q.q) +
       '<button class="flag-btn" type="button" data-pos="' + pos + '">⚑ review later</button></legend>';
+    if (q.diagram) h += q.diagram;
     if (q.code) h += '<div class="code">' + esc(q.code) + '</div>';
     h += attempt.optOrder[qi].map(function(orig){
       return '<label style="display:block;margin-bottom:4px;cursor:pointer"><input type="radio" name="eq' + pos + '" value="' + orig + '"> ' + fmtInline(q.options[orig]) + '</label>';
@@ -286,7 +357,7 @@ function examEngine(m){
         return '<div style="margin-inline-start:14px">' + fmtInline(o) + mark + '</div>';
       }).join('');
       return '<div class="item"><strong>' + (ok ? '✓' : '✗') + ' ' + (pos+1) + '. ' + fmtInline(q.q) + '</strong>' +
-        (q.code ? '<div class="code">' + esc(q.code) + '</div>' : '') + opts +
+        (q.diagram || '') + (q.code ? '<div class="code">' + esc(q.code) + '</div>' : '') + opts +
         (yours == null ? '<div style="margin-inline-start:14px;color:var(--warn)">— not answered</div>' : '') +
         (q.ar ? '<div class="ar" dir="rtl" lang="ar" style="color:var(--muted);margin-top:4px">' + esc(q.ar) + '</div>' : '') +
         '</div>';
