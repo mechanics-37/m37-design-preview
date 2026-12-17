@@ -5,7 +5,7 @@ function quizCenterView(){
   var rows = MODULES.map(function(m){
     var qs = qCount(m);
     if (!qs){
-      return '<a class="card soon"><h3 dir="ltr" lang="en">' + esc(m.navLabel) + '</h3>' +
+      return '<a class="card soon"><h3 class="matlab-lecture-heading">' + matlabLectureTitle(m) + '</h3>' +
         '<span class="badge wait">⏳ قريباً</span><div class="desc">بنك الأسئلة بيتاح مع الشرح.</div></a>';
     }
     var best = (p.examBest[m.id] != null) ? ' · أفضل نتيجة ' + p.examBest[m.id] + '%' : '';
@@ -16,7 +16,7 @@ function quizCenterView(){
       else if (!found){ target = s; found = true; }
     }
     /* card starts a quiz: the module's first unfinished practice set (set 0 when all are done) */
-    return '<a class="card" href="#/matlab/practice/' + m.id + '/' + target + '"><h3 dir="ltr" lang="en">' + esc(m.navLabel) + '</h3>' +
+    return '<a class="card" href="#/matlab/practice/' + m.id + '/' + target + '"><h3 class="matlab-lecture-heading">' + matlabLectureTitle(m) + '</h3>' +
       '<div class="desc" dir="rtl">' + qs + ' سؤال · ' + done + '/' + nSets + ' مجموعات مكتملة' + best + '</div></a>';
   }).join('');
   return '<nav class="back"><a href="#/matlab">لوحة المقرر</a></nav>' +
