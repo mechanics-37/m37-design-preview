@@ -1,27 +1,28 @@
-<!doctype html>
-<html lang="ar" dir="rtl">
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#26241f">
-<meta name="description" content="محاضرة المبادلات الحرارية، انتقال الحرارة والكتلة ٢. شرح وتطبيق وورش خطوة بخطوة.">
-<link rel="icon" href="icon-32.png" type="image/png">
-<link rel="stylesheet" href="css/main.css?v=hmt2-lesson1-panel-20261217">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta content="light dark" name="color-scheme"/>
+<meta content="#26241f" name="theme-color"/>
+<meta content="المبادلات الحرارية · انتقال الحرارة والكتلة ٢. خمسة دروس بالشرح والرسوم المرجعية." name="description"/>
+<link href="icon-32.png" rel="icon" type="image/png"/>
+<link href="css/main.css?v=hmt2-lesson1-panel-20261217" rel="stylesheet"/>
 <title>Heat Exchangers: Study Guide | Mechanics 37</title>
-<link rel="stylesheet" href="lecture-2-lesson.css?v=5">
-<script src="lecture-2.js?v=hx-panel-2" defer></script>
+<link href="lecture-2-lesson.css?v=6" rel="stylesheet"/>
+
 </head>
 <body class="hx-page">
 <header class="topbar hx-header" dir="ltr"><div class="wrap">
-<a class="brand" href="./#/" aria-label="صفحة ميكانيكا ٣٧"><span class="brand-emblem"><img src="icon-32.png" alt="" width="36" height="36"></span><span><span class="brand-name" lang="ar">صفحة ميكانيكا ٣٧</span><span class="brand-sub latin">SUST | MECHANICS</span></span></a>
-<details class="hx-menu" dir="rtl"><summary>☰ القائمة</summary><nav aria-label="روابط المادة"><a href="./#/heat-mass-transfer">نظرة عامة</a><a href="lecture-2.html">فهرس المحاضرة الثانية</a><a href="./#/">اللوحة الرئيسية</a><button id="hx-theme" type="button" aria-pressed="false">المظهر</button></nav></details>
+<a aria-label="صفحة ميكانيكا ٣٧" class="brand" href="./#/"><span class="brand-emblem"><img alt="" height="36" src="icon-32.png" width="36"/></span><span><span class="brand-name" lang="ar">صفحة ميكانيكا ٣٧</span><span class="brand-sub latin">SUST | MECHANICS</span></span></a>
+<nav aria-label="روابط المادة" class="hx-header-link" dir="rtl"><a href="./#/heat-mass-transfer">كل المحاضرات</a></nav>
 </div></header>
-<main id="hx-app" class="hx-wrap" data-lesson="0"><section class="hx-hero"><p class="hx-kicker" dir="ltr">HEAT &amp; MASS TRANSFER II · LECTURE 02</p><div class="hx-reading"><h1>المحاضرة الثانية: المبادلات الحرارية <bdi class="hx-term-paren" dir="ltr">(Heat Exchangers)</bdi> — الدليل الدراسي الشامل</h1></div><nav class="hx-jumps hx-lessons" aria-label="الدروس"><a href="lecture-2.html" aria-current="page">الفهرس</a><a href="lecture-2-lesson-1.html">الدرس ١</a><a href="lecture-2-lesson-2.html">الدرس ٢</a><a href="lecture-2-lesson-3.html">الدرس ٣</a><a href="lecture-2-lesson-4.html">الدرس ٤</a><a href="lecture-2-lesson-5.html">الدرس ٥</a></nav><div class="hx-reading">
-<p>أهلاً بكم يا شباب في هذا الدليل التوضيحي الشامل لـ <strong>المحاضرة الثانية: المبادلات الحرارية <bdi class="hx-term-paren" dir="ltr">(Heat Exchangers)</bdi></strong> ضمن مساق &quot;أساسيات انتقال الحرارة&quot; <bdi class="hx-term-paren" dir="ltr">(Heat Transfer)</bdi>. يهدف هذا الدليل إلى تمكين طالب الهندسة من الفهم العميق للظواهر الحرارية والهيدروليكية المصاحبة لعمل المبادلات الحرارية، والتمكن المنهجي من إجراء الحسابات الحرارية والتصميم الهندسي <bdi class="hx-term-paren" dir="ltr">(<strong>Thermal Design</strong>)</bdi> باستخدام طريقتي <strong><bdi class="hx-term" dir="ltr" lang="en">LMTD</bdi></strong> و <strong><bdi class="hx-inline-eq" dir="ltr"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi></mrow><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math></span></bdi>-<bdi class="hx-term" dir="ltr" lang="en">NTU</bdi></strong>.</p>
-<hr />
-</div><div class="hx-stats"><div class="hx-stat" data-counter="checks"><span>نقاط تحقّق اتحلّت</span><strong dir="ltr" aria-live="polite">0 / 17</strong><progress max="17" aria-label="نقاط تحقّق اتحلّت"></progress></div><div class="hx-stat" data-counter="problems"><span>مسائل الورشة الاتحلّت</span><strong dir="ltr" aria-live="polite">0 / 4</strong><progress max="4" aria-label="مسائل الورشة الاتحلّت"></progress></div></div></section><section class="hx-section" id="lessons"><h2>فهرس الدروس</h2><ol class="hx-index"><li><a href="lecture-2-lesson-1.html"><strong>الدرس الأول</strong><span dir="ltr" lang="en">Introduction &amp; Classification of Heat Exchangers</span></a></li><li><a href="lecture-2-lesson-2.html"><strong>الدرس الثاني</strong><span dir="ltr" lang="en">Overall Heat Transfer Coefficient &amp; Fouling Factor</span></a></li><li><a href="lecture-2-lesson-3.html"><strong>الدرس الثالث</strong><span dir="ltr" lang="en">Energy Balance &amp; LMTD Method</span></a></li><li><a href="lecture-2-lesson-4.html"><strong>الدرس الرابع</strong><span dir="ltr" lang="en">Effectiveness–NTU Method</span></a></li><li><a href="lecture-2-lesson-5.html"><strong>الدرس الخامس</strong><span dir="ltr" lang="en">Sizing, Rating &amp; Selection Methodology</span></a></li></ol></section></main>
+<main class="hx-wrap" data-lesson="0" id="hx-app"><section class="hx-hero"><p class="hx-kicker" dir="ltr">HEAT &amp; MASS TRANSFER II · LECTURE 02</p><div class="hx-reading"><h1>المحاضرة الثانية: المبادلات الحرارية <bdi class="hx-term-paren" dir="ltr">(Heat Exchangers)</bdi> — الدليل الدراسي الشامل</h1></div><nav aria-label="الدروس" class="hx-jumps hx-lessons"><a aria-current="page" href="lecture-2.html">الفهرس</a><a href="lecture-2-lesson-1.html">الدرس ١</a><a href="lecture-2-lesson-2.html">الدرس ٢</a><a href="lecture-2-lesson-3.html">الدرس ٣</a><a href="lecture-2-lesson-4.html">الدرس ٤</a><a href="lecture-2-lesson-5.html">الدرس ٥</a></nav><div class="hx-reading">
+<p>أهلاً بكم يا شباب في هذا الدليل التوضيحي الشامل لـ <strong>المحاضرة الثانية: المبادلات الحرارية <bdi class="hx-term-paren" dir="ltr">(Heat Exchangers)</bdi></strong> ضمن مساق "أساسيات انتقال الحرارة" <bdi class="hx-term-paren" dir="ltr">(Heat Transfer)</bdi>. يهدف هذا الدليل إلى تمكين طالب الهندسة من الفهم العميق للظواهر الحرارية والهيدروليكية المصاحبة لعمل المبادلات الحرارية، والتمكن المنهجي من إجراء الحسابات الحرارية والتصميم الهندسي <bdi class="hx-term-paren" dir="ltr">(<strong>Thermal Design</strong>)</bdi> باستخدام طريقتي <strong><bdi class="hx-term" dir="ltr" lang="en">LMTD</bdi></strong> و <strong><bdi class="hx-inline-eq" dir="ltr"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi></mrow><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math></span></bdi>-<bdi class="hx-term" dir="ltr" lang="en">NTU</bdi></strong>.</p>
+<hr/>
+</div></section><section class="hx-section" id="lessons"><h2>فهرس الدروس</h2><ol class="hx-index"><li><a href="lecture-2-lesson-1.html"><strong>الدرس الأول</strong><span dir="ltr" lang="en">Introduction &amp; Classification of Heat Exchangers</span></a></li><li><a href="lecture-2-lesson-2.html"><strong>الدرس الثاني</strong><span dir="ltr" lang="en">Overall Heat Transfer Coefficient &amp; Fouling Factor</span></a></li><li><a href="lecture-2-lesson-3.html"><strong>الدرس الثالث</strong><span dir="ltr" lang="en">Energy Balance &amp; LMTD Method</span></a></li><li><a href="lecture-2-lesson-4.html"><strong>الدرس الرابع</strong><span dir="ltr" lang="en">Effectiveness–NTU Method</span></a></li><li><a href="lecture-2-lesson-5.html"><strong>الدرس الخامس</strong><span dir="ltr" lang="en">Sizing, Rating &amp; Selection Methodology</span></a></li></ol></section></main>
 <footer class="hx-footer">ميكانيكا ٣٧ · انتقال الحرارة والكتلة ٢</footer>
-<script type="application/json" id="hx-data">{"checkOrder":["storage","contact","fins","ports","local","mixed","shell","wall","ua","limiting","foul","temperature","ends","cmin","method","select","recovery"],"problemIds":["wall","balance","lmtd","ntu"]}</script>
+
 </body>
 </html>
