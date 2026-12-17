@@ -33,7 +33,7 @@ function practiceHomeView(m){
   for (var s = 0; s < nSets; s++){
     var sc = practiceScore(p, m.id + '-' + s);
     var done = practiceDone(p, m.id + '-' + s);
-    cards.push('<a class="card" href="#/matlab/practice/' + m.id + '/' + s + '"><h3>Set ' + (s+1) + '</h3>' +
+    cards.push('<a class="card" href="#/matlab/practice/' + m.id + '/' + s + '"><h3>Set ' + (s+1) + '</h3>' + (m.setTitles ? '<div class="desc"><strong>' + esc(m.setTitles[s]) + '</strong></div>' : '') +
       '<div class="desc">10 questions · instant feedback' + (sc ? ' · best ' + sc.score + '/' + sc.total : (done ? ' · ✓ done' : '')) + '</div></a>');
   }
   var sets = cards.join('');
@@ -47,7 +47,7 @@ function runPractice(m, setIdx){
       '<section><h2>Set ' + (setIdx+1) + '</h2><div class="q-banner">This set unlocks when the module question bank is filled.</div></section>';
   }
   return '<nav class="back"><a href="#/matlab/practice/' + m.id + '">← Practice sets</a></nav>' +
-    '<section><h2>Module ' + m.id + ' — Practice Set ' + (setIdx+1) + '</h2>' +
+    '<section' + (m.setTitles ? ' class="m5-practice"' : '') + '><h2>Module ' + m.id + ' — Practice Set ' + (setIdx+1) + '</h2>' + (m.setTitles ? '<p>' + esc(m.setTitles[setIdx]) + '</p>' : '') +
     '<div class="q-progress" id="q-progress"></div><div class="p-bar" style="margin-bottom:16px"><div id="q-bar"></div></div>' +
     '<div id="q-body"></div></section>';
 }
@@ -60,12 +60,12 @@ function practiceEngine(m, setIdx){
     var prev = practiceScore(p, key);
     p.practice[key] = {done: true, score: (prev && prev.score > score) ? prev.score : score, total: qs.length};
     saveProg(p);
-  }, {back: '#/matlab/practice/' + m.id, backLabel: 'Back to sets', mid: m.id});
+  }, {back: '#/matlab/practice/' + m.id, backLabel: 'Back to sets', mid: m.id, fullReview: !!m.setTitles});
 }
 /* Shared practice runner with option shuffle, marks, and redo-wrong. */
 function runQuestionList(origQs, onFinish, ctx){
   var qs = origQs;
-  var i = 0, score = 0, answered = false, wrong = [];
+  var i = 0, score = 0, answered = false, wrong = [], picks = [];
   var body = document.getElementById('q-body'), prog = document.getElementById('q-progress'), bar = document.getElementById('q-bar');
   function render(){
     answered = false;
@@ -89,6 +89,7 @@ function runQuestionList(origQs, onFinish, ctx){
     if (answered) return; answered = true;
     var q = qs[i], ok = origIdx === q.answer;
     if (ok) score++; else wrong.push(q);
+    if (ctx.fullReview) picks.push(origIdx);
     body.querySelectorAll('.q-opt').forEach(function(b){
       b.disabled = true;
       var o = parseInt(b.getAttribute('data-orig'), 10);
@@ -105,14 +106,26 @@ function runQuestionList(origQs, onFinish, ctx){
   }
   function finish(){
     bar.style.width = '100%';
-    onFinish(score, wrong);
+    if (!ctx.fullReview || qs === origQs) onFinish(score, wrong);
     var h = '<div class="q-result"><div class="q-score">' + score + ' / ' + qs.length + '</div>' +
-      '<p>' + Math.round(score / qs.length * 100) + '%</p><div style="margin-top:10px">';
+      '<p>' + Math.round(score / qs.length * 100) + '%</p><div class="q-result-actions" style="margin-top:10px">';
     if (wrong.length) h += '<button class="btn" id="redo-wrong" type="button">Redo the ' + wrong.length + ' you missed</button> ';
     h += '<a class="btn ghost" href="' + ctx.back + '">' + ctx.backLabel + '</a> <a class="btn ghost" href="#/matlab/module/' + ctx.mid + '">Module page</a></div></div>';
+    if (ctx.fullReview) {
+      prog.textContent = 'Set complete';
+      h += '<h3 style="text-align:left">Review your answers</h3><div class="q-review" id="set-review">' + qs.map(function(q, j){
+        var picked = picks[j], ok = picked === q.answer;
+        return '<div class="item"><strong style="color:var(--' + (ok ? 'ok' : 'bad') + ')">' + (ok ? '✓ Correct' : '✗ Incorrect') + '</strong> · <strong>' + (j+1) + '. ' + fmtInline(q.q) + '</strong>' +
+          (q.code ? '<div class="code">' + esc(q.code) + '</div>' : '') +
+          '<div>Your answer: ' + fmtInline(q.options[picked]) + '</div>' +
+          (ok ? '' : '<div>Correct answer: ' + fmtInline(q.options[q.answer]) + '</div>') +
+          '<p class="ar" dir="rtl" lang="ar">' + esc(q.ar) + '</p></div>';
+      }).join('') + '</div>';
+    }
     body.innerHTML = h;
+    if (ctx.fullReview) { enhanceCodeBlocks(); window.scrollTo(0, 0); }
     var rb = document.getElementById('redo-wrong');
-    if (rb) rb.addEventListener('click', function(){ qs = wrong.slice(); wrong = []; i = 0; score = 0; render(); });
+    if (rb) rb.addEventListener('click', function(){ qs = wrong.slice(); wrong = []; picks = []; i = 0; score = 0; render(); });
   }
   render();
 }
@@ -125,7 +138,7 @@ function examView(m){
       '<div class="q-banner">The full quiz unlocks when all 50 questions of this module are in. Current bank: ' + qCount(m) + '/50.</div></section>';
   }
   return '<nav class="back"><a href="#/matlab/module/' + m.id + '">← Module ' + m.id + '</a></nav>' +
-    '<section class="exam-sec"><h2>Full Module Quiz — Module ' + m.id + '</h2>' +
+    '<section class="exam-sec' + (m.setTitles ? ' m5-practice' : '') + '"><h2>Full Module Quiz — Module ' + m.id + '</h2>' +
     '<div class="q-banner">50 questions drawn at random from the full bank of ' + qCount(m) + ', ' + EXAM_MINUTES + ' minutes, shuffled every attempt. Your answers and the timer are saved as you go — if you leave, come back to the same attempt. No feedback until the report.</div>' +
     '<div class="qstrip" id="qstrip" aria-label="Question navigator"></div>' +
     '<div id="exam-body"></div>' +
