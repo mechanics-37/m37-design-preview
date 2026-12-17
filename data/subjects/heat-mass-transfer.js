@@ -317,7 +317,7 @@ window.M37_SUBJECT_HEAT_MASS_TRANSFER = (function(){
     if (expiredOnLoad) submit(true); else save();
   }
   function statusMark(ok,unlocked){
-    return '<span class="hmt2-story-state" data-result="'+(ok?'correct':'retry')+'"><span aria-hidden="true">'+(ok?'✓':'✕')+'</span> '+(ok?(unlocked?'صحيح · اتفتحت':'صحيح'):'راجع إجابتك')+'</span>';
+    return '<span class="hmt2-story-state" data-result="'+(ok?'correct':'retry')+'"><span aria-hidden="true">'+(ok?'✓':'✕')+'</span> '+(ok?(unlocked?'اتفتحت':'صحيح'):'راجع إجابتك')+'</span>';
   }
   function selectStoryChoice(scope,selector,selected,ok){
     scope.querySelectorAll(selector).forEach(function(btn){
@@ -358,7 +358,7 @@ window.M37_SUBJECT_HEAT_MASS_TRANSFER = (function(){
     var valid=/^[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)$/.test(str);
     var ok=valid && Math.abs(Number(str)-Number(f.dataset.value))<=Number(f.dataset.tol);
     var msg=f.querySelector('[role=status]');
-    msg.innerHTML=statusMark(ok,ok && !!f.parentElement.querySelector(':scope > .hmt2-story-unlock'))+(ok?'': ' '+storyInline(valid?f.dataset.retry:'اكتب رقم بس. الوحدة مكتوبة جنب الخانة.'));
+    msg.innerHTML=statusMark(ok,false)+(ok?'': ' '+storyInline(valid?f.dataset.retry:'اكتب رقم بس. الوحدة مكتوبة جنب الخانة.'));
     msg.dataset.result=ok?'correct':'retry';
     socraticUnlock(f.parentElement,ok);
   });
@@ -374,7 +374,7 @@ window.M37_SUBJECT_HEAT_MASS_TRANSFER = (function(){
     if(diagram){
       var d=diagram.closest('.hmt2-story-diagram-check'), msg=d.querySelector('[role=status]'), ok=diagram.dataset.diagramChoice==='2';
       selectStoryChoice(d,'.hmt2-story-diagram-choice',diagram,ok);
-      msg.innerHTML=statusMark(ok,ok)+' '+storyInline(diagram.dataset.diagramFeedback); msg.dataset.result=ok?'correct':'retry';
+      msg.innerHTML=statusMark(ok,false)+' '+storyInline(diagram.dataset.diagramFeedback); msg.dataset.result=ok?'correct':'retry';
       socraticUnlock(d,ok); return;
     }
     var choice = t.closest('.hmt2-story-choice');
