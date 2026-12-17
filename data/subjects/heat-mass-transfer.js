@@ -549,10 +549,14 @@ window.M37_SUBJECT_HEAT_MASS_TRANSFER = (function(){
     function guided(g,gated){
       function step(n){
         if(n===g.steps.length) return '';
-        var row=g.steps[n], eq=row[2]?'<div class="hmt2-story-equation" dir="ltr" lang="en">'+row[2].split(' | ').map(function(eqLine){return '<div>'+(math[eqLine] || esc(eqLine))+'</div>';}).join('')+'</div>':'';
+        var row=g.steps[n], expression=row[2], wallSubstitution='q″ = (385 × 2) / 0.0015';
+        var confirmSubstitution=n>0 && g.steps[n-1][2]===wallSubstitution;
+        if(expression===wallSubstitution) expression='';
+        if(confirmSubstitution) expression=wallSubstitution;
+        var eq=expression?'<div class="hmt2-story-equation" dir="ltr" lang="en">'+expression.split(' | ').map(function(eqLine){return '<div>'+(math[eqLine] || esc(eqLine))+'</div>';}).join('')+'</div>':'';
         var next=step(n+1);
         if(row[3] && next) next=gate(g.steps[n+1][0],next);
-        return checkpoint(row[0],'<p>'+format(row[1])+'</p>'+eq+(row[3]?numerical(row[3]):'')+next,false,true,n>0 && !!g.steps[n-1][3]);
+        return checkpoint(row[0],(confirmSubstitution?eq:'')+'<p>'+format(row[1])+'</p>'+(confirmSubstitution?'':eq)+(row[3]?numerical(row[3]):'')+next,false,true,n>0 && !!g.steps[n-1][3]);
       }
       var data=g.given?'<ul class="hmt2-story-given">'+g.given.map(function(line){return '<li>'+format(line)+'</li>';}).join('')+'</ul>':'';
       return checkpoint(g.label,'<p class="hmt2-story-question">'+format(g.q)+'</p>'+data+step(0),g.open,false,gated);
