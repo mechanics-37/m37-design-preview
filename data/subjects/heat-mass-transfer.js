@@ -11,8 +11,7 @@ window.M37_SUBJECT_HEAT_MASS_TRANSFER = (function(){
      desc:"Classification of heat exchangers and their types, the overall heat transfer coefficient and fouling, and design calculation methodology.",
      ar:"تصنيف المبادلات الحرارية وأنواعها، معامل انتقال الحرارة الكلي والتلوث، ومنهجية حسابات التصميم.",
      arTitle:"المبادلات الحرارية",
-     // Lecture 2 PDF: pp. 8–15, 16–38, 39–46, 47–53, 54–103, 104–115.
-     lessons:[{en:"Classification of Heat Exchangers",ar:"تصنيف المبادلات الحرارية"},{en:"Types of Heat Exchangers",ar:"أنواع المبادلات الحرارية"},{en:"The Overall Heat Transfer Coefficient (U)",ar:"معامل انتقال الحرارة الكلي"},{en:"Fouling Factor",ar:"معامل الترسبات"},{en:"Heat Exchanger Design Calculations: LMTD and ε–NTU",ar:"حسابات تصميم المبادلات"},{en:"Heat Exchanger Selection and Heat Transfer Enhancement",ar:"اختيار المبادلات وتحسين انتقال الحرارة"}]},
+     guide:"lecture-2.html", lessons:[]},
     {id:3, title:"Mass Transfer", lecture:"Lecture 3", arTitle:"انتقال الكتلة",
      // Lecture 3 PDF: pp. 2–9, 10–14, 15–18.
      lessons:[{en:"Mass Transfer and Examples",ar:"انتقال الكتلة وأمثلته"},{en:"Analogy Between Heat and Mass Transfer",ar:"التشابه بين انتقال الحرارة والكتلة"},{en:"Diffusion Mass Transfer and Mixture Composition",ar:"الانتشار وتركيب الخليط"}]},
@@ -77,6 +76,18 @@ window.M37_SUBJECT_HEAT_MASS_TRANSFER = (function(){
     return picked ? '<span class="badge ready">' + (newer ? 'Best ' : 'Earlier bank: ') + picked.score + '/' + picked.total + '</span>' : '';
   }
   function modulePct(m, p){
+    if (m.guide){
+      // Keep existing course progress and separately read the active guide's 21 activities.
+      var earlier = Object.keys(p).filter(function(key){return /^2-[0-5]-read$/.test(key) && p[key];}).length / 6;
+      var ids = ['storage','contact','fins','ports','local','mixed','shell','wall','ua','limiting','foul','temperature','ends','cmin','method','select','recovery'];
+      var count = 0;
+      try {
+        var guide = JSON.parse(localStorage.getItem('m37:hmt2:lecture2:continuous:v1')) || {};
+        count = ids.filter(function(id){return guide.checks && guide.checks[id];}).length +
+          ['wall','balance','lmtd','ntu'].filter(function(id){return guide.problems && guide.problems[id];}).length;
+      }catch(e){}
+      return Math.round(Math.max(earlier, count / 21) * 100);
+    }
     if (!hasContent(m)) return 0;
     var total = blueprint(m) ? 1 : 0, done = 0, older = 0, prior = previousTimed(m, p) || 0;
     m.lessons.forEach(function(l, i){
@@ -424,8 +435,8 @@ window.M37_SUBJECT_HEAT_MASS_TRANSFER = (function(){
   function byId(id){ return MODS.filter(function(m){ return m.id === id; })[0]; }
   function dashboard(){
     var cards = MODS.map(function(m){
-      var ready = hasContent(m);
-      return '<li><a class="card hmt2-lecture-card' + (ready ? ' hmt2-active' : '') + '" dir="ltr" href="' + moduleHref(m) + '">' +
+      var ready = !!m.guide || hasContent(m);
+      return '<li><a class="card hmt2-lecture-card' + (ready ? ' hmt2-active' : '') + '" dir="ltr" href="' + (m.guide || moduleHref(m)) + '">' +
         '<div class="hmt2-map-label">' + (ready ? '<span class="hmt2-cta">ابدأ المحاضرة ' + arNum(m.id) + '</span>' : '<span>المحاضرة ' + arNum(m.id) + '</span>' + SOON) + '</div>' +
         '<h3 lang="en">' + esc(m.title) + '</h3><span class="hmt2-card-ar" dir="rtl">' + esc(m.arTitle) + '</span>' +
         (ready ? '' : '<span class="hmt2-outline-cta" dir="rtl">محاور المحاضرة <span aria-hidden="true">‹</span></span>') + '</a></li>';
@@ -632,6 +643,10 @@ window.M37_SUBJECT_HEAT_MASS_TRANSFER = (function(){
       if (parts[0] === 'module' && parts[1]){
         var m = byId(parseInt(parts[1], 10));
         if (m){
+          if (m.guide && (!parts[2] || parts[2] === 'lesson')){
+            location.replace(new URL(m.guide, location.href).href);
+            return {html:'<p dir="rtl"><a href="'+m.guide+'">افتح فهرس المحاضرة الثانية</a></p>', title:m.title};
+          }
           if (hasContent(m) && parts[2] === 'lesson' && /^[1-9][0-9]*$/.test(parts[3]) && +parts[3] <= m.lessons.length) focusRoute('hmt2-lesson-' + parts[3]);
           else if (hasContent(m) && parts[2] === 'sample') focusRoute('hmt2-sample');
           else focusRoute();
