@@ -33,3 +33,23 @@ body.hx-page .hx-jumps a.hx-assessment-primary:hover,body.hx-page .hx-soft.hx-as
 .hx-exam-finish{margin-top:19px;padding-top:14px;border-top:1px solid var(--line)}.hx-exam-page #exam-filters,.hx-exam-review-filters{margin-block:6px 8px}.hx-exam-review-choice{margin-block:.45rem;line-height:1.5}.hx-exam-worked-label{margin-block:.75rem .25rem;font-size:.95rem}.hx-exam-lines{white-space:pre-line}
 #exam-figure-dialog{width:min(790px,calc(100vw - 16px));max-width:none;max-height:92dvh;overflow:auto;padding:10px;color:var(--ink);background:var(--surface);border:1px solid var(--gold);border-radius:8px}#exam-figure-dialog::backdrop{background:rgba(22,20,17,.66)}.hx-exam-zoom-head{display:flex;justify-content:space-between;align-items:center;gap:4px;margin-block-end:5px}.hx-exam-zoom-head h2{font-size:1.05rem;margin:0}.hx-exam-zoom-scroll{overflow:auto;overscroll-behavior:contain;background:white;border:1px solid var(--line);margin-block-start:8px;max-height:66dvh;border-radius:5px}.hx-exam-zoom-scroll img{display:block;width:100%;height:auto;max-width:none}.hx-exam-zoom-scroll img[data-zoom=large]{width:200%}.hx-exam-figure figcaption button{margin-top:5px}
 .hx-exam-formula{max-inline-size:100%;overflow-wrap:anywhere;text-align:start;font-family:Cambria,"Times New Roman",serif}.hx-exam-review article[id]{margin-block:12px}
+
+/* Shared Heat II design polish. Use the batch theme for card chrome, not for chart paper. */
+.hx-dashboard .hx-header .wrap{min-height:58px;gap:8px;justify-content:space-between;flex-wrap:nowrap;padding-block:5px}
+.hx-dashboard .hx-header .brand{min-width:0}
+.hx-dashboard .hx-header-link{flex:none}
+.hx-dashboard .hx-dash-list .hx-index .hx-module-card{color:var(--ink);background:var(--surface);border-color:var(--line);box-shadow:var(--shadow-sm)}
+.hx-dashboard .hx-dash-list .hx-index .hx-module-card:is(:hover,:focus-visible){background:var(--surface-2);border-color:var(--gold)}
+.hx-dashboard .hx-dash-list .hx-index .hx-module-card .hx-module-sub{color:var(--ink-2)}
+.hx-dashboard .hx-module-entry{color:var(--ink);background:var(--surface-2);border-color:var(--line)}
+.hx-dashboard .hx-module-entry [aria-hidden=true]{color:var(--gold)}
+.hx-dashboard .hx-dash-list .hx-index>li:has(>.hx-assessment-card){background:var(--surface);border-color:var(--line);box-shadow:var(--shadow-sm)}
+.hx-dashboard .hx-dash-list .hx-index>li:has(>.hx-assessment-card)>.hx-module-card{background:transparent;box-shadow:none}
+.hx-dashboard .hx-dash-list .hx-index>li:has(>.hx-assessment-card)>.hx-module-card:is(:hover,:focus-visible){background:var(--surface-2)}
+.hx-dashboard .hx-dash-list .hx-index>li>.hx-assessment-card{border-top-color:var(--line)}
+.hx-dashboard .boil-thumb{background:#fff;border-radius:5px}
+.hx-page .hx-reading .hx-addition{color:var(--ink);background:var(--surface-2);border-color:var(--line);border-inline-start-color:var(--gold)}
+.hx-page .hx-reading .hx-addition .hx-add-label{color:var(--gold)}
+.hx-page .hx-reading .hx-addition .hx-new-diagram{color:#211e18}
+.hx-exam-page .hx-exam-hero h1{text-align:start}
+.hx-exam-review>article[id]{scroll-margin-block-start:16px}
