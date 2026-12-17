@@ -180,6 +180,13 @@ function routeSubject(subj, parts){
       return;
     }
   }
+  if (sec === 'block-names'){ go(matlabBlockPracticeView(), 'كتابة أسماء البلوكات'); afterRender(); matlabBlockPracticeEngine(); return; }
+  if (sec === 'mock'){
+    var mock = matlabMock();
+    if (mock) { go(examView(mock), 'اختبار شامل'); afterRender(); examEngine(mock); }
+    else { go(quizCenterView(), 'مركز الاختبارات'); afterRender(); }
+    return;
+  }
   if (sec === 'exam' && parts[1]){
     var m3 = modById(parseInt(parts[1], 10));
     if (m3){ go(examView(m3), 'اختبار الوحدة ' + m3.id); afterRender(); examEngine(m3); return; }
