@@ -49,8 +49,8 @@ function tag(ok){return `<span class="hx-tag ${ok?'hx-good':'hx-bad'}"><span ari
 function button(label,attrs=''){return `<button type="button" class="hx-soft" ${attrs}>${html(label)}</button>`;}
 function mathBlock(lines){
  if(!lines) return '';
- if(!Array.isArray(lines)) lines=lines.split(/<br\s*\/?>| \| /i);
- return '<div class="hx-math" dir="ltr" lang="en">'+lines.map(line=>'<div>'+(math[line]||line.replace(/ \| /g,' <wbr>').replace(/<wbr>/g,'<wbr>'))+'</div>').join('')+'</div>';
+ if(!Array.isArray(lines)) lines=lines.split(/<br\s*\/?>/i);
+ return '<div class="hx-math hx-work-math" dir="ltr" lang="en">'+lines.flatMap(line=>math[line]?[math[line]]:line.split(/\s*\|\s*/)).filter(Boolean).map(line=>'<div>'+line+'</div>').join('')+'</div>';
 }
 function detail(title,body,extra=''){return `<details class="hx-block" ${extra}><summary>${html(title)}</summary><div>${body}</div></details>`;}
 function scenario(id,note=''){
