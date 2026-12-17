@@ -28,29 +28,64 @@
   const lesson = Number(qs.get('lesson'));
   const source = window.heatExamData;
   const info = (lect === '1' || lect === '2') && source?.lectures[lect];
-  const set = info && Number.isInteger(lesson) && info.sets.find(x => x.n === lesson);
+  const full = qs.get('scope') === 'lecture' && !qs.has('lesson');
+  const patterns = {
+    '1': [
+      [[1,2,6],[3],[4],[5]],
+      [[1,2,5],[3],[4],[6,7]],
+      [[1,2,4],[3,5],[6,7,8],[9,10]],
+      [[1,2,3],[4,5,6,7,8],[9],[10,11]],
+      [[1,2],[3],[4],[5,6]]
+    ],
+    '2': [
+      [[1,3],[2,4],[5],[6,7]],
+      [[1,2],[3],[4],[5,6]],
+      [[1,5],[2,3],[4,8],[6,7]],
+      [[1,3],[2],[4,5,9],[6,7,8]],
+      [[1,4,5,6],[2,3],[7,8],[9,10]]
+    ]
+  };
+  function form(seed) {
+    let x = seed >>> 0;
+    const pick = (size) => {
+      x = (x + 0x6D2B79F5) >>> 0;
+      let t = Math.imul(x ^ (x >>> 15), x | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return Math.floor(((t ^ (t >>> 14)) >>> 0) / 4294967296 * size);
+    };
+    const selected = patterns[lect].flatMap((slots,i) => slots.map(slot => { const id = `${i+1}.${slot[pick(slot.length)]}`; return info.sets[i].items.find(q => q.id === id); }));
+    for (let i=selected.length-1;i>0;i--) { const j=pick(i+1); [selected[i],selected[j]]=[selected[j],selected[i]]; }
+    return selected;
+  }
+  const set = info && (full ? { title: `Full Lecture ${lect}: ${info.title}`, mins: 45, items: form(0) } : Number.isInteger(lesson) && info.sets.find(x => x.n === lesson));
   if (!set) { $('exam-intro').hidden = true; $('exam-unavailable').hidden = false; return; }
-  const items = set.items, N = items.length, ABC = 'ABCD';
+  let items = set.items;
+  const N = items.length, ABC = 'ABCD';
   const timer = $('exam-clock'), dlg = $('exam-confirm');
   const bank = `lecture-${lect}-questions.html`;
-  const bankLink = `${bank}#lesson-${lesson}`;
+  const bankLink = full ? bank : `${bank}#lesson-${lesson}`;
   const lectureLink = `lecture-${lect}.html`;
   const readLink = `lecture-${lect}-lesson-${lesson}.html`;
-  const record = `m37-exam:${source.version}:${lect}:${lesson}`;
+  const record = `m37-exam:${source.version}:${lect}:${full ? 'full-v1' : lesson}`;
+  const newSeed = () => { const buf = new Uint32Array(1); return window.crypto?.getRandomValues ? window.crypto.getRandomValues(buf)[0] : Math.floor(Math.random() * 4294967296); };
+  const seedOk = (n) => Number.isInteger(n) && n >= 0 && n <= 4294967295;
   let interval, active, milestones = new Set(), paletteFilter = 'all';
   const solutionPending = new Map(), solutions = new Map();
   const zoomDialog = $('exam-figure-dialog'), zoomImg = $('exam-zoom-img');
   const link = (text, href) => { const a = make('a', text); a.href = href; return a; };
-  $('exam-kicker').textContent = `LECTURE ${lect} · LESSON ${lesson} · TIMED PRACTICE`;
+  $('exam-kicker').textContent = `LECTURE ${lect} · ${full ? "ALL FIVE LESSONS" : `LESSON ${lesson}`} · TIMED PRACTICE`;
   $('exam-title').textContent = set.title;
   document.title = `${set.title} | Timed Practice | Mechanics 37`;
   $('exam-stats').textContent = `${N} questions · ${set.mins} minutes · One best answer per question`;
-  $('exam-links').append(link('Lecture dashboard', lectureLink), link('Read lesson', readLink), link('Arabic worked bank', bankLink));
+  if (full) $('exam-coverage').hidden = false;
+  $('exam-links').append(link('Lecture dashboard', lectureLink));
+  if (!full) $('exam-links').append(link('Read lesson', readLink));
+  $('exam-links').append(link('Arabic worked bank', bankLink));
   const unused = (mode) => ({ phase: 'active', mode, deadline: mode === 'untimed' ? null : Date.now() + 60000 * set.mins, index: 0, answers: Array(N).fill(null), flags: Array(N).fill(false), opened: [], reviewY: 0 });
-  const valid = (s) => s && ['active','finished'].includes(s.phase) && (s.mode === 'untimed' ? s.deadline === null : s.mode === 'timed' && Number.isFinite(s.deadline)) && Array.isArray(s.flags) && s.flags.length === N && Number.isInteger(s.index) && s.index >= 0 && s.index < N && Array.isArray(s.answers) && s.answers.length === N && s.answers.every((a, i) => a === null || (Number.isInteger(a) && a >= 0 && a < items[i].opts.length));
+  const valid = (s) => s && (!full || seedOk(s.seed)) && ['active','finished'].includes(s.phase) && (s.mode === 'untimed' ? s.deadline === null : s.mode === 'timed' && Number.isFinite(s.deadline)) && Array.isArray(s.flags) && s.flags.length === N && Number.isInteger(s.index) && s.index >= 0 && s.index < N && Array.isArray(s.answers) && s.answers.length === N && s.answers.every((a, i) => a === null || (Number.isInteger(a) && a >= 0 && a < items[i].opts.length));
   try {
     const raw = sessionStorage.getItem(record);
-    if (raw) { const s = JSON.parse(raw); if (valid(s)) active = s; }
+    if (raw) { const s = JSON.parse(raw); if (full && seedOk(s.seed)) items = form(s.seed); if (valid(s)) active = s; }
     sessionStorage.setItem(`${record}:ok`, '1');
     sessionStorage.removeItem(`${record}:ok`);
   } catch (_) { $('exam-save-note').textContent = 'This browser may not keep answers if you refresh or close the tab.'; }
@@ -175,7 +210,7 @@
     clearInterval(interval);
     interval = window.setInterval(tick, 250);
   }
-  for (const [id, mode] of [['exam-start','timed'], ['exam-untimed','untimed']]) $(id).addEventListener('click', () => { active = unused(mode); milestones = new Set(); paletteFilter = 'all'; save(); begin(true); });
+  for (const [id, mode] of [['exam-start','timed'], ['exam-untimed','untimed']]) $(id).addEventListener('click', () => { active = unused(mode); if (full) { active.seed = newSeed(); items = form(active.seed); } milestones = new Set(); paletteFilter = 'all'; save(); begin(true); });
   function finish(reason) {
     if (active?.phase !== 'active') return;
     active.phase = 'finished'; active.reason = reason; save(); clearInterval(interval);
