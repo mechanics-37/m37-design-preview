@@ -220,7 +220,7 @@ function blueprintOrder(bank, bp){
 }
 
 function newAttempt(m){
-  var order = m.blueprint ? blueprintOrder(m.questions,m.blueprint) : shuffle(m.questions.map(function(_, i){ return i; })).slice(0, 50);
+  var order = m.blueprint?.forms?.length ? shuffle(shuffle(m.blueprint.forms)[0]) : m.blueprint ? blueprintOrder(m.questions,m.blueprint) : shuffle(m.questions.map(function(_, i){ return i; })).slice(0, 50);
   if (!order) return null;
   var optOrder = {};
   order.forEach(function(qi){ optOrder[qi] = shuffle(m.questions[qi].options.map(function(_, j){ return j; })); });
@@ -356,7 +356,9 @@ function examEngine(m){
       var q = qs[qi];
       var yours = attempt.answers[pos];
       var ok = yours === q.answer;
-      var opts = q.options.map(function(o, j){
+      var reviewOrder = m.blueprint?.forms ? attempt.optOrder[qi] : q.options.map(function(_,j){return j;});
+      var opts = reviewOrder.map(function(j){
+        var o=q.options[j];
         var mark = '';
         if (j === q.answer) mark = ' <strong style="color:var(--ok)">✓ correct</strong>';
         else if (j === yours) mark = ' <strong style="color:var(--bad)">✗ your answer</strong>';
