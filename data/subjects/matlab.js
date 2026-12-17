@@ -19,19 +19,19 @@ window.M37_SUBJECT_MATLAB = {
   }
 };
 var MODULES = [
- {id:1, navLabel:"الوحدة 1: أساسيات MATLAB والمصفوفات", examRevision:"council-20261217", title:"MATLAB Fundamentals & Matrix Basics", lecture:"Lecture 1",
+ {id:1, navLabel:"الوحدة 1: أساسيات MATLAB والمصفوفات", examRevision:"council-r2-20261217", title:"MATLAB Fundamentals & Matrix Basics", lecture:"Lecture 1",
   desc:"MATLAB environment, vectors, matrices, and the core difference between algebraic multiplication (*) and element-wise operations (.* ./ .^).",
   ar:"بيئة ماتلاب، المتجهات والمصفوفات، والفرق الجوهري بين الضرب الجبري (*) والضرب العنصري (.* ./ .^).",
   lesson:[], questions:[]},
- {id:2, navLabel:"الوحدة 2: الدوال الجاهزة وكثيرات الحدود", examRevision:"council-20261217", title:"Built-in Functions & Polynomial Mechanics", lecture:"Lecture 2",
+ {id:2, navLabel:"الوحدة 2: الدوال الجاهزة وكثيرات الحدود", examRevision:"council-r2-20261217", title:"Built-in Functions & Polynomial Mechanics", lecture:"Lecture 2",
   desc:"Display formats (format), complex numbers, rounding functions (fix, floor), and polynomials (polyval, roots, conv, deconv).",
   ar:"صيغ العرض (format)، الأعداد المركبة، دوال التقريب (fix, floor)، وكثيرات الحدود (polyval, roots, conv, deconv).",
   lesson:[], questions:[]},
- {id:3, navLabel:"الوحدة 3: المصفوفات والأنظمة الخطية والرسم ثنائي الأبعاد", examRevision:"council-20261217", title:"Advanced Matrices, Linear Systems & 2D Plotting", lecture:"Lecture 3",
+ {id:3, examTopicQuota:{topic:"specialized-plots", min:10, max:12}, navLabel:"الوحدة 3: المصفوفات والأنظمة الخطية والرسم ثنائي الأبعاد", examRevision:"council-r2-20261217", title:"Advanced Matrices, Linear Systems & 2D Plotting", lecture:"Lecture 3",
   desc:"Matrix functions (tril, triu, flipud, fliplr, inv, find), solving linear systems (A\\B), and 2D plotting (plot, axis, labels, plotting functions).",
   ar:"دوال المصفوفات (tril, triu, flipud, fliplr, inv, find)، حل أنظمة المعادلات الخطية (A\\B)، والرسم ثنائي الأبعاد (plot, axis, ودوال الرسم المتخصصة).",
   lesson:[], questions:[]},
- {id:4, navLabel:"الوحدة 4: البرمجة بملفات M والدوال", examRevision:"council-20261217", title:"MATLAB Programming: M-Files & Custom Functions", lecture:"Lecture 4",
+ {id:4, navLabel:"الوحدة 4: البرمجة بملفات M والدوال", examRevision:"council-r2-20261217", title:"MATLAB Programming: M-Files & Custom Functions", lecture:"Lecture 4",
   desc:"Creating and running M-files, comments, input and disp, user-defined functions with multiple inputs and outputs, and local variable scope.",
   ar:"إنشاء وتشغيل ملفات M، التعليقات، input و disp، الدوال المعرّفة بواسطة المستخدم بمداخل ومخارج متعددة، ونطاق المتغيرات المحلية.",
   lesson:[], questions:[]},
