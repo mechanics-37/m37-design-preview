@@ -19,11 +19,11 @@ window.M37_SUBJECT_MATLAB = {
   }
 };
 var MODULES = [
- {id:1, navLabel:"الوحدة 1: أساسيات MATLAB والمصفوفات", examRevision:"council-r2-20261217", title:"MATLAB Fundamentals & Matrix Basics", lecture:"Lecture 1",
+ {id:1, navLabel:"الوحدة 1: أساسيات MATLAB والمصفوفات", examRevision:"council-r3-20261217", title:"MATLAB Fundamentals & Matrix Basics", lecture:"Lecture 1",
   desc:"MATLAB environment, vectors, matrices, and the core difference between algebraic multiplication (*) and element-wise operations (.* ./ .^).",
   ar:"بيئة ماتلاب، المتجهات والمصفوفات، والفرق الجوهري بين الضرب الجبري (*) والضرب العنصري (.* ./ .^).",
   lesson:[], questions:[]},
- {id:2, navLabel:"الوحدة 2: الدوال الجاهزة وكثيرات الحدود", examRevision:"council-r2-20261217", title:"Built-in Functions & Polynomial Mechanics", lecture:"Lecture 2",
+ {id:2, navLabel:"الوحدة 2: الدوال الجاهزة وكثيرات الحدود", examRevision:"council-r3-20261217", title:"Built-in Functions & Polynomial Mechanics", lecture:"Lecture 2",
   desc:"Display formats (format), complex numbers, rounding functions (fix, floor), and polynomials (polyval, roots, conv, deconv).",
   ar:"صيغ العرض (format)، الأعداد المركبة، دوال التقريب (fix, floor)، وكثيرات الحدود (polyval, roots, conv, deconv).",
   lesson:[], questions:[]},
