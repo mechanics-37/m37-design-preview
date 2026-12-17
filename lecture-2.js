@@ -33,7 +33,8 @@ const load=()=>{try{return JSON.parse(localStorage.getItem(STORE))||{};}catch(e)
 const stored=load();
 const progress={checks:stored.checks&&typeof stored.checks==='object'?stored.checks:{}, problems:stored.problems&&typeof stored.problems==='object'?stored.problems:{}, active:stored.active&&typeof stored.active==='object'?stored.active:{}};
 const save=()=>{try{localStorage.setItem(STORE,JSON.stringify(progress));}catch(e){}};
-const html=(p)=>p.split('R_f/A').map(inline).join('<bdi dir="ltr" lang="en" class="hx-foul-term">R<sub>f</sub>/A</bdi>');
+const quantity=/([+-]?\d+(?:\.\d+)?)[ \u00a0]*(°C|kg\/s|kW(?:\/K)?|K|mm|m²)(?![A-Za-z])/g;
+const html=(p)=>p.split('R_f/A').map(x=>inline(x.replace(quantity,'$1\u00a0$2'))).join('<bdi dir="ltr" lang="en" class="hx-foul-term">R<sub>f</sub>/A</bdi>');
 const esc=(text)=>String(text).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const numAr=(n)=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[+d]);
 const lawNames={fourier:'قانون فورييه للوح مستوٍ',balance:'موازنة الطاقة بين المائعين',lmtd:'فرق الحرارة اللوغاريتمي مع عامل التصحيح (LMTD × F)',ntu:'طريقة الفعالية وعدد وحدات الانتقال (ε–NTU)'};
@@ -75,13 +76,14 @@ function groups(lesson,ids){return lesson.concepts.map(([head,pp],j)=>sub(head,p
 function workRow(n,label,body){return `<div class="hx-workstep" data-row="${n}" data-stage="${n===1?'now':'later'}"><div class="hx-stephead"><h4>${numAr(n)}. ${label}</h4><span class="hx-stage">${n===1?'الخطوة الحالية':'في الانتظار'}</span></div>${body}</div>`;}
 function formButton(label='اتأكد'){return `<button class="hx-soft" type="submit">${label}</button>`;}
 function numeric(check,hint,confirm,kind){
- const [label,v,t,retry]=check;
- return `<form data-form="${kind}" data-value="${v}" data-tolerance="${t}" data-retry="${esc(retry)}"><label class="hx-inp"><span>${html(label)}</span><input type="text" inputmode="decimal" autocomplete="off" maxlength="24" dir="ltr"></label>${formButton(kind==='final'?'اتأكد من الناتج':'افحص الحساب')}${hint?detail('داير تلميح؟','<p>'+html(hint)+'</p>'):''}<p class="hx-feedback" role="status"></p>${confirm?'<div class="hx-solution" hidden>'+confirm+'</div>':''}</form>`;
+ const [label,v,t,retry,min,max]=check;
+ const range=min==null?'':` data-min="${min}" data-max="${max}"`;
+ return `<form data-form="${kind}" data-value="${v}" data-tolerance="${t}"${range} data-retry="${esc(retry)}"><label class="hx-inp"><span>${html(label)}</span><input type="text" inputmode="decimal" autocomplete="off" maxlength="24" dir="ltr"></label>${formButton(kind==='final'?'اتأكد من الناتج':'افحص الحساب')}${hint?detail('داير تلميح؟','<p>'+html(hint)+'</p>'):''}<p class="hx-feedback" role="status"></p>${confirm?'<div class="hx-solution" hidden>'+confirm+'</div>':''}</form>`;
 }
 function workshopCase(key){
  const w=works[key], original=key==='wall'?s.concepts[0].mini:key==='balance'?s.concepts[1].mini:null;
  const src=original||more[3].examples[key==='lmtd'?0:1];
- let mid=w.mid,final=w.final,proof='',chart='',prompt=src.prompt||src.q;
+ let mid=w.mid,final=w.range?[...w.final,...w.range]:w.final,proof='',chart='',prompt=src.prompt||src.q;
  const insights={wall:'الفيض دا من سطح النحاس السخن للبارد. ما معناهو معدل انتقال الحرارة في المبادل كله.',balance:'بعد ما عرفت مقدار الزيادة، ضيفها لدخول البارد. الخروجان هنا 60 °C بسبب الأرقام المعطاة، ما قاعدة عامة.',lmtd:'عامل F يصحّح فرق الحرارة للترتيب الفعلي. لما تضيف عامل ترسّب قدره 0.0006 m²·K/W على السطح الخارجي، الحمل بنقص لأن مقاومة المسار بتزيد.',ntu:'الزيت هو الأصغر سعة رغم إن معدل كتلته أكبر. من الحمل ارجع لموازنة كل تيار عشان تجيب درجة خروجه.'};
  if(original){
   mid=[src.steps[0][3][2],src.steps[0][3][0],src.steps[0][3][1],src.steps[0][3][3]];
@@ -95,14 +97,15 @@ function workshopCase(key){
   if(key==='ntu')prompt=prompt.replace('أي تيار يرسم سقف الحمل؟','حدد أصغر سعة واحسب الحمل الفعلي. بعد التأكيد شوف كيف تطلع درجات المخارج.');
   chart=detail('افتح المخطط للقراءة',fig(src.figure+'quiz'));
  }
+ const preFormula=key==='wall'?'<p class="hx-micro">قانون فورييه للوح المستوي:</p>'+mathBlock('q″ = k × ΔT / L'):'';
  const givenList=original?'<ul>'+src.given.map(x=>'<li>'+html(x)+'</li>').join('')+'</ul>':'';
  const givens=`<form data-form="given"><p>حدّد المعطيات البتدخل في حساب المطلوب.</p>${w.given.map(([item,needed])=>`<label class="hx-chip"><input type="checkbox" value="${needed?'need':'extra'}"><span>${html(item)}</span></label>`).join('')}<p>${formButton('اتأكد من المعطيات')}</p><p class="hx-feedback" role="status"></p></form>`;
  const law=`<form data-form="law" data-key="${w.law}"><label class="hx-inp">ياتو قانون يناسب المطلوب؟<select><option value="">اختار العلاقة</option>${Object.entries(lawNames).map(([id,label])=>`<option value="${id}">${esc(label)}</option>`).join('')}</select></label>${formButton('اتأكد من القانون')}<p class="hx-feedback" role="status"></p></form>`;
- return `<div data-problem="${key}"><h3>${w.title}</h3><p>${html(prompt)}</p>${givenList}${src.sketch?fig(src.sketch):''}${workRow(1,'المعطيات',givens)}${workRow(2,'العلاقة المناسبة',law)}${workRow(3,'الحساب الوسيط',numeric(mid,w.hint1,'','mid'))}${workRow(4,'الناتج ومعناه',chart+numeric(final,w.hint2,'<p>'+html(insights[key])+'</p>'+proof+(src.figure?detail('القراءة من الرسم بعد الحل',fig(src.figure)):''),'final'))}</div>`;
+ return `<div data-problem="${key}"><h3>${w.title}</h3><p>${html(prompt)}</p>${givenList}${src.sketch?fig(src.sketch):''}${workRow(1,'المعطيات',givens)}${workRow(2,'العلاقة المناسبة',law+preFormula)}${workRow(3,'الحساب الوسيط',numeric(mid,w.hint1,'','mid'))}${workRow(4,'الناتج ومعناه',chart+numeric(final,w.hint2,'<p>'+html(insights[key])+'</p>'+proof+(src.figure?detail('القراءة من الرسم بعد الحل',fig(src.figure)):''),'final'))}</div>`;
 }
 function workshop(set,keys){
  const candidate=progress.active[set], active=keys.includes(candidate)?candidate:keys[0];
- return `<div class="hx-calc" data-workshop="${set}"><div class="hx-tabs" role="group" aria-label="اختار المسألة">${keys.map((k,i)=>`<button type="button" class="hx-tab" data-pick="${k}" aria-pressed="${activePanel(active,k)}">${numAr(i+1)}. ${works[k].title}</button>`).join('')}</div><p class="hx-micro">اختيار مسألة من جديد بيفضّي الخانات بس. عدد المسائل الأتمّيتها بيفضل محفوظ.</p>${keys.map(k=>activePanel(active,k)?workshopCase(k):workshopCase(k).replace('<div data-problem=','<div hidden data-problem=')).join('')}</div>`;
+ return `<div class="hx-calc" data-workshop="${set}"><div class="hx-tabs" role="group" aria-label="اختار المسألة">${keys.map((k,i)=>`<button type="button" class="hx-tab" data-pick="${k}" aria-pressed="${activePanel(active,k)}">${numAr(i+1)}. ${works[k].title}</button>`).join('')}</div><p class="hx-micro">اضغط اسم المسألة لو داير تفضّي الخانات وتبدأ من جديد. إكمال سابق بيفضل محفوظ.</p>${keys.map(k=>activePanel(active,k)?workshopCase(k):workshopCase(k).replace('<div data-problem=','<div hidden data-problem=')).join('')}</div>`;
 }
 function recallCase(x){
  const c=x.steps[0][3];
@@ -156,6 +159,8 @@ function resetPanel(panel){
  syncSteps(panel);
 }
 app.addEventListener('click',e=>{
+ const jump=e.target.closest('[data-open-example]');
+ if(jump){const dest=document.querySelector(jump.hash);if(dest)dest.open=true;return;}
  const option=e.target.closest('[data-option]');
  if(option){
   const box=option.closest('[data-check]'),id=box.dataset.check, [_,correct,options]=checks[id], selected=+option.dataset.option,ok=selected===correct;
@@ -186,14 +191,35 @@ app.addEventListener('toggle',e=>{
  if(group){const all=group.querySelector('[data-all]'),open=[...group.querySelectorAll(':scope > [data-reveal]')].every(x=>x.open);all.setAttribute('aria-expanded',String(open));all.textContent=open?'طيّ كل الخطوات':'إظهار كل الخطوات';}
 },true);
 function numericValue(input){
- let str=input.trim().replace(/[٠-٩۰-۹]/g,c=>String(c.charCodeAt(0)&15)).replace(/[٫,]/g,'.');
- // U+066C is an integer-group separator, not a decimal separator.
- if(str.includes('٬')){
-  if(!/^[+-]?\d{1,3}(?:٬\d{3})+(?:\.\d*)?$/.test(str))return NaN;
+ let str=input.trim().replace(/[٠-٩۰-۹]/g,c=>String(c.charCodeAt(0)&15)).replace(/٫/g,'.');
+ if(/^[+-]?[1-9]\d{0,2}(?:,\d{3})+(?:\.\d+)?$/.test(str))str=str.replace(/,/g,'');
+ else if(str.includes('٬')){
+  if(!/^[+-]?\d{1,3}(?:٬\d{3})+(?:\.\d+)?$/.test(str))return NaN;
   str=str.replace(/٬/g,'');
- }
+ }else if(/^[+-]?\d+,\d+$/.test(str))str=str.replace(',','.');
  return /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(str)?Number(str):NaN;
 }
+function syncProof(panel){
+ syncSteps(panel);
+ const final=panel.querySelector('[data-form="final"]'), proof=final.querySelector('.hx-solution');
+ const done=[...panel.querySelectorAll('.hx-workstep')].every(row=>row.dataset.verified==='yes');
+ proof.hidden=!done;
+ if(final.closest('.hx-workstep').dataset.verified==='yes'){
+  feedback(final,true,done?'اتراجعت الخطوات الأربع. هسي قارن حسابك بالحل.':'الناتج صحيح. راجع الخطوات الناقصة عشان يظهر الحل ويتحسب إكمال الورشة.');
+ }
+ if(done&&!progress.problems[panel.dataset.problem]){
+  progress.problems[panel.dataset.problem]=true;save();counters();
+ }
+}
+function invalidate(e){
+ const f=e.target.closest('form[data-form]'),row=f?.closest('.hx-workstep');
+ if(!row||row.dataset.verified!=='yes')return;
+ delete row.dataset.verified;
+ const msg=f.querySelector('[role=status]');msg.className='hx-feedback';msg.replaceChildren();
+ syncProof(row.closest('[data-problem]'));
+}
+app.addEventListener('input',invalidate);
+app.addEventListener('change',invalidate);
 app.addEventListener('submit',e=>{
  const f=e.target, kind=f.dataset.form;if(!kind)return;
  e.preventDefault();let ok,msg;
@@ -204,14 +230,15 @@ app.addEventListener('submit',e=>{
   const choice=f.querySelector('select').value; ok=choice===f.dataset.key;
   msg=ok?'دي العلاقة المناسبة للمطلوب هنا.':choice?'راجع النظام والمطلوب الأول: حساب داخل الجدار؟ موازنة، ولا أداء مبادل كامل؟':'اختار العلاقة أول.';
  }else{
-  const n=numericValue(f.querySelector('input').value);ok=Number.isFinite(n)&&Math.abs(n-Number(f.dataset.value))<=Number(f.dataset.tolerance);
-  msg=ok?kind==='final'?'هسي قارن حسابك بالحل وشوف معنى الناتج.':'رقمك داخل المدى المقبول.':Number.isNaN(n)?'اكتب رقم بس، الوحدة مكتوبة فوق الخانة.':f.dataset.retry;
+  const n=numericValue(f.querySelector('input').value);ok=Number.isFinite(n)&&(f.dataset.min!==undefined?n>=Number(f.dataset.min)&&n<=Number(f.dataset.max):Math.abs(n-Number(f.dataset.value))<=Number(f.dataset.tolerance)+1e-9);
+  msg=ok?kind==='final'?'هسي قارن حسابك بالحل وشوف معنى الناتج.':'رقمك داخل المدى المقبول.':Number.isNaN(n)?'اكتب رقم بس، من غير الوحدة. للفواصل اكتب 1830 أو 1,830، والكسور بنقطة أو بالفاصلة العشرية العربية.':f.dataset.retry;
  }
  feedback(f,ok,msg);
  const row=f.closest('.hx-workstep'),panel=f.closest('[data-problem]'),proof=f.querySelector('.hx-solution');
- if(ok&&proof)proof.hidden=false;
- if(row&&ok){row.dataset.verified='yes';syncSteps(panel);}
- if(kind==='final'&&ok&&!progress.problems[panel.dataset.problem]){progress.problems[panel.dataset.problem]=true;save();counters();}
+ if(row){
+  if(ok)row.dataset.verified='yes';else delete row.dataset.verified;
+  syncProof(panel);
+ }else if(proof)proof.hidden=!ok;
 });
 const menu=document.querySelector('.hx-menu'),theme=document.getElementById('hx-theme'),root=document.documentElement;
 const media=window.matchMedia('(prefers-color-scheme: dark)');
