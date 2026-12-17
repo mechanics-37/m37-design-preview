@@ -696,3 +696,16 @@ html,body{overflow-x:hidden}
   [data-subject="matlab"] .exam-sec .exam-bar{padding:8px 10px;gap:8px}
   [data-subject="matlab"] .exam-sec #exam-submit{min-height:40px}
 }
+
+/* Keep MATLAB code readable inside RTL prompts and mixed-language headings. */
+[data-subject="matlab"] .q-question code,
+[data-subject="matlab"] .q-opt code,
+[data-subject="matlab"] .exam-q code,
+[data-subject="matlab"] .q-review code{white-space:normal;overflow-wrap:anywhere;word-break:normal;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+[data-subject="matlab"] .q-question code.code-long,
+[data-subject="matlab"] .q-opt code.code-long,
+[data-subject="matlab"] .exam-q code.code-long{display:inline-block;max-width:100%;box-sizing:border-box;text-align:left;vertical-align:baseline}
+[data-subject="matlab"] .exam-q fieldset{min-width:0;min-inline-size:0}
+[data-subject="matlab"] .lesson-heading-gloss{display:block;direction:ltr;unicode-bidi:isolate;text-align:right;line-height:1.45;font-size:.9em;color:var(--muted)}
+[data-subject="matlab"] :is(#q-body,#exam-body) .code{padding-top:38px;overflow-wrap:anywhere}
+[data-subject="matlab"] :is(#q-body,#exam-body) .copy-btn{left:auto;right:8px;min-height:27px}

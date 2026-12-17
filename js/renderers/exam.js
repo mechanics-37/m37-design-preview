@@ -221,8 +221,21 @@ function blueprintOrder(bank, bp){
 }
 
 function matlabExamRevision(m){ return m.examRevision || (m.blueprint ? m.blueprint.revision : null); }
+function moduleExamOrder(m){
+  if (m.blueprint?.forms?.length) return shuffle(shuffle(m.blueprint.forms)[0]);
+  if (m.blueprint) return blueprintOrder(m.questions, m.blueprint);
+  var order = shuffle(m.questions.map(function(_, i){ return i; }));
+  var quota = m.examTopicQuota;
+  if (!quota) return order.slice(0, 50);
+  var topic = [], other = [];
+  order.forEach(function(i){ (m.questions[i].examTopic === quota.topic ? topic : other).push(i); });
+  var low = Math.max(quota.min, 50 - other.length), high = Math.min(quota.max, topic.length);
+  if (high < low) return null;
+  var take = low + Math.floor(Math.random() * (high - low + 1));
+  return shuffle(topic.slice(0, take).concat(other.slice(0, 50 - take)));
+}
 function newAttempt(m){
-  var order = m.blueprint?.forms?.length ? shuffle(shuffle(m.blueprint.forms)[0]) : m.blueprint ? blueprintOrder(m.questions,m.blueprint) : shuffle(m.questions.map(function(_, i){ return i; })).slice(0, 50);
+  var order = moduleExamOrder(m);
   if (!order) return null;
   var optOrder = {};
   order.forEach(function(qi){ optOrder[qi] = shuffle(m.questions[qi].options.map(function(_, j){ return j; })); });
