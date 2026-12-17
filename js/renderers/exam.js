@@ -67,13 +67,13 @@ function runQuestionList(origQs, onFinish, ctx){
   var qs = origQs;
   var i = 0, score = 0, answered = false, wrong = [], picks = [];
   var body = document.getElementById('q-body'), prog = document.getElementById('q-progress'), bar = document.getElementById('q-bar');
-  function render(){
+  function render(focusQuestion){
     answered = false;
     var q = qs[i];
     prog.textContent = 'Question ' + (i+1) + ' of ' + qs.length;
     bar.style.width = (i / qs.length * 100) + '%';
     var order = shuffle(q.options.map(function(_, j){ return j; }));
-    var h = '<div class="cat-tag">' + esc(CATS[q.cat] || q.cat) + '</div><div class="q-question">' + fmtInline(q.q) + '</div>';
+    var h = '<div class="cat-tag">' + esc(CATS[q.cat] || q.cat) + '</div><div class="q-question"' + (ctx.fullReview ? ' tabindex="-1"' : '') + '>' + fmtInline(q.q) + '</div>';
     if (q.diagram) h += q.diagram;
     if (q.code) h += '<div class="code">' + esc(q.code) + '</div>';
     h += '<div id="opts">' + order.map(function(orig){
@@ -85,6 +85,12 @@ function runQuestionList(origQs, onFinish, ctx){
     body.querySelectorAll('.q-opt').forEach(function(b){
       b.addEventListener('click', function(){ pick(parseInt(b.getAttribute('data-orig'), 10)); });
     });
+    if (focusQuestion && ctx.fullReview){
+      var heading = body.querySelector('.q-question'), header = document.getElementById('site-head');
+      heading.style.scrollMarginTop = ((header ? header.offsetHeight : 0) + 12) + 'px';
+      heading.focus({preventScroll:true});
+      heading.scrollIntoView({block:'start',behavior:'instant'});
+    }
   }
   function pick(origIdx){
     if (answered) return; answered = true;
@@ -102,7 +108,7 @@ function runQuestionList(origQs, onFinish, ctx){
     var nb = document.createElement('button');
     nb.className = 'btn'; nb.style.marginTop = '10px';
     nb.textContent = (i + 1 < qs.length) ? 'Next question' : 'Finish';
-    nb.addEventListener('click', function(){ if (i + 1 < qs.length){ i++; render(); } else finish(); });
+    nb.addEventListener('click', function(){ if (i + 1 < qs.length){ i++; render(true); } else finish(); });
     foot.appendChild(nb);
   }
   function finish(){
@@ -130,7 +136,7 @@ function runQuestionList(origQs, onFinish, ctx){
       document.getElementById('jump-to-set-review').addEventListener('click', function(){ var review = document.getElementById('set-review'); review.scrollIntoView({block:'start'}); review.focus({preventScroll:true}); });
     }
     var rb = document.getElementById('redo-wrong');
-    if (rb) rb.addEventListener('click', function(){ qs = wrong.slice(); wrong = []; picks = []; i = 0; score = 0; render(); });
+    if (rb) rb.addEventListener('click', function(){ qs = wrong.slice(); wrong = []; picks = []; i = 0; score = 0; render(true); });
   }
   render();
 }
