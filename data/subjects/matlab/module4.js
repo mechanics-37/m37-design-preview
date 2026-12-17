@@ -610,8 +610,8 @@ var HUB_MODULE_4 = {
     "answer": 3,
     "ar": "الجذر التربيعي لـ 2 = 1.4142."
   },
-  {"cat": "output", "q": "What is the output of `volume_sphere(3)`?", "options": ["`ans = 37.6991`", "`ans = 36`", "`ans = 84.8230`", "`ans = 113.0973`"], "answer": 3, "ar": "(4/3) × π × 27 = 36π = 113.0973.", "code": "function v = volume_sphere(r)\n  v = (4/3)*pi*r^3;\nend"},
-  {"cat": "output", "q": "What is the output of `volume_sphere(1)`?", "options": ["`ans = 1.3333`", "`ans = 3.1416`", "`ans = 12.5664`", "`ans = 4.1888`"], "answer": 3, "ar": "(4/3) × π × 1 = 4.1888.", "code": "function v = volume_sphere(r)\n  v = (4/3)*pi*r^3;\nend"},
+  {"cat": "output", "q": "What is the output of `volume_sphere(3)`?", "options": ["`ans = 37.6991`", "`ans = 36`", "`ans = 84.8230`", "`ans = 113.0973`"], "answer": 3, "ar": "(4/3) × π × 27 = 36π = 113.0973.", "code": "function v = ...\n  volume_sphere(r)\n  v = (4/3)*pi*r^3;\nend"},
+  {"cat": "output", "q": "What is the output of `volume_sphere(1)`?", "options": ["`ans = 1.3333`", "`ans = 3.1416`", "`ans = 12.5664`", "`ans = 4.1888`"], "answer": 3, "ar": "(4/3) × π × 1 = 4.1888.", "code": "function v = ...\n  volume_sphere(r)\n  v = (4/3)*pi*r^3;\nend"},
   {
     "cat": "debug",
     "q": "What is the output of the following code? `volume_sphere([1 2 3])` where the function uses `radius^3`",
@@ -704,8 +704,8 @@ var HUB_MODULE_4 = {
     "answer": 1,
     "ar": "x = x0 + v0 t + (1/2) a t²."
   },
-  {"cat": "output", "q": "What is the output of `displacement(0, 10, 2, 3)`?", "options": ["`ans = 48`", "`ans = 39`", "`ans = 30`", "`ans = 36`"], "answer": 1, "ar": "0 + 10×3 + 0.5×2×9 = 39.", "code": "function x = displacement(xo,vo,a,t)\n  x = xo + vo.*t + 0.5*a.*t.^2;\nend"},
-  {"cat": "output", "q": "What is the output of `displacement(5, 0, 10, 2)`?", "options": ["`ans = 45`", "`ans = 20`", "`ans = 5`", "`ans = 25`"], "answer": 3, "ar": "5 + 0 + 0.5×10×4 = 25.", "code": "function x = displacement(xo,vo,a,t)\n  x = xo + vo.*t + 0.5*a.*t.^2;\nend"},
+  {"cat": "output", "q": "What is the output of `displacement(0, 10, 2, 3)`?", "options": ["`ans = 48`", "`ans = 39`", "`ans = 30`", "`ans = 36`"], "answer": 1, "ar": "0 + 10×3 + 0.5×2×9 = 39.", "code": "function x = ...\n  displacement(xo,vo,a,t)\n  x = xo + vo.*t + 0.5*a.*t.^2;\nend"},
+  {"cat": "output", "q": "What is the output of `displacement(5, 0, 10, 2)`?", "options": ["`ans = 45`", "`ans = 20`", "`ans = 5`", "`ans = 25`"], "answer": 3, "ar": "5 + 0 + 0.5×10×4 = 25.", "code": "function x = ...\n  displacement(xo,vo,a,t)\n  x = xo + vo.*t + 0.5*a.*t.^2;\nend"},
   {
     "cat": "syntax",
     "q": "Which line is the first line of `acceleration_calculation` (inputs v2, v1, t2, t1, m; outputs a, F)?",
@@ -754,9 +754,9 @@ var HUB_MODULE_4 = {
     "answer": 2,
     "ar": "المخرجات بتتستقبل بين أقواس مربعة، بعدد المخرجات وبنفس الترتيب."
   },
-  {"cat": "output", "q": "What are `a` and `F` after `[a, F] = acceleration_calculation(7, 4, 10, 0, 2)`?", "options": ["`a = 0.3000, F = 0.3000`", "`a = 0.3000, F = 0.6000`", "`a = 0.6000, F = 0.3000`", "`a = 3.0000, F = 6.0000`"], "answer": 1, "ar": "a = (7−4)/(10−0) = 0.3 و F = 2×0.3 = 0.6.", "code": "function [a,F] = acceleration_calculation(v2,v1,t2,t1,m)\n  a = (v2-v1)./(t2-t1);\n  F = m.*a;\nend"},
-  {"cat": "output", "q": "What are `a` and `F` after `[a, F] = acceleration_calculation(10, 0, 5, 0, 3)`?", "options": ["`a = 2, F = 6`", "`a = 2, F = 10`", "`a = 0.5000, F = 1.5000`", "`a = 6, F = 2`"], "answer": 0, "ar": "a = 10/5 = 2 و F = 3×2 = 6.", "code": "function [a,F] = acceleration_calculation(v2,v1,t2,t1,m)\n  a = (v2-v1)./(t2-t1);\n  F = m.*a;\nend"},
-  {"cat": "output", "q": "What is displayed by `acceleration_calculation(7, 4, 10, 0, 2)` when no output variable is assigned?", "options": ["Error", "`ans = 0.3000`", "`ans = [0.3000 0.6000]`", "`ans = 0.6000`"], "answer": 1, "ar": "من غير إسناد بتتخزّن أول مخرج بس في ans، وهو a = 0.3000.", "code": "function [a,F] = acceleration_calculation(v2,v1,t2,t1,m)\n  a = (v2-v1)./(t2-t1);\n  F = m.*a;\nend"},
+  {"cat": "output", "q": "What are `a` and `F` after `[a, F] = accel(7, 4, 10, 0, 2)`?", "options": ["`a = 0.3000, F = 0.3000`", "`a = 0.3000, F = 0.6000`", "`a = 0.6000, F = 0.3000`", "`a = 3.0000, F = 6.0000`"], "answer": 1, "ar": "a = (7−4)/(10−0) = 0.3 و F = 2×0.3 = 0.6.", "code": "function [a,F] = ...\n  accel(v2,v1,t2,t1,m)\n  a = (v2-v1)./(t2-t1);\n  F = m.*a;\nend"},
+  {"cat": "output", "q": "What are `a` and `F` after `[a, F] = accel(10, 0, 5, 0, 3)`?", "options": ["`a = 2, F = 6`", "`a = 2, F = 10`", "`a = 0.5000, F = 1.5000`", "`a = 6, F = 2`"], "answer": 0, "ar": "a = 10/5 = 2 و F = 3×2 = 6.", "code": "function [a,F] = ...\n  accel(v2,v1,t2,t1,m)\n  a = (v2-v1)./(t2-t1);\n  F = m.*a;\nend"},
+  {"cat": "output", "q": "What is displayed by `accel(7, 4, 10, 0, 2)` when no output variable is assigned?", "options": ["Error", "`ans = 0.3000`", "`ans = [0.3000 0.6000]`", "`ans = 0.6000`"], "answer": 1, "ar": "من غير إسناد بتتخزّن أول مخرج بس في ans، وهو a = 0.3000.", "code": "function [a,F] = ...\n  accel(v2,v1,t2,t1,m)\n  a = (v2-v1)./(t2-t1);\n  F = m.*a;\nend"},
   {
     "cat": "debug",
     "q": "What is the output of the following code? `x = acceleration_calculation(7, 4, 10)`",
