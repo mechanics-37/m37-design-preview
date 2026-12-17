@@ -343,7 +343,7 @@ window.M37_SUBJECT_HEAT_MASS_TRANSFER = (function(){
     var valid=/^[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)$/.test(str);
     var ok=valid && Math.abs(Number(str)-Number(f.dataset.value))<=Number(f.dataset.tol);
     var msg=f.querySelector('[role=status]');
-    msg.textContent=ok?'صحيح. جرّب الخطوة التالية.':(valid?f.dataset.retry:'أدخل رقماً فقط. الوحدة مبيّنة بجانب الحقل.');
+    msg.textContent=ok?'صحيح. جرّب الخطوة التالية.':(valid?f.dataset.retry:'اكتب رقم بس. الوحدة مكتوبة جنب الخانة.');
     msg.dataset.result=ok?'correct':'retry';
     socraticUnlock(f.parentElement,ok);
   });
@@ -531,7 +531,7 @@ window.M37_SUBJECT_HEAT_MASS_TRANSFER = (function(){
         if(n===g.steps.length) return '';
         var row=g.steps[n], eq=row[2]?'<div class="hmt2-story-equation" dir="ltr" lang="en">'+row[2].split(' | ').map(function(eqLine){return '<div>'+(math[eqLine] || esc(eqLine))+'</div>';}).join('')+'</div>':'';
         var next=step(n+1);
-        if(row[3] && next) next='<p class="hmt2-story-lock">الخطوة التالية مقفلة. تحقّق من إجابتك أولاً.</p><div class="hmt2-story-unlock" hidden>'+next+'</div>';
+        if(row[3] && next) next='<p class="hmt2-story-lock">الخطوة البعدها مقفولة. اتأكّد من إجابتك أول.</p><div class="hmt2-story-unlock" hidden>'+next+'</div>';
         return checkpoint(row[0],'<p>'+format(row[1])+'</p>'+eq+(row[3]?numerical(row[3]):'')+next,false,true);
       }
       var data=g.given?'<ul class="hmt2-story-given">'+g.given.map(function(line){return '<li>'+format(line)+'</li>';}).join('')+'</ul>':'';
@@ -539,13 +539,13 @@ window.M37_SUBJECT_HEAT_MASS_TRANSFER = (function(){
     }
     var content=s.concepts.map(function(block){return '<section class="hmt2-story-idea"><h4>'+block.title+'</h4>'+block.paras.map(function(p){return '<p>'+format(p)+'</p>';}).join('')+(block.figure?[].concat(block.figure).map(fig).join(''):'')+guided(block.mini)+'</section>';}).join('');
     var take='<div class="hmt2-story-takeaway">'+guided(s.takeaway)+'</div>';
-    var practice='<fieldset class="hmt2-story-practice"><legend>طبّق في مسألة جديدة</legend><p>'+format(s.practice.q)+'</p>'+guided(s.practice.guided)+'<div>'+s.practice.options.map(function(pair,n){return '<button class="hmt2-story-choice" type="button" aria-pressed="false" data-choice="'+n+'">'+format(pair[0])+'</button>';}).join('')+'</div><p class="hmt2-story-feedback" aria-live="polite"></p></fieldset>';
-    var reading=fig('storypredict')+'<div class="hmt2-story-diagram-check"><p>أي فتحتين تقعان عند الطرف الأيمن، بحيث تقارن درجتي المائعين في المكان نفسه؟</p><div>'+[['B وC','هاتان فتحتا الخروج، لكنهما عند طرفين مختلفين. انظر إلى الخط المنقّط.'],['A وC','هاتان الفتحتان عند الطرف الأيسر. ابحث عن الطرف الذي يشير إليه الخط المنقّط.'],['B وD','صحيح. جرّب الآن تتبّع المسارين والتحقق من وظيفة كل فتحة.']].map(function(pair,n){return '<button class="hmt2-story-choice hmt2-story-diagram-choice" aria-pressed="false" data-diagram-choice="'+n+'" data-diagram-feedback="'+esc(pair[1])+'" type="button">'+format(pair[0])+'</button>';}).join('')+'</div><p role="status" class="hmt2-story-feedback"></p><p class="hmt2-story-lock">اختر الزوج الصحيح لفتح خطوات قراءة الرسم.</p><div class="hmt2-story-unlock" hidden>'+guided(s.read)+'</div></div>';
+    var practice='<fieldset class="hmt2-story-practice"><legend>جرّبها في مسألة جديدة</legend><p>'+format(s.practice.q)+'</p>'+guided(s.practice.guided)+'<div>'+s.practice.options.map(function(pair,n){return '<button class="hmt2-story-choice" type="button" aria-pressed="false" data-choice="'+n+'">'+format(pair[0])+'</button>';}).join('')+'</div><p class="hmt2-story-feedback" aria-live="polite"></p></fieldset>';
+    var reading=fig('storypredict')+'<div class="hmt2-story-diagram-check"><p>ياتو فتحتين في الطرف اليمين عشان تقارن درجتي المائعين في نفس المكان؟</p><div>'+[['B وC','دي فتحتي الخروج، لكن كل واحدة في طرف. شوف الخط المنقّط.'],['A وC','الفتحتين ديل في الطرف الشمال. شوف الطرف العندو الخط المنقّط.'],['B وD','صحيح. هسي امشِ مع المسارين وشوف وظيفة كل فتحة.']].map(function(pair,n){return '<button class="hmt2-story-choice hmt2-story-diagram-choice" aria-pressed="false" data-diagram-choice="'+n+'" data-diagram-feedback="'+esc(pair[1])+'" type="button">'+format(pair[0])+'</button>';}).join('')+'</div><p role="status" class="hmt2-story-feedback"></p><p class="hmt2-story-lock">اختار الفتحتين الصح عشان تفتح خطوات قراءة الرسم.</p><div class="hmt2-story-unlock" hidden>'+guided(s.read)+'</div></div>';
     var wallReview=fig('storywall').replace(/l2-storywall-(title|desc)/g,'l2-storywall-review-$1');
     var done=isDone(loadP(),m,i,'read')?'<p class="note done-note">تمت القراءة ✓</p>':doneBtn(m,i,'read','علّم الدرس كمقروء');
-    return '<div class="hmt2-teaching hmt2-story hmt2-socratic" dir="rtl" lang="ar">'+(s.note?'<p class="hmt2-story-note">'+format(s.note)+'</p>':'')+'<div class="hmt2-story-intro"><h4>من أين تمر الحرارة؟</h4><p>'+format(s.intro)+'</p></div>'+content+take+practice+
-      '<h4 class="hmt2-story-review-head">راجع طريقتك في الحل</h4>'+drawer('القوانين وشروط استخدامها','<p>ابدأ باختيار حدود النظام قبل كتابة أي علاقة.</p>'+wallReview+guide(s.rules,false))+
-      drawer('جرّب قراءة الرسم',reading)+drawer('قبل أن تبدأ الحل',guide(s.before,true))+
+    return '<div class="hmt2-teaching hmt2-story hmt2-socratic" dir="rtl" lang="ar">'+(s.note?'<p class="hmt2-story-note">'+format(s.note)+'</p>':'')+'<div class="hmt2-story-intro"><h4>الحرارة بتعدّي من وين؟</h4><p>'+format(s.intro)+'</p></div>'+content+take+practice+
+      '<h4 class="hmt2-story-review-head">راجع طريقتك في الحل</h4>'+drawer('القوانين وشروط استخدامها','<p>حدّد حدود النظام أول، قبل ما تكتب أي علاقة.</p>'+wallReview+guide(s.rules,false))+
+      drawer('جرّب قراءة الرسم',reading)+drawer('قبل ما تبدأ الحل',guide(s.before,true))+
       drawer('استرجاع وتطبيق · مسألتان',s.recall.map(guided).join(''))+done+'</div>';
   }
   function moduleView(m){
