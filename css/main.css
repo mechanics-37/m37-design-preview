@@ -672,3 +672,27 @@ html,body{overflow-x:hidden}
 .m37hub .hmt2-socratic .hmt2-story-feedback[data-result]{border-inline-start-color:var(--pilot-state)}
 .m37hub .hmt2-story-unlock>details>summary{border-style:solid}
 .m37hub .hmt2-diagram-hint{font-size:.89rem;color:var(--muted);margin:0 0 9px}
+
+/* MATLAB syllabus review: Arabic controls and narrow-screen lesson details. */
+[data-subject="matlab"] .back{text-align:right}
+[data-subject="matlab"] .matlab-exam-notice{margin-top:10px}
+[data-subject="matlab"] .matlab-table-hint{color:var(--muted);font-size:.82rem;margin:8px 0 0}
+[data-subject="matlab"] .cs-wrap:focus-visible{outline:2px solid var(--gold-bright);outline-offset:2px}
+[data-subject="matlab"] .lesson-body .lesson-gloss{white-space:nowrap}
+[data-subject="matlab"] .lesson-body .code{padding-top:38px;overflow-wrap:anywhere}
+[data-subject="matlab"] .lesson-body .copy-btn{left:auto;right:8px;min-height:27px}
+[data-subject="matlab"] .m3-taylor-figure{max-width:440px;margin:12px auto;background:#fbf7eb;color:#302a20;border-radius:8px;padding:6px}
+[data-subject="matlab"] .m3-taylor-figure svg{display:block;width:100%;height:auto}
+[data-subject="matlab"] .m3-taylor-figure figcaption{font-size:.85rem;padding:4px 6px 6px}
+[data-subject="matlab"] .q-banner,[data-subject="matlab"] .exam-q legend,[data-subject="matlab"] .q-opt{overflow-wrap:anywhere}
+[data-subject="matlab"] [dir="rtl"] .desc,[data-subject="matlab"] .module-note{text-align:right}
+[data-subject="matlab"] .q-opt,[data-subject="matlab"] .q-question,[data-subject="matlab"] .exam-q legend,[data-subject="matlab"] .exam-q label{unicode-bidi:plaintext;text-align:start}
+[data-subject="matlab"] .exam-flagged-label,[data-subject="matlab"] .exam-mark{display:inline-block;direction:rtl;unicode-bidi:isolate}
+@media(max-width:1020px){
+  .m37hub[data-subject="matlab"] .topnav{flex-wrap:wrap;overflow:visible}
+}
+@media(max-width:400px){
+  [data-subject="matlab"] .lesson-body .lesson-gloss{white-space:normal}
+  [data-subject="matlab"] .exam-sec .exam-bar{padding:8px 10px;gap:8px}
+  [data-subject="matlab"] .exam-sec #exam-submit{min-height:40px}
+}
