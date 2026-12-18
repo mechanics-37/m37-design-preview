@@ -612,9 +612,16 @@ window.M37_SUBJECT_HEAT_MASS_TRANSFER = (function(){
     // Preserve the deliberately isolated equation spans; isolate mixed-script prose around them.
     return t.split(/(<bdi\b[^>]*>[\s\S]*?<\/bdi>)/gi).map(function(s){ return /^<bdi\b/i.test(s) ? s : storyInline(s); }).join('');
   }
+  function mass3Block(t,f){
+    if(typeof t==='string') return '<p>'+mass3Copy(t)+'</p>';
+    if(t.figure) return f[t.figure] || '';
+    if(t.math) return '<div class="hm3-math" dir="ltr" lang="en"><bdi dir="ltr">'+esc(t.math)+'</bdi></div>';
+    if(t.tip) return '<p class="hm3-predict"><strong>وقفة قصيرة:</strong> '+mass3Copy(t.tip)+'</p>';
+    return '<details class="hm3-note"><summary>'+esc(t.note)+'</summary><div>'+t.body.map(function(b){return mass3Block(b,f);}).join('')+'</div></details>';
+  }
   function mass3Reading(m,i){
     var l=m.lessons[i], d=window.M37_HMT2_L3.readings[i], f=window.M37_HMT2_L3.figures;
-    var blocks=d.sections.map(function(b){return '<section class="hm3-reading-block"><h3>'+storyInline(b[0])+'</h3>'+b[1].map(function(t){return '<p>'+mass3Copy(t)+'</p>';}).join('')+(f[b[2]]||'')+'</section>';}).join('');
+    var blocks=d.sections.map(function(b){return '<section class="hm3-reading-block"><h3>'+storyInline(b[0])+'</h3>'+b[1].map(function(t){return mass3Block(t,f);}).join('')+(f[b[2]]||'')+'</section>';}).join('');
     return '<nav class="back hmt2-back" dir="rtl" lang="ar"><a href="'+moduleHref(m)+'">→ فهرس المحاضرة ٣</a></nav><section class="hm3-reading-title" dir="rtl" lang="ar"><h2 dir="ltr" lang="en">'+esc(l.en)+'</h2><p class="hmt2-title-ar">'+esc(l.ar)+'</p><p>'+mass3Copy(d.intro)+'</p></section><article class="hm3-reading" dir="rtl" lang="ar">'+blocks+
       '<section class="hm3-reading-block hm3-next hmt2-teaching"><h3>الخلاصة والخطوة الجاية</h3><p>'+mass3Copy(d.check)+'</p><p class="note">'+mass3Copy(d.source)+'</p>'+doneBtn(m,i,'read','علّم الدرس كمقروء')+
       '<div class="hm3-next-links"><a class="btn" href="'+moduleHref(m)+'/questions/'+(i+1)+'">الأسئلة المحلولة للدرس</a>'+(i+1<m.lessons.length?'<a class="btn ghost" href="'+lessonHref(m,i+1)+'">الدرس الجاي</a>':'<a class="btn ghost" href="'+moduleHref(m)+'">فهرس المحاضرة</a>')+'</div>'+mass3Links(m,i)+'</section></article>';
