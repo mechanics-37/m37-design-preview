@@ -143,7 +143,7 @@ var HOME_HTML =
       '<button class="btn ghost tr-small" onclick="document.getElementById(\'trImpFile\').click()">استيراد</button>' +
       '<input type="file" id="trImpFile" accept=".json" style="display:none" onchange="M37Trainer.importProgress(this)">' +
       '<button class="btn ghost tr-small" onclick="M37Trainer.resetProgress()">مسح التقدم</button>' +
-    '</div>' +
+    '</div><p id="trImportError" class="q-banner tr-hidden" role="alert" lang="ar"></p>' +
   '</section>' +
 '</div>' +
 '<div id="trStage" class="tr-hidden"></div>' +
@@ -199,13 +199,15 @@ function backBtn(){ return '<button class="btn ghost" onclick="M37Trainer.render
 function stage(html){
   document.getElementById("trHome").classList.add("tr-hidden");
   var s=document.getElementById("trStage");
-  s.classList.remove("tr-hidden"); s.innerHTML=html;
+  s.classList.remove("tr-hidden", "tr-card-transition"); s.innerHTML=html;
   window.scrollTo(0,0);
 }
 
 /* ---------- البطاقات ---------- */
-var cardDeck=[], cardIx=0, flipped=false;
-function startCards(){ cardDeck = weightedPick(pool(), pool().length); cardIx=0; showCard(); }
+var cardDeck=[], cardIx=0, flipped=false, cardReadyAt=0;
+var CARD_TAP_MS = 400;
+function cardLocked(){ return performance.now() < cardReadyAt; }
+function startCards(){ cardDeck = weightedPick(pool(), pool().length); cardIx=0; cardReadyAt=0; showCard(); }
 function kindTag(c){
   var st = statusOf(c);
   var extra = st==="due" ? ' <span class="cat-tag tr-tag-due">مستحق مراجعة</span>' : (st==="mastered"?' <span class="cat-tag">متقن</span>':'');
@@ -226,9 +228,22 @@ function showCard(){
       '<button class="btn" onclick="M37Trainer.nextCard()">'+(cardIx<cardDeck.length-1?'التالي':'خلصت')+'</button>'+
       backBtn()+
     '</div>');
+  if(cardLocked()){
+    var controls = document.getElementById("trCardBtns");
+    var stageEl = document.getElementById("trStage");
+    var buttons = controls.querySelectorAll("button");
+    stageEl.classList.add("tr-card-transition");
+    buttons.forEach(function(b){ b.disabled=true; });
+    setTimeout(function(){
+      if(controls.isConnected){
+        stageEl.classList.remove("tr-card-transition");
+        buttons.forEach(function(b){ b.disabled=false; });
+      }
+    }, Math.ceil(cardReadyAt-performance.now()));
+  }
 }
 function flipCard(){
-  if(flipped) return; flipped=true;
+  if(flipped || cardLocked()) return; flipped=true;
   var c = cardDeck[cardIx];
   var f = document.getElementById("trFlip");
   f.classList.add("flipped");
@@ -243,13 +258,18 @@ function flipCard(){
     '<button class="btn ghost" onclick="M37Trainer.nextCard()">تخطي</button>';
 }
 function cardKnow(ok){
+  if(!flipped || cardLocked()) return;
   mark(cardDeck[cardIx].cmd, ok, false);
   nextCard();
 }
 function nextCard(){
+  if(cardLocked()) return;
+  cardReadyAt=performance.now()+CARD_TAP_MS;
   if(cardIx<cardDeck.length-1){ cardIx++; showCard(); } else renderHome();
 }
-function prevCard(){ if(cardIx>0){ cardIx--; showCard(); } }
+function prevCard(){
+  if(!cardLocked() && cardIx>0){ cardReadyAt=performance.now()+CARD_TAP_MS; cardIx--; showCard(); }
+}
 
 /* ---------- الاختبار السريع ---------- */
 var quiz=[], quizIx=0, quizScore=0;
@@ -378,7 +398,7 @@ function startWeak(){
     '<button class="btn" onclick="M37Trainer.startType(M37Trainer.weakList)">اكتبهم</button>'+
     '<button class="btn ghost" onclick="M37Trainer.startWeakCards()">بطاقاتهم</button>'+backBtn()+'</div></section>');
 }
-function startWeakCards(){ cardDeck=weightedPick(weakList,weakList.length); cardIx=0; showCard(); }
+function startWeakCards(){ cardDeck=weightedPick(weakList,weakList.length); cardIx=0; cardReadyAt=0; showCard(); }
 
 /* ---------- تصدير واستيراد ومسح ---------- */
 function exportProgress(){
@@ -388,15 +408,40 @@ function exportProgress(){
   a.download = "matlab-trainer-progress.json";
   a.click();
 }
+function validProgress(d){
+  if(!d || typeof d!=="object" || Array.isArray(d)) return false;
+  var ids = new Set(COMMANDS.map(function(c){return c.cmd;}));
+  var fields = ["tr", "tw", "mr", "mw", "ms"];
+  return Object.keys(d).every(function(id){
+    var row = d[id];
+    return ids.has(id) && row && typeof row==="object" && !Array.isArray(row) &&
+      Object.keys(row).length===fields.length && fields.every(function(k){
+        return Object.prototype.hasOwnProperty.call(row,k) && Number.isSafeInteger(row[k]) && row[k]>=0;
+      });
+  });
+}
+function importError(message){
+  var box = document.getElementById("trImportError");
+  if(!box) return;
+  box.textContent = message;
+  box.classList.toggle("tr-hidden", !message);
+}
+var importRun=0;
 function importProgress(inp){
   var f = inp.files && inp.files[0]; if(!f) return;
-  var r = new FileReader();
+  var run=++importRun, r = new FileReader();
+  importError("");
+  function reject(){
+    if(run===importRun) importError("الملف ده ما نسخة صالحة من تقدّم مدرب الأوامر. تقدّمك ما اتغيّر.");
+  }
   r.onload = function(){
-    try{
-      var d = JSON.parse(r.result);
-      if(d && typeof d==="object"){ store = d; save(); renderHome(); }
-    }catch(e){ alert("الملف ده ما صالح للاستيراد"); }
+    if(run!==importRun) return;
+    var d;
+    try{ d = JSON.parse(r.result); }catch(e){ reject(); return; }
+    if(!validProgress(d)){ reject(); return; }
+    store = d; save(); renderHome();
   };
+  r.onerror = reject;
   r.readAsText(f);
   inp.value="";
 }
