@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <meta name="description" content="صفحة ميكانيكا ٣٧ — SUST Mechanics: مواد السمستر في صفحة واحدة مرتبة حسب التخصص: عامة وقدرة وإنتاج — المادة المتاحة تُفتح مباشرة، والمواد القادمة معلَّمة بوضوح، بهوية الدفعة: الأسود والذهبي والفضي." />
-<link rel="manifest" href="/m37-design-preview/install-preview.webmanifest?v=20261218113600-home-install" />
+<link rel="manifest" href="/m37-design-preview/install-preview.webmanifest?v=20261218114100-home-install-compact" />
 <meta name="theme-color" content="#26241f" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="ميكانيكا ٣٧" />
@@ -48,10 +48,11 @@
     .m37hub .tr .tr-chip { padding:6px; min-height:44px; }
     .m37hub .tr .tr-chip[data-lec="0"] { grid-column:1/-1; }
   }
-  .m37home .home-install-hint { background:var(--surface); border:1px solid var(--line); border-inline-start:3px solid var(--gold-bright); border-radius:8px; padding:10px 14px; margin:0 0 22px; color:var(--ink); }
+  .m37home .home-install-hint { background:var(--surface); border:1px solid var(--line); border-inline-start:3px solid var(--gold-bright); border-radius:8px; padding:8px 12px; margin:0 0 16px; color:var(--ink); }
   .m37home .home-install-hint h2 { margin:0 0 4px; font-size:1rem; line-height:1.5; }
   .m37home .home-install-hint p { margin:0 0 4px; font-size:.87rem; line-height:1.65; }
-  .m37home .home-install-steps { color:var(--ink-2); }
+  .m37home .home-install-steps { color:var(--ink-2); border-top:1px solid var(--line); padding-top:8px; }
+  .m37home .home-install-toggle { text-decoration:underline; text-underline-offset:3px; }
   .m37home .home-install-actions { display:flex; flex-wrap:wrap; gap:6px; margin-top:2px; }
   .m37home .home-install-actions button { min-height:44px; min-width:44px; padding:0 10px; color:var(--gold); font-size:.85rem; font-weight:700; border:0; border-radius:6px; background:transparent; }
   .m37home .home-install-actions .home-install-native { background:var(--gold-bright); color:#221a04; }
@@ -66,7 +67,7 @@
     <div class="latin" dir="ltr">SUST | MECHANICS — BATCH 37</div>
   </div>
 </footer>
-<script>window.M37_VERSION="20261218113600-home-install";</script>
+<script>window.M37_VERSION="20261218114100-home-install-compact";</script>
 <script>
 /* Footer date comes from the deploy stamp (window.M37_VERSION), so it updates itself on every deploy. */
 (function(){
@@ -164,7 +165,7 @@ function trackPickHtml(){
     '</div></div>';
 }
 /* Optional home-screen help. No install dialog without a visitor click. */
-var homeInstallPrompt = null, homeInstallHidden = false, homeInstallBusy = false;
+var homeInstallPrompt = null, homeInstallHidden = false, homeInstallBusy = false, homeInstallStepsOpen = false;
 var HOME_INSTALL_KEY = 'm37:preview:install-hint:v1';
 function homeInstallPlatform(){
   var ua = navigator.userAgent || '';
@@ -184,13 +185,14 @@ function homeInstallHtml(){
   var apple = platform === 'ios';
   var nativeButton = !apple && homeInstallPrompt && !homeInstallBusy;
   var steps = apple
-    ? 'افتح الموقع في <bdi lang="en">Safari</bdi>، ومن «مشاركة» اختار «إضافة إلى الشاشة الرئيسية»، فعّل «فتح كتطبيق ويب» لو ظهر، بعدين اضغط «إضافة».'
-    : 'في <bdi lang="en">Chrome</bdi>، افتح قائمة ⋮ واختار «إضافة إلى الشاشة الرئيسية» أو «تثبيت التطبيق» واتّبع الخطوات.';
+    ? '<p>في <bdi lang="en">Safari</bdi> اضغط «مشاركة» (أيقونة المربّع والسهم الطالع). لو ما ظاهرة، افتح قائمة الصفحة واختار «مشاركة».</p><p>انزل في قائمة المشاركة لحد «إضافة إلى الشاشة الرئيسية». فعّل «فتح كتطبيق ويب» لو ظهر، وبعدها اضغط «إضافة».</p>'
+    : '<p>في <bdi lang="en">Chrome</bdi> اضغط قائمة الثلاث نقاط جنب شريط العنوان، ثم «التثبيت وإنشاء اختصار»، وبعدها «تثبيت».</p><p>في الإصدارات الأقدم، اختار «إضافة إلى الشاشة الرئيسية». لو ظهر «إنشاء اختصار»، اختارو واضغط «إضافة».</p>';
   return '<aside class="home-install-hint" aria-labelledby="home-install-title">' +
     '<h2 id="home-install-title">ثبّت موقع الدفعة في الشاشة الرئيسية</h2>' +
-    '<p>عشان تفتح الموقع من الأيقونة طوالي.</p><p class="home-install-steps">' + steps + '</p>' +
     '<div class="home-install-actions">' + (nativeButton ? '<button type="button" class="home-install-native" data-install-action="prompt">ثبّت الموقع</button>' : '') +
-    '<button type="button" data-install-action="dismiss" aria-label="إخفاء تنبيه التثبيت">إخفاء</button></div></aside>';
+    '<button type="button" class="home-install-toggle" data-install-action="steps" aria-controls="home-install-steps" aria-expanded="' + homeInstallStepsOpen + '">' + (apple ? 'خطوات الآيفون' : 'الطريقة اليدوية') + '</button>' +
+    '<button type="button" data-install-action="dismiss" aria-label="إخفاء تنبيه التثبيت">إخفاء</button></div>' +
+    '<div id="home-install-steps" class="home-install-steps"' + (homeInstallStepsOpen ? '' : ' hidden') + '>' + steps + '</div></aside>';
 }
 function homeInstallSlot(){ return '<div id="home-install-slot">' + homeInstallHtml() + '</div>'; }
 function refreshHomeInstall(){
@@ -251,7 +253,9 @@ function bindTrack(){
     var t0 = e.target;
     var install = t0 && t0.closest ? t0.closest('[data-install-action]') : null;
     if(install){
-      if(install.getAttribute('data-install-action')==='prompt') askHomeInstall();
+      var installAction = install.getAttribute('data-install-action');
+      if(installAction==='prompt') askHomeInstall();
+      else if(installAction==='steps'){ homeInstallStepsOpen = !homeInstallStepsOpen; refreshHomeInstall(); }
       else dismissHomeInstall();
       return;
     }
