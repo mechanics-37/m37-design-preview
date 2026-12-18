@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <meta name="description" content="صفحة ميكانيكا ٣٧ — SUST Mechanics: مواد السمستر في صفحة واحدة مرتبة حسب التخصص: عامة وقدرة وإنتاج — المادة المتاحة تُفتح مباشرة، والمواد القادمة معلَّمة بوضوح، بهوية الدفعة: الأسود والذهبي والفضي." />
-<link rel="manifest" href="/m37-design-preview/install-preview.webmanifest?v=20261218114100-home-install-compact" />
+<link rel="manifest" href="/m37-design-preview/install-preview.webmanifest?v=20261218114600-home-install-narrow" />
 <meta name="theme-color" content="#26241f" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="ميكانيكا ٣٧" />
@@ -56,6 +56,10 @@
   .m37home .home-install-actions { display:flex; flex-wrap:wrap; gap:6px; margin-top:2px; }
   .m37home .home-install-actions button { min-height:44px; min-width:44px; padding:0 10px; color:var(--gold); font-size:.85rem; font-weight:700; border:0; border-radius:6px; background:transparent; }
   .m37home .home-install-actions .home-install-native { background:var(--gold-bright); color:#221a04; }
+  @media (max-width:360px) {
+    .m37home .home-install-actions { gap:4px; }
+    .m37home .home-install-actions button { padding-inline:8px; }
+  }
 </style>
 </head>
 <body>
@@ -67,7 +71,7 @@
     <div class="latin" dir="ltr">SUST | MECHANICS — BATCH 37</div>
   </div>
 </footer>
-<script>window.M37_VERSION="20261218114100-home-install-compact";</script>
+<script>window.M37_VERSION="20261218114600-home-install-narrow";</script>
 <script>
 /* Footer date comes from the deploy stamp (window.M37_VERSION), so it updates itself on every deploy. */
 (function(){
@@ -190,7 +194,7 @@ function homeInstallHtml(){
   return '<aside class="home-install-hint" aria-labelledby="home-install-title">' +
     '<h2 id="home-install-title">ثبّت موقع الدفعة في الشاشة الرئيسية</h2>' +
     '<div class="home-install-actions">' + (nativeButton ? '<button type="button" class="home-install-native" data-install-action="prompt">ثبّت الموقع</button>' : '') +
-    '<button type="button" class="home-install-toggle" data-install-action="steps" aria-controls="home-install-steps" aria-expanded="' + homeInstallStepsOpen + '">' + (apple ? 'خطوات الآيفون' : 'الطريقة اليدوية') + '</button>' +
+    '<button type="button" class="home-install-toggle" data-install-action="steps" aria-controls="home-install-steps" aria-label="' + (apple ? 'خطوات الآيفون' : 'خطوات التثبيت اليدوي') + '" aria-expanded="' + homeInstallStepsOpen + '">' + (apple ? 'خطوات الآيفون' : 'الخطوات') + '</button>' +
     '<button type="button" data-install-action="dismiss" aria-label="إخفاء تنبيه التثبيت">إخفاء</button></div>' +
     '<div id="home-install-steps" class="home-install-steps"' + (homeInstallStepsOpen ? '' : ' hidden') + '>' + steps + '</div></aside>';
 }
