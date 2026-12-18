@@ -1,0 +1,40 @@
+{
+  "name": "صفحة ميكانيكا ٣٧ (معاينة)",
+  "short_name": "معاينة ميكانيكا ٣٧",
+  "description": "مواد السمستر كلها في مكان واحد: شرح، بنك أسئلة، وامتحانات تفاعلية.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/m37-design-preview/install-preview.html#/",
+  "scope": "/m37-design-preview/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f6f3ec",
+  "theme_color": "#26241f",
+  "icons": [
+    {
+      "src": "/mechanics-37/icon.svg?v=20261218051430-de0eea3",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/mechanics-37/icon-192.png?v=20261218051430-de0eea3",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/mechanics-37/icon-512.png?v=20261218051430-de0eea3",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/mechanics-37/icon-maskable-512.png?v=20261218051430-de0eea3",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "id": "/m37-design-preview/install-preview.html"
+}
