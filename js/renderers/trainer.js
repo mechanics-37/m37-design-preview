@@ -439,6 +439,10 @@ function importProgress(inp){
     var d;
     try{ d = JSON.parse(r.result); }catch(e){ reject(); return; }
     if(!validProgress(d)){ reject(); return; }
+    if(!Object.keys(d).length && Object.keys(store || {}).length){
+      importError("الملف ده ما فيه أي تقدّم. تقدّمك الحالي ما اتغيّر.");
+      return;
+    }
     store = d; save(); renderHome();
   };
   r.onerror = reject;
