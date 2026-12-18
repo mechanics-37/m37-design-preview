@@ -1,0 +1,1812 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="صفحة ميكانيكا ٣٧ — SUST Mechanics: مواد السمستر في صفحة واحدة مرتبة حسب التخصص: عامة وقدرة وإنتاج — المادة المتاحة تُفتح مباشرة، والمواد القادمة معلَّمة بوضوح، بهوية الدفعة: الأسود والذهبي والفضي." />
+<link rel="manifest" href="manifest.json?v=20261211051551-3d4fafa" />
+<meta name="theme-color" content="#26241f" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="ميكانيكا ٣٧" />
+<link rel="icon" type="image/png" sizes="16x16" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAABZklEQVR42qVSTUsCURS99703OjoxaFBkakqRJLQtqVbVJmjbpiDoh/QL+gG16R+0KqhN0aIkgwSpTe76oJWBmlbzZpz3XgvFrMlCurtzued+nYOxWAx6CQI9BvOmqKeJkF0IiCAk1OqqhZVCBAAwAoQQDwERhICgLpfnAgRRARAC3KGEwMW19VKXlHoI3BGLM9GVpbDFBYJ8tcT0RKNQtI/O3xj7OgERObfTqfHMwkb+2SUgjVD06XFvoO9mc6cmQRFEqQAAqGmarX8RYtk8f5XLZU8SyXjIsOdHj3f37UKRmwZp3006VkJuWeVyJRQOpydntdph/tY5OHsPm8QVHT9sTwAATdMYY5VqNTI0aPSntrZPdd33sw6I6Nh2IpFcXVtvNBxKaXxkbCpTuMxldT2o4FMI/GaNyHBUY0xIIYVwXbdUKmFTi25KP9zfKaWaRYioaT4A9RvB7/d3QqXUH17yVvzXrR+IIYUbmCxzCAAAAABJRU5ErkJggg==" />
+<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png?v=20261211051551-3d4fafa" />
+<link rel="shortcut icon" type="image/png" href="icon-32.png?v=20261211051551-3d4fafa" />
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=20261211051551-3d4fafa" />
+<link rel="icon" type="image/svg+xml" sizes="any" href="icon.svg?v=20261211051551-3d4fafa" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261211051551-3d4fafa" />
+<title>صفحة ميكانيكا ٣٧ — مواد السمستر | SUST Mechanics</title>
+<link rel="stylesheet" href="css/main.css?v=20261217180200-matlab-coverage" />
+
+<style>
+  .m37hub .m5-flow svg [fill^="var(--card"] { fill:var(--surface-2); }
+  .m37hub .m5-flow svg text { direction:ltr; unicode-bidi:isolate; }
+  .m37hub .m5-lesson-code, .m37hub .m5-practice .code { padding-top:30px; }
+  .m37hub .m5-module-actions { display:flex; flex-wrap:wrap; gap:8px; }
+  .m37hub .m5-module-actions .btn { margin:0; }
+  .m37hub #m5-lesson, .m37hub #set-review { scroll-margin-top:110px; }
+  .m37hub .m5-output { margin:6px 0 12px; padding:8px 12px; background:var(--surface-2); border:1px solid var(--line); border-radius:8px; white-space:pre-wrap; text-align:left; }
+  .m37hub .m5-practice .m5-flow figcaption { text-align:center; color:var(--muted); font-size:.86rem; }
+  .m37hub .m5-practice .q-result-actions { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; }
+  .m37hub .matlab-title-en, .m37hub .matlab-title-ar { display:block; text-align:right; white-space:normal; overflow-wrap:anywhere; }
+  .m37hub .matlab-title-ar { margin-top:.18em; color:var(--muted); font-size:.84em; font-weight:500; line-height:1.55; }
+  .m37hub .matlab-trainer-guide { padding:8px 14px; font-size:.9rem; line-height:1.55; }
+  .m37hub .matlab-trainer-guide summary { cursor:pointer; min-height:44px; line-height:44px; color:var(--gold); font-weight:700; }
+  .m37hub .matlab-trainer-guide p, .m37hub .matlab-trainer-guide ul { margin:0 0 8px; }
+  .m37hub .matlab-trainer-guide ul { padding-inline-start:19px; }
+  .m37hub .matlab-trainer-guide a { text-decoration:underline; }
+  .m37hub .tr .tr-snippet { max-width:100%; overflow-wrap:anywhere; text-align:left; }
+  .m37hub .tr button.tr-mode { color:inherit; text-align:start; font:inherit; min-width:0; }
+  .m37hub .tr .tr-type-prompt { display:block; margin:10px 0 6px; }
+  .m37hub .tr #trTypeActions button:disabled { opacity:.6; cursor:default; }
+  .m37hub .tr-chip:disabled { opacity:.68; cursor:default; }
+  .m37hub .matlab-locked-page .q-banner { margin:0; }
+  .m37hub .tr .tr-card-transition { user-select:none; -webkit-user-select:none; }
+  @media (max-width:460px) {
+    .m37hub .tr .tr-chips { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; }
+    .m37hub .tr .tr-chip { padding:6px; min-height:44px; }
+    .m37hub .tr .tr-chip[data-lec="0"] { grid-column:1/-1; }
+  }
+</style>
+</head>
+<body>
+<header id="site-head" class="topbar m37home"></header>
+<main class="wrap m37home" id="app"></main>
+<footer>
+  <div class="wrap foot">
+    <div>صفحة ميكانيكا ٣٧ — من الدفعة وللدفعة · <span id="last-updated">آخر تحديث</span></div>
+    <div class="latin" dir="ltr">SUST | MECHANICS — BATCH 37</div>
+  </div>
+</footer>
+<script>window.M37_VERSION="20261218070500-matlab-lecture-locks";</script>
+<script>
+/* Footer date comes from the deploy stamp (window.M37_VERSION), so it updates itself on every deploy. */
+(function(){
+  var m = (window.M37_VERSION || "").match(/^(\d{4})(\d{2})(\d{2})/);
+  if (!m) return;
+  var months = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+  var AR = "٠١٢٣٤٥٦٧٨٩";
+  function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return AR[+d]; }); }
+  var el = document.getElementById("last-updated");
+  if (el) el.textContent = "آخر تحديث: " + ar(+m[3]) + " " + months[+m[2]-1] + " " + ar(m[1]);
+})();
+</script>
+
+<script src="js/assets.js?v=20261211051551-3d4fafa"></script>
+<script src="js/state.js?v=20261211051551-3d4fafa"></script>
+<script src="data/registry.js?v=20261217112330-m6-confirm"></script>
+<script src="data/subjects/matlab/module1.js?v=20261217180200-matlab-coverage"></script>
+<script src="data/subjects/matlab/module2.js?v=20261217180900-matlab-coverage"></script>
+<script src="data/subjects/matlab/module3.js?v=20261217180200-matlab-coverage"></script>
+<script src="data/subjects/matlab/module4.js?v=20261217180900-matlab-coverage"></script>
+<script src="data/subjects/matlab/module5.js?v=20261217180200-matlab-coverage"></script>
+<script src="data/subjects/matlab/module6.js?v=20261217180200-matlab-coverage"></script>
+<script src="data/subjects/matlab/module7.js?v=20261217180900-matlab-coverage"></script>
+<script src="data/subjects/matlab/trainer-data.js?v=20261218070100-matlab-trainer-empty-backup"></script>
+<script data-preview-component="data/subjects/matlab.js">
+/* MATLAB subject (تطبيقات الحاسوب) — self-describing data module.
+   sections: dynamic tabs rendered by js/app.js; adding/removing a section here changes the nav without touching core code.
+   Content files: data/subjects/matlab/module1..4.js (HUB_MODULE_n globals, preserved verbatim). */
+window.M37_SUBJECT_MATLAB = {
+  id: "matlab",
+  title: "تطبيقات الحاسوب (ماتلاب)",
+  enTitle: "Computer Applications — MATLAB",
+  sections: [
+    { id: "dashboard",  title: "لوحة المقرر",       type: "dashboard" },
+    { id: "modules",    title: "الوحدات",  type: "modules" },
+    { id: "quiz",       title: "مركز الاختبارات",     type: "exam-center" },
+    { id: "cheatsheet", title: "ملخص الأوامر",     type: "cheatsheet" },
+    { id: "trainer",    title: "مدرب الأوامر",   type: "custom" },
+    { id: "block-names", title: "تدريب أسماء البلوكات · محاضرة ٧", type: "block-practice" }
+  ],
+  /* overall % of this subject's available content finished (lesson read + practice sets + exam),
+     the same metric as the hub dashboard tracker; the batch home reads this hook per open subject. */
+  progress: function(){
+    try{ return overallPct(prog()); }catch(e){ return null; }
+  }
+};
+/* Khartoum midnight = 22:00 UTC the preceding day for both 2026 releases. */
+var MATLAB_RELEASES = {
+  6: {at: Date.parse("2026-12-19T22:00:00Z"), note:"بتتفتح يوم الأحد ٢٠ ديسمبر ٢٠٢٦"},
+  7: {at: Date.parse("2026-12-26T22:00:00Z"), note:"بتتفتح يوم الأحد ٢٧ ديسمبر ٢٠٢٦"}
+};
+function matlabLectureLock(id){
+  var release = MATLAB_RELEASES[id];
+  return release && Date.now()<release.at ? release : null;
+}
+function matlabLockView(id, title, message){
+  return '<nav class="back"><a href="#/matlab">لوحة المقرر</a></nav>' +
+    '<section class="matlab-locked-page" dir="rtl" lang="ar"><h2>' + title + '</h2>' +
+    '<p class="q-banner"><strong>مقفولة حالياً.</strong> ' + (message || matlabLectureLock(id).note) + '.</p></section>';
+}
+var MODULES = [
+ {id:1, navLabel:"Lecture 1: MATLAB Fundamentals & Matrix Basics", navLabelAr:"الوحدة 1: أساسيات MATLAB والمصفوفات", examRevision:"coverage-v1-20261217", title:"MATLAB Fundamentals & Matrix Basics", lecture:"Lecture 1",
+  desc:"MATLAB environment, vectors, matrices, and the core difference between algebraic multiplication (*) and element-wise operations (.* ./ .^).",
+  ar:"بيئة ماتلاب، المتجهات والمصفوفات، والفرق الجوهري بين الضرب الجبري (*) والضرب العنصري (.* ./ .^).",
+  lesson:[], questions:[]},
+ {id:2, navLabel:"Lecture 2: Built-in Functions & Polynomial Mechanics", navLabelAr:"الوحدة 2: الدوال الجاهزة وكثيرات الحدود", examRevision:"coverage-v1-20261217", title:"Built-in Functions & Polynomial Mechanics", lecture:"Lecture 2",
+  desc:"Display formats (format), complex numbers, rounding functions (fix, floor), and polynomials (polyval, roots, conv, deconv).",
+  ar:"صيغ العرض (format)، الأعداد المركبة، دوال التقريب (fix, floor)، وكثيرات الحدود (polyval, roots, conv, deconv).",
+  lesson:[], questions:[]},
+ {id:3, examTopicQuota:{topic:"specialized-plots", min:10, max:12}, navLabel:"Lecture 3: Advanced Matrices, Linear Systems & 2D Plotting", navLabelAr:"الوحدة 3: المصفوفات والأنظمة الخطية والرسم ثنائي الأبعاد", examRevision:"coverage-v1-20261217", title:"Advanced Matrices, Linear Systems & 2D Plotting", lecture:"Lecture 3",
+  desc:"Matrix functions (tril, triu, flipud, fliplr, inv, find), solving linear systems (A\\B), and 2D plotting (plot, axis, labels, plotting functions).",
+  ar:"دوال المصفوفات (tril, triu, flipud, fliplr, inv, find)، حل أنظمة المعادلات الخطية (A\\B)، والرسم ثنائي الأبعاد (plot, axis, ودوال الرسم المتخصصة).",
+  lesson:[], questions:[]},
+ {id:4, navLabel:"Lecture 4: MATLAB Programming: M-Files & Custom Functions", navLabelAr:"الوحدة 4: البرمجة بملفات M والدوال", examRevision:"coverage-v1-20261217", title:"MATLAB Programming: M-Files & Custom Functions", lecture:"Lecture 4",
+  desc:"Creating and running M-files, comments, input and disp, user-defined functions with multiple inputs and outputs, and local variable scope.",
+  ar:"إنشاء وتشغيل ملفات M، التعليقات، input و disp، الدوال المعرّفة بواسطة المستخدم بمداخل ومخارج متعددة، ونطاق المتغيرات المحلية.",
+  lesson:[], questions:[]},
+ {id:5, navLabel:"Lecture 5: Program Control Flow & Algorithm Flowcharts", navLabelAr:"الوحدة 5: التحكم في سير البرنامج والمخططات الانسيابية", title:"Program Control Flow & Algorithm Flowcharts", lecture:"Lecture 5",
+  desc:"Conditional statements (if-else), loops (for, while), and flowchart design and analysis.",
+  ar:"الجمل الشرطية (if-else)، حلقات التكرار (for, while)، وتصميم وتحليل المخططات الانسيابية (Flowcharts).",
+  lesson:[], questions:[]},
+ {id:6, examRevision:"coverage-v1-20261217", navLabel:"Lecture 6: Symbolic Mathematics Toolbox & Algebraic Calculus", navLabelAr:"الوحدة 6: الرياضيات الرمزية والتفاضل والتكامل", title:"Symbolic Mathematics Toolbox & Algebraic Calculus", lecture:"Lecture 6",
+  desc:"Symbolic variables (syms), expansion and factoring (expand, factor, simplify), symbolic calculus (diff, int), and solving equations (solve).",
+  ar:"المتغيرات الرمزية (syms)، التبسيط والتفكيك (expand, factor, simplify)، التفاضل والتكامل الرمزي (diff, int)، وحل المعادلات رمزياً (solve).",
+  lesson:[], questions:[]},
+ {id:7, examRevision:"coverage-v1-20261217", navLabel:"Lecture 7: Simulink & Dynamic Systems Modeling", navLabelAr:"الوحدة 7: Simulink ونمذجة الأنظمة الديناميكية", title:"Simulink & Dynamic Systems Modeling", lecture:"Lecture 7 + practical files",
+  desc:"The Simulink environment, system blocks (Integrators, Gains, Scopes), and modeling differential equations of physical systems.",
+  ar:"بيئة Simulink، لبنات النظام (Integrators, Gains, Scopes)، ونمذجة المعادلات التفاضلية للأنظمة الفيزيائية.",
+  lesson:[], questions:[]}
+];
+
+var CHEATSHEET = [
+ {m:1, cmd:"*",        ex:"A * B",        ar:"الضرب الجبري: عدد أعمدة الأولى يساوي عدد صفوف التانية؛ ولو طرف قيمة قياسية بتضرب كل عنصر"},
+ {m:1, cmd:".* ./ .^", ex:"A .* B",       ar:"عمليات عنصرية: الأبعاد لازم تكون متوافقة، يعني في كل بُعد المقاسان متساويين أو واحد منهم 1"},
+ {m:1, cmd:"zeros / ones", ex:"zeros(2,3)",  ar:"توليد مصفوفة أصفار أو آحاد بالأبعاد المطلوبة"},
+ {m:1, cmd:"rand",     ex:"rand(2,3)",     ar:"توليد مصفوفة أرقام عشوائية بين 0 و 1"},
+ {m:1, cmd:"linspace", ex:"linspace(0,1,5)",ar:"متجه من نقاط متساوية المسافات بين قيمتين بعدد محدد"},
+ {m:1, cmd:":",        ex:"2:-0.5:-1",     ar:"معامل النقطتين: توليد متسلسلة بداية:خطوة:نهاية"},
+ {m:1, cmd:";",        ex:"[1 2; 3 4]",    ar:"الفاصلة المنقوطة تفصل الصفوف داخل المصفوفة (وتكتم الإخراج بعد الأمر)"},
+ {m:1, cmd:"'",        ex:"x'",            ar:"المنقول (Transpose): قلب الصفوف لأعمدة"},
+ {m:1, cmd:"A(k)",     ex:"A(3)",          ar:"الفهرسة الخطية: الوصول للعناصر بترتيبها عموداً عموداً"},
+ {m:1, cmd:"diary",    ex:"diary file.txt",ar:"حفظ سجل أوامر الجلسة كلها في ملف نصي"},
+ {m:1, cmd:"help",     ex:"help plot",     ar:"عرض توثيق دالة تعرف اسمها"},
+ {m:1, cmd:"lookfor",  ex:"lookfor inverse",ar:"البحث عن دوال بكلمة مفتاحية لما ما تعرف الاسم"},
+ {m:1, cmd:"clc",      ex:"clc",           ar:"تنضيف نافذة الأوامر (ما بيمسح المتغيرات ولا الشغل)"},
+ {m:1, cmd:"disp",     ex:"disp(x)",       ar:"عرض قيمة أو نص بدون اسم المتغير وبدون ans"},
+ {m:1, cmd:"Ctrl+C",   ex:"Ctrl + C",      ar:"إيقاف أمر شغال أو حلقة لا نهائية في نافذة الأوامر"},
+ {m:2, cmd:"format",   ex:"format short g",ar:"بتغير صيغة عرض الأرقام في نافذة الأوامر (ما بتغير القيمة المخزنة)"},
+ {m:2, cmd:"fix",      ex:"fix(3.7) → 3",  ar:"تقريب تجاه الصفر (بيقص الجزء العشري)"},
+ {m:2, cmd:"floor",    ex:"floor(3.7) → 3",ar:"تقريب لأقرب عدد صحيح أصغر أو يساوي"},
+ {m:2, cmd:"ceil / round", ex:"ceil(2.1) → 3", ar:"ceil تقرب لفوق دايماً، round لأقرب عدد صحيح"},
+ {m:2, cmd:"rem",      ex:"rem(25,4) → 1", ar:"باقي قسمة x على y"},
+ {m:2, cmd:"sign",     ex:"sign(-7) → -1", ar:"إشارة الرقم: 1 أو -1 أو 0"},
+ {m:2, cmd:"log / log10 / exp", ex:"log(10)", ar:"log لوغاريتم طبيعي، log10 أساس 10، exp الأس الطبيعي e^x"},
+ {m:2, cmd:"sin cos",  ex:"sin(pi/2) → 1",  ar:"الدوال المثلثية بتشتغل بالراديان افتراضياً"},
+ {m:2, cmd:"atan2",    ex:"atan2(4,3)",     ar:"الظل العكسي بأربعة أرباع، بالراديان"},
+ {m:2, cmd:"abs",      ex:"abs(3+4i) → 5",  ar:"القيمة المطلقة أو مقدار العدد المركب"},
+ {m:2, cmd:"angle",    ex:"angle(3+4i)",    ar:"زاوية العدد المركب بالراديان"},
+ {m:2, cmd:"conj",     ex:"conj(3+4i)",     ar:"المرافق المركب: بيقلب إشارة الجزء التخيلي"},
+ {m:2, cmd:"real / imag", ex:"imag(3+4i) → 4", ar:"استخراج الجزء الحقيقي أو التخيلي من عدد مركب"},
+ {m:2, cmd:"eps",      ex:"eps",            ar:"دقة الفاصلة الطافية: أصغر فرق بين 1 والعدد اللي بعدو (≈2.22e-16)"},
+ {m:2, cmd:"NaN / inf", ex:"0/0 → NaN",     ar:"NaN مش رقم (0/0)، inf مالانهاية (1/0)"},
+ {m:2, cmd:"clock",    ex:"clock",          ar:"متجه فيه التاريخ والوقت الحالي [سنة شهر يوم ساعة دقيقة ثانية]"},
+ {m:2, cmd:"length",   ex:"length([5 9 2]) → 3", ar:"أكبر بُعد في المصفوفة (عدد العناصر في متجه)"},
+ {m:2, cmd:"size",     ex:"size(A) → [2 3]", ar:"أبعاد المصفوفة [صفوف أعمدة]"},
+ {m:2, cmd:"reshape",  ex:"reshape(A,3,2)", ar:"إعادة تشكيل المصفوفة عموداً عموداً لأبعاد جديدة"},
+ {m:2, cmd:"mean / median / std", ex:"mean([3 7 2])", ar:"المتوسط، الوسيط، والانحراف المعياري للمتجه"},
+ {m:2, cmd:"max",      ex:"[v,i]=max(A)",   ar:"أكبر قيمة، ومع مخرجين بيرجع القيمة وموقعها"},
+ {m:2, cmd:"sort",     ex:"sort([3 1 2])",  ar:"ترتيب العناصر تصاعدياً"},
+ {m:2, cmd:"det",      ex:"det(A)",         ar:"محدد المصفوفة المربعة"},
+ {m:2, cmd:"dot / cross", ex:"dot(a,b)",    ar:"الضرب القياسي (ناتج رقم) والاتجاهي لمتجهين (ناتج متجه 3D)"},
+ {m:2, cmd:"poly",     ex:"poly([1 2])",    ar:"عكس roots: إيجاد معاملات كثيرة الحدود من جذورها"},
+ {m:2, cmd:"polyval",  ex:"polyval(p,2)",  ar:"حساب قيمة كثير حدود عند نقطة معينة"},
+ {m:2, cmd:"roots",    ex:"roots([1 -3 2])",ar:"إيجاد جذور كثير الحدود من معاملاتو"},
+ {m:2, cmd:"conv",     ex:"conv(p,q)",     ar:"ضرب كثيرتي حدود (التلافف بين المعاملات)"},
+ {m:2, cmd:"deconv",   ex:"deconv(p,q)",   ar:"قسمة كثيرتي حدود، وترجع ناتج القسمة والباقي"},
+ {m:4, cmd:"function", ex:"function y=f(x)",ar:"تعريف دالة بمدخلات ومخرجات؛ الدالة الرئيسية لها ملف باسمها، والمحلية ممكن تشارك الملف"},
+ {m:4, cmd:"%",        ex:"% comment",     ar:"تعليق توثيقي داخل الكود"},
+ {m:5, cmd:"if-else",  ex:"if x>0 ... end",ar:"جملة شرطية: تنفيذ حسب تحقق الشرط"},
+ {m:5, cmd:"for",      ex:"for i=1:10 ... end",ar:"حلقة تكرار بعدد معلوم من المرات"},
+ {m:5, cmd:"while",    ex:"while x<5 ... end",ar:"حلقة تكرار بتستمر طالما الشرط متحقق"},
+ {m:6, cmd:"syms",     ex:"syms x y",      ar:"تعريف متغيرات رمزية للحساب الرمزي"},
+ {m:6, cmd:"expand",   ex:"expand((x+1)^2)",ar:"فك ونشر التعبير الرمزي"},
+ {m:6, cmd:"factor",   ex:"factor(x^2-1)", ar:"تحليل التعبير الرمزي لعوامل"},
+ {m:6, cmd:"simplify", ex:"simplify(expr)",ar:"تبسيط التعبير الرمزي لأبسط صورة"},
+ {m:6, cmd:"diff",     ex:"diff(x^3)",     ar:"التفاضل الرمزي"},
+ {m:6, cmd:"int",      ex:"int(x^2,x)",    ar:"التكامل الرمزي"},
+ {m:6, cmd:"solve",    ex:"solve(x^2==4,x)",ar:"حل المعادلات رمزياً بدون قيم عددية"},
+ {m:7, cmd:"Integrator",ex:"1/s block",    ar:"لبنة التكامل في Simulink — بتحول المعدل لقيمة متراكمة"},
+ {m:7, cmd:"Gain",     ex:"Gain = k",      ar:"لبنة ضرب الإشارة في ثابت"},
+ {m:7, cmd:"Scope",    ex:"Scope block",   ar:"لبنة عرض الإشارة مع الزمن (زي الشاشة)"},
+ {m:2, cmd:"diag", ex:"diag([1 2 3])", ar:"بيطلع العناصر القطرية من مصفوفة، أو بيبني مصفوفة قطرية من متجه"},
+ {m:2, cmd:"sum / min", ex:"sum([1 2 3]) → 6", ar:"sum مجموع العناصر، min أصغر عنصر"},
+ {m:2, cmd:"sqrt", ex:"sqrt(25) → 5", ar:"الجذر التربيعي"},
+ {m:3, cmd:"triu / tril", ex:"triu(A)", ar:"بتاخد الجزء العلوي (triu) أو السفلي (tril) من المصفوفة وتصفّر الباقي"},
+ {m:3, cmd:"fliplr / flipud", ex:"flipud(A)", ar:"قلب المصفوفة أفقي (يمين-شمال) أو رأسي (فوق-تحت)"},
+ {m:3, cmd:"inv", ex:"inv(A)*B", ar:"المعكوس المصفوفي: بيحل AX=B لكن أبطأ وأقل دقة من القسمة اليسارية"},
+ {m:3, cmd:"find", ex:"find(A>5)", ar:"بيرجع الأدلة الخطية للعناصر المتحققة للشرط (العد عمود بعمود)"},
+ {m:3, cmd:"A \\ B", ex:"x = A\\B", ar:"القسمة اليسارية: الطريقة المعتمدة لحل أنظمة المعادلات الخطية (أسرع وأدق من inv)"},
+ {m:3, cmd:"plot", ex:"plot(x,y,'r--o')", ar:"رسم منحنى ثنائي الأبعاد؛ النمط بيحدد اللون وشكل الخط ورمز النقاط"},
+ {m:3, cmd:"grid on", ex:"grid on", ar:"بتظهر خطوط الشبكة في نافذة الرسم"},
+ {m:3, cmd:"xlabel / ylabel / title", ex:"xlabel('Time')", ar:"عناوين المحاور وعنوان الرسم"},
+ {m:3, cmd:"axis", ex:"axis([0 10 -1 1])", ar:"تحديد حدود المحاور يدوياً؛ axis equal بيساوي المقاييس"},
+ {m:3, cmd:"hold on / off", ex:"hold on", ar:"تثبيت الرسم الحالي عشان الأوامر الجاية ترسم فوقه، وhold off بيلغي التثبيت"},
+ {m:3, cmd:"legend", ex:"legend('y1','y2')", ar:"مربع توضيحي بيسمي المنحنيات في الرسم"},
+ {m:3, cmd:"stairs / stem", ex:"stem(n,x)", ar:"stairs رسم درجي، stem نقاط منفصلة بسيقان رأسية"},
+ {m:3, cmd:"pie", ex:"pie([30 50 20])", ar:"رسم دائري (فطيرة) للنسب"},
+ {m:3, cmd:"scatter / area", ex:"scatter(x,y)", ar:"scatter نقاط مبعثرة، area مساحة معبأة تحت المنحنى"},
+ {m:3, cmd:"semilogx / semilogy / loglog", ex:"loglog(x,y)", ar:"محاور لوغاريتمية: x بس، y بس، أو الاثنين مع بعض"},
+ {m:3, cmd:"fplot", ex:"fplot('sin(x)',[0 pi])", ar:"رسم دالة مباشرة من نصها على مجال محدد بدون متجهات"},
+ {m:3, cmd:"quiver", ex:"quiver(x,y,u,v)", ar:"رسم المجالات المتجهة بأسهم اتجاهية"},
+ {m:3, cmd:"comet", ex:"comet(x,y)", ar:"رسم متحرك لمسار نقطة على المنحنى"},
+ {m:3, cmd:"compass / rose", ex:"compass(3+4i)", ar:"compass أعداد مركبة كأسهم من الأصل، rose مدرج اتجاهي"},
+ {m:3, cmd:"cla / close", ex:"close all", ar:"cla بتمسح محتوى الشكل الحالي، close بتقفل نافذة الرسم"},
+ {m:4, cmd:"edit", ex:"edit cone", ar:"بيفتح المحرر لإنشاء أو تعديل ملف M"},
+ {m:4, cmd:"F5 / Run", ex:"F5", ar:"تشغيل ملف M من المحرر (أو كتابة اسم الملف في نافذة الأوامر)"},
+ {m:4, cmd:"type", ex:"type cone", ar:"بيطبع محتوى ملف M في نافذة الأوامر للقراءة بس، بيحميك من التعديل بالغلط"},
+ {m:4, cmd:"tic / toc", ex:"tic, toc", ar:"مؤقت: tic بتبدأ وtoc بترجع الزمن المنقضي؛ ممكن تحفظ بداية المؤقت بـ timerVal = tic"},
+ {m:4, cmd:"[a,b] = f(...)", ex:"[a,f] = calc(x)", ar:"استقبال مخارج الدالة بالترتيب: اطلب القدر المحتاجو، واستخدم ~ عشان تتجاهل مخرج في النص"},
+ {m:4, cmd:"global", ex:"global h", ar:"متغير عام بتشوفو الدوال ومساحة العمل مع بعض (استخدمو بحذر)"},
+
+];
+
+['HUB_MODULE_1', 'HUB_MODULE_2', 'HUB_MODULE_3', 'HUB_MODULE_4', 'HUB_MODULE_5', 'HUB_MODULE_6', 'HUB_MODULE_7'].forEach(function(name, i){
+  var d = window[name];
+  if (d){ MODULES[i].lessonHtml = d.lessonHtml; MODULES[i].questions = d.questions || []; MODULES[i].flashcards = d.flashcards || []; if (d.setTitles) MODULES[i].setTitles = d.setTitles; if (d.blueprint) MODULES[i].blueprint = d.blueprint; }
+});
+/* cheat sheet rows stay grouped by module no matter the order rows are added */
+var CS_SORTED = CHEATSHEET.slice().sort(function(a, b){ return a.m - b.m; });
+var CATS = {tf:"True or False", syntax:"Syntax & Operators", output:"Code Output Prediction", debug:"Error Debugging", concept:"Conceptual & Modeling"};
+var MATLAB_CATS_AR = {tf:"صح أو خطأ", syntax:"الصياغة والمعاملات", output:"توقع ناتج الكود", debug:"تصحيح الأخطاء", concept:"المفاهيم والنمذجة"};
+var EXAM_MINUTES = 60;
+/* the subject owns its modules: the shell (js/app.js) reads them from here, never from the global */
+window.M37_SUBJECT_MATLAB.modules = MODULES;
+
+</script>
+<script src="data/subjects/engineering-design-2.js?v=20261211051551-3d4fafa"></script>
+<script src="data/subjects/engineering-design-2/module2.js?v=20261211051551-3d4fafa"></script>
+<script src="data/subjects/heat-mass-transfer/module1.js?v=hmt2-coverage-20261216"></script>
+<script src="data/subjects/heat-mass-transfer.js?v=hmt2-guide-20261217"></script>
+<script data-preview-component="js/renderers/explanations.js">
+/* Shared content utilities: escaping, tables, Arabic explanation toggles, code blocks. */
+
+/* wrap raw tables in lesson HTML so wide tables scroll sideways instead of clipping */
+function wrapTables(h){
+  return h.replace(/<table\b[^>]*>/g, function(m){ return '<p class="matlab-table-hint" hidden dir="rtl" lang="ar">↔ اسحب الجدول يمين أو يسار عشان تشوف باقي الأعمدة.</p><div class="cs-wrap">' + m; }).replace(/<\/table>/g, '</table></div>').replace(/<code>([^<]{30,})<\/code>/g, '<code class="code-long">$1</code>');
+}
+function markScrollable(){
+  document.querySelectorAll('.cs-wrap').forEach(function(w){ var wide = w.scrollWidth > w.clientWidth + 4; w.classList.toggle('scrollable', wide); var hint = w.previousElementSibling; if (hint && hint.classList.contains('matlab-table-hint')) { hint.hidden = !wide; if (wide) { w.tabIndex = 0; w.setAttribute('role','region'); w.setAttribute('aria-label','جدول قابل للتمرير أفقياً'); } else { w.removeAttribute('tabindex'); w.removeAttribute('role'); w.removeAttribute('aria-label'); } } });
+}
+window.addEventListener('resize', markScrollable);
+function esc(s){ var d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+function modById(id){ return MODULES.find(function(m){ return m.id === id; }); }
+function qCount(m){ return m.questions.length; }
+function lessonReady(m){ return (m.lesson && m.lesson.length > 0) || !!m.lessonHtml; }
+function moduleHasContent(m){ return lessonReady(m) || qCount(m) > 0; }
+function modulePct(m, p){
+  var parts = 0, done = 0;
+  var sets = Math.ceil(qCount(m) / 10);
+  parts++; if (p.read[m.id]) done++;
+  for (var s = 0; s < sets; s++){ parts++; if (practiceDone(p, m.id + '-' + s)) done++; }
+  parts++; if (p.examBest[m.id] != null) done += Math.max(0, Math.min(100, p.examBest[m.id])) / 100;
+  return Math.round(done / parts * 100);
+}
+function overallPct(p){
+  var t = 0, n = 0;
+  MODULES.forEach(function(m){ if (matlabLectureLock(m.id) || !moduleHasContent(m)) return; t += modulePct(m, p); n++; });
+  return n ? Math.round(t / n) : 0;
+}
+function shuffle(arr){
+  var a = arr.slice();
+  for (var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+  return a;
+}
+function arToggle(id){
+  return '<button class="ar-toggle" type="button" data-ar="' + id + '">الشرح بالعربي</button>';
+}
+function bindArToggles(){
+  document.querySelectorAll('.ar-toggle').forEach(function(b){
+    b.addEventListener('click', function(){
+      var el = document.getElementById(b.getAttribute('data-ar'));
+      if (el) el.classList.toggle('show');
+    });
+  });
+}
+
+/* ---------- code blocks: copy button + light highlighting ---------- */
+/* inline `code` spans in question/option text -> styled <code> (input already escaped) */
+function fmtInline(txt){
+  return esc(txt).replace(/`([^`\n]+)`/g, function(m, g){ return g.length > 30 ? '<code class="code-long">' + g + '</code>' : '<code>' + g + '</code>'; });
+}
+function highlightCode(txt){
+  var s = esc(txt);
+  s = s.replace(/(%[^\n]*)/g, '<span class="tok-c">$1</span>');
+  s = s.replace(/(&#39;[^&\n]*?&#39;|'[^'\n]*?')/g, '<span class="tok-s">$1</span>');
+  return s;
+}
+function enhanceCodeBlocks(){
+  document.querySelectorAll('.code:not([data-done])').forEach(function(el){
+    el.setAttribute('data-done', '1');
+    var rawCode = el.textContent;
+    var isMatlab = !!el.closest('[data-subject="matlab"]');
+    el.innerHTML = highlightCode(rawCode);
+    var btn = document.createElement('button');
+    btn.className = 'copy-btn'; btn.type = 'button'; btn.textContent = isMatlab ? 'نسخ' : 'Copy';
+    btn.addEventListener('click', function(){
+      if (!navigator.clipboard) return;
+      navigator.clipboard.writeText(rawCode).then(function(){
+        btn.textContent = isMatlab ? 'تم النسخ ✓' : 'Copied ✓';
+        setTimeout(function(){ btn.textContent = isMatlab ? 'نسخ' : 'Copy'; }, 1500);
+      }).catch(function(){ btn.textContent = isMatlab ? 'تعذّر النسخ' : 'Copy failed'; });
+    });
+    el.appendChild(btn);
+  });
+}
+function afterRender(){
+  bindArToggles(); enhanceCodeBlocks();
+}
+
+</script>
+<script data-preview-component="js/renderers/content.js">
+/* Content renderer: subject dashboard, module pages, mark-as-read. */
+function matlabLectureTitle(m){
+  return '<span class="matlab-title-en" dir="ltr" lang="en">' + esc(m.navLabel) + '</span>' +
+    (m.navLabelAr ? '<span class="matlab-title-ar" dir="rtl" lang="ar">' + esc(m.navLabelAr) + '</span>' : '');
+}
+var matlabTrainerGuideDismissed = false;
+function matlabTrainerGuideToggle(details){
+  if(details.open) return;
+  matlabTrainerGuideDismissed = true;
+  try{ localStorage.setItem("m37:matlab:trainer-guide:v1", "1"); }catch(e){}
+}
+function matlabTrainerGuide(){
+  var dismissed = matlabTrainerGuideDismissed;
+  try{ dismissed = dismissed || localStorage.getItem("m37:matlab:trainer-guide:v1")==="1"; }catch(e){}
+  return '<section class="matlab-trainer-guide" dir="rtl" lang="ar">' +
+    '<details ontoggle="matlabTrainerGuideToggle(this)"' + (dismissed ? '' : ' open') + '>' +
+    '<summary>كيف تستخدم تدريبات ماتلاب؟</summary>' +
+    '<p>في <a href="#/matlab/trainer">مدرب الأوامر</a> اختار المحاضرات العايز تراجعها:</p>' +
+    '<ul>' +
+      '<li><strong>اكتب الأمر:</strong> اقرأ المطلوب واكتب الأمر أو كمّل الجزء الناقص.</li>' +
+      '<li><strong>شنو الناتج؟</strong> اقرأ الكود واختار الناتج المتوقع.</li>' +
+      '<li><strong>بطاقات:</strong> حاول تتذكّر الشرح، بعدين اقلب البطاقة وقيّم نفسك.</li>' +
+      '<li><strong>اختبار سريع:</strong> اختار الإجابة الصح. <strong>ركّز على ضعفك:</strong> راجع الحاجات الغلطت فيها أو حان وقت مراجعتها.</li>' +
+      '<li><strong>تقدّمك:</strong> بيتحفظ في المتصفح ده. صدّر ملف نسخة احتياطية واستورده لو غيّرت الجهاز.</li>' +
+      '<li><a href="#/matlab/block-names">تدريب أسماء البلوكات · محاضرة ٧</a>: تدريب منفصل تكتب فيه أسماء بلوكات <bdi lang="en">Simulink</bdi>.</li>' +
+    '</ul></details></section>';
+}
+function dashboardView(){
+  var p = prog(), ov = overallPct(p);
+  var rows = MODULES.map(function(m){
+    var lock = matlabLectureLock(m.id);
+    if(lock) return '<div class="progress-row"><span class="lbl">' + matlabLectureTitle(m) + '</span><span class="soon-note" dir="rtl" lang="ar">مقفولة</span></div>';
+    if (!moduleHasContent(m)){
+      return '<div class="progress-row"><span class="lbl" style="color:var(--muted)">' + matlabLectureTitle(m) + '</span>' +
+        '<span class="soon-note" dir="rtl" lang="ar">لسه ما اترفع ليها محتوى</span></div>';
+    }
+    var pct = modulePct(m, p);
+    return '<div class="progress-row"><span class="lbl">' + matlabLectureTitle(m) + '</span>' +
+      '<span class="p-bar"><div style="width:' + pct + '%"></div></span><span class="pct">' + pct + '%</span></div>';
+  }).join('');
+  var cards = MODULES.map(function(m){
+    var lock = matlabLectureLock(m.id);
+    if(lock) return '<a class="card soon" href="#/matlab/module/' + m.id + '"><h3 class="matlab-lecture-heading">' + matlabLectureTitle(m) + '</h3><span class="badge wait" lang="ar">مقفولة</span><div class="desc" dir="rtl" lang="ar">' + lock.note + '.</div></a>';
+    var ready = lessonReady(m), qs = qCount(m);
+    if (!ready && !qs){
+      return '<a class="card soon" href="#/matlab/module/' + m.id + '"><h3 class="matlab-lecture-heading">' + matlabLectureTitle(m) + '</h3>' +
+        '<span class="badge wait">⏳ قريباً</span>' +
+        '<div class="desc" dir="rtl">' + esc(m.ar) + '</div></a>';
+    }
+    return '<a class="card" href="#/matlab/module/' + m.id + '"><h3 class="matlab-lecture-heading">' + matlabLectureTitle(m) + '</h3>' +
+      '<span class="badge ' + (ready ? 'ready' : 'wait') + '">' + (ready ? 'الشرح جاهز' : 'الشرح قيد الإعداد') + '</span>' +
+      '<span class="badge ' + (qs >= 50 ? 'ready' : 'wait') + '">' + qs + ' سؤال</span>' +
+      '<div class="desc" dir="rtl">' + esc(m.ar) + '</div></a>';
+  }).join('');
+  return '<div class="intro" dir="rtl"><h1><span class="tick"></span>تطبيقات الحاسوب: MATLAB</h1>' +
+    '<p class="sub">ميكانيكا ٣٧ · ' + MODULES.filter(function(m){return !matlabLectureLock(m.id) && moduleHasContent(m);}).length + ' وحدات متاحة من 7</p></div>' +
+    matlabTrainerGuide() +
+    '<section dir="rtl"><h2>تقدّمك في المقرر</h2>' +
+    '<div class="progress-row"><span class="lbl"><strong>التقدّم الكلي</strong></span><span class="p-bar"><div style="width:' + ov + '%"></div></span><span class="pct">' + ov + '%</span></div>' +
+    rows +
+    '<p class="note">التقدّم في الشرح والتدريبات والاختبارات بيتحفظ في الجهاز ده.</p></section>' +
+    '<div class="grid">' + cards + '</div>';
+}
+
+function moduleView(m){
+  var p = prog();
+  var readBadge = p.read[m.id] ? '<span class="badge ready">✓ الشرح مقروء</span>' : '';
+  var examBest = (p.examBest[m.id] != null) ? '<span class="badge ready">أفضل نتيجة: ' + p.examBest[m.id] + '%</span>' : '';
+  var attempt = p.examAttempt[m.id];
+  var resumeNote = (attempt && Date.now() < attempt.endsAt && attempt.revision === matlabExamRevision(m) && attempt.bank === qCount(m)) ? '<p style="margin-top:8px"><a href="#/matlab/exam/' + m.id + '">كمّل الاختبار الجاري ▶</a></p>' : '';
+  var lessonHtml;
+  if (m.lessonHtml){ lessonHtml = '<div class="ar lesson-body" dir="rtl" lang="ar">' + wrapTables(m.lessonHtml) + '</div>'; }
+  else if (lessonReady(m)){
+    lessonHtml = m.lesson.map(function(b){
+      if (b.t === 'h') return '<h3>' + esc(b.x) + '</h3>';
+      if (b.t === 'p') return '<p>' + esc(b.x) + '</p>';
+      if (b.t === 'code') return '<div class="code">' + esc(b.x) + '</div>';
+      if (b.t === 'ul') return '<ul>' + b.x.map(function(i){ return '<li>' + esc(i) + '</li>'; }).join('') + '</ul>';
+      if (b.t === 'ar') return '<div class="ar ar-box" id="ar-' + b.id + '" dir="rtl" lang="ar">' + esc(b.x) + '</div>' + arToggle('ar-' + b.id);
+      return '';
+    }).join('');
+  } else {
+    lessonHtml = '<div class="q-banner">⏳ قريباً — the lecture content lands here as soon as it is sent.</div>';
+  }
+  return '<nav class="back"><a href="#/matlab">لوحة المقرر</a></nav>' +
+    '<section dir="rtl" lang="ar"><h2 class="matlab-lecture-heading">' + matlabLectureTitle(m) + '</h2>' +
+    ((readBadge || examBest) ? '<p>' + readBadge + examBest + '</p>' : '') + '<p>' + esc(m.ar) + '</p>' +
+    '<div class="m5-module-actions" style="margin-top:14px">' +
+    (lessonReady(m) ? '<button type="button" class="btn ghost" id="m5-open-lesson">اقرأ الشرح الكامل</button>' : '') +
+    (qCount(m) ? '<a class="btn" href="#/matlab/practice/' + m.id + '">مجموعات التدريب (' + Math.ceil(qCount(m)/10) + ')</a>' +
+                 '<a class="btn ghost" href="#/matlab/exam/' + m.id + '">اختبار الوحدة (50 سؤال)</a>'
+               : '<span class="note">الاختبار بيفتح بعد ما يكتمل بنك الأسئلة.</span>') +
+    '</div>' + (qCount(m) >= 50 ? '<p class="note matlab-exam-notice">⏱ مؤقت الـ60 دقيقة بيبدأ فور فتح الاختبار. لو عندك محاولة جارية، بتكمل بنفس الوقت المتبقي.</p>' : '') + resumeNote + '</section>' +
+    '<section id="m5-lesson" tabindex="-1"><h2 dir="rtl" lang="ar">الشرح</h2>'  + lessonHtml +
+    (lessonReady(m) ? markReadHtml(m) : '') + '</section>' + flashcardsHtml(m);
+}
+function markReadHtml(m){
+  var p = prog();
+  if (p.read[m.id]) return '<p class="note" style="margin-top:10px">✓ الشرح مقروء</p>';
+  return '<button class="btn ghost" id="mark-read" lang="ar" dir="rtl" type="button" style="margin-top:10px">علّم الشرح كمقروء</button>';
+}
+function bindMarkRead(m){
+  var jump = document.getElementById('m5-open-lesson');
+  if (jump) jump.addEventListener('click', function(){
+    var lesson = document.getElementById('m5-lesson');
+    if (lesson) { lesson.scrollIntoView({block:'start'}); lesson.focus({preventScroll:true}); }
+  });
+  var b = document.getElementById('mark-read');
+  if (!b) return;
+  b.addEventListener('click', function(){
+    var p = prog(); p.read[m.id] = true; saveProg(p);
+    /* update in place — no re-render, keeps the scroll position */
+    var note = document.createElement('p');
+    note.className = 'note'; note.style.marginTop = '10px'; note.textContent = '✓ الشرح مقروء';
+    b.replaceWith(note);
+  });
+}
+
+</script>
+<script src="js/renderers/flashcards.js?v=20261211051551-3d4fafa"></script>
+<script data-preview-component="js/renderers/exam.js">
+/* Exam renderer: quiz center, practice sets, full module exams with timer + review. */
+/* ---------- quiz center ---------- */
+function quizCenterView(){
+  var p = prog();
+  var rows = MODULES.map(function(m){
+    var lock = matlabLectureLock(m.id);
+    if(lock) return '<a class="card soon" href="#/matlab/practice/' + m.id + '"><h3 class="matlab-lecture-heading">' + matlabLectureTitle(m) + '</h3><span class="badge wait" lang="ar">مقفولة</span><div class="desc" dir="rtl" lang="ar">' + lock.note + '.</div></a>';
+    var qs = qCount(m);
+    if (!qs){
+      return '<a class="card soon"><h3 class="matlab-lecture-heading">' + matlabLectureTitle(m) + '</h3>' +
+        '<span class="badge wait">⏳ قريباً</span><div class="desc">بنك الأسئلة بيتاح مع الشرح.</div></a>';
+    }
+    var best = (p.examBest[m.id] != null) ? ' · أفضل نتيجة ' + p.examBest[m.id] + '%' : '';
+    var nSets = Math.ceil(qs/10);
+    var done = 0, target = 0, found = false;
+    for (var s = 0; s < nSets; s++){
+      if (practiceDone(p, m.id + '-' + s)) done++;
+      else if (!found){ target = s; found = true; }
+    }
+    /* card starts a quiz: the module's first unfinished practice set (set 0 when all are done) */
+    return '<a class="card" href="#/matlab/practice/' + m.id + '/' + target + '"><h3 class="matlab-lecture-heading">' + matlabLectureTitle(m) + '</h3>' +
+      '<div class="desc" dir="rtl">' + qs + ' سؤال · ' + done + '/' + nSets + ' مجموعات مكتملة' + best + '</div></a>';
+  }).join('');
+  var l7 = matlabLectureLock(7);
+  var badge = l7 ? ' · مقفول' : '';
+  return '<nav class="back"><a href="#/matlab">لوحة المقرر</a></nav>' +
+    '<section dir="rtl" lang="ar"><h2>مركز الاختبارات</h2>' +
+    '<p>في كل وحدة <strong>مجموعات تدريب</strong>، كل مجموعة فيها 10 أسئلة مع شرح بعد الإجابة، و<strong>اختبار موقّت</strong> من 50 سؤال من بنك الوحدة مع تقرير بعد التسليم. ترتيب الأسئلة والخيارات بيتغيّر مع كل محاولة.</p></section>' +
+    '<div class="matlab-quiz-actions" dir="rtl" lang="ar"><a class="btn" href="#/matlab/mock">اختبار شامل (50 سؤال)' + badge + '</a> ' +
+    '<a class="btn ghost" href="#/matlab/block-names">تدريب كتابة أسماء البلوكات · محاضرة ٧' + badge + '</a></div>' +
+    (l7 ? '<p class="note" dir="rtl" lang="ar">الاختبار الشامل وتدريب البلوكات بيفتحوا مع المحاضرة ٧ يوم الأحد ٢٧ ديسمبر ٢٠٢٦.</p>' : '') + '<div class="grid">' + rows + '</div>';
+}
+
+/* ---------- practice ---------- */
+function practiceHomeView(m){
+  var p = prog();
+  var nSets = Math.ceil(qCount(m)/10);
+  var cards = [];
+  for (var s = 0; s < nSets; s++){
+    var sc = practiceScore(p, m.id + '-' + s);
+    var done = practiceDone(p, m.id + '-' + s);
+    cards.push('<a class="card" href="#/matlab/practice/' + m.id + '/' + s + '"><h3>المجموعة ' + (s+1) + '</h3>' + (m.setTitles ? '<div class="desc"><strong>' + esc(m.setTitles[s]) + '</strong></div>' : '') +
+      '<div class="desc">10 أسئلة · شرح بعد الإجابة' + (sc ? ' · أفضل نتيجة ' + sc.score + '/' + sc.total : (done ? ' · ✓ اكتملت' : '')) + '</div></a>');
+  }
+  var sets = cards.join('');
+  return '<nav class="back"><a href="#/matlab/module/' + m.id + '">الوحدة ' + m.id + '</a></nav>' +
+    '<section dir="rtl" lang="ar"><h2>مجموعات التدريب · الوحدة ' + m.id + '</h2><div class="grid">' + sets + '</div></section>';
+}
+function runPractice(m, setIdx){
+  var qs = m.questions.slice(setIdx*10, setIdx*10+10);
+  if (qs.length < 10){
+    return '<nav class="back"><a href="#/matlab/practice/' + m.id + '">مجموعات التدريب</a></nav>' +
+      '<section dir="rtl" lang="ar"><h2>المجموعة ' + (setIdx+1) + '</h2><div class="q-banner">المجموعة بتفتح بعد اكتمال بنك الوحدة.</div></section>';
+  }
+  return '<nav class="back"><a href="#/matlab/practice/' + m.id + '">مجموعات التدريب</a></nav>' +
+    '<section' + (m.setTitles ? ' class="m5-practice"' : '') + '><h2 dir="rtl" lang="ar">الوحدة ' + m.id + ' · التدريب ' + (setIdx+1) + '</h2>' + (m.setTitles ? '<p>' + esc(m.setTitles[setIdx]) + '</p>' : '') +
+    '<div class="q-progress" id="q-progress" dir="rtl" lang="ar"></div><div class="p-bar" style="margin-bottom:16px"><div id="q-bar"></div></div>' +
+    '<div id="q-body"></div></section>';
+}
+function practiceEngine(m, setIdx){
+  var qs = m.questions.slice(setIdx*10, setIdx*10+10);
+  if (qs.length < 10) return;
+  runQuestionList(qs, function(score, wrong){
+    var p = prog();
+    var key = m.id + '-' + setIdx;
+    var prev = practiceScore(p, key);
+    p.practice[key] = {done: true, score: (prev && prev.score > score) ? prev.score : score, total: qs.length};
+    saveProg(p);
+  }, {back: '#/matlab/practice/' + m.id, backLabel: 'الرجوع للمجموعات', mid: m.id, fullReview: !!m.setTitles});
+}
+/* Shared practice runner with option shuffle, marks, and redo-wrong. */
+function runQuestionList(origQs, onFinish, ctx){
+  var qs = shuffle(origQs), firstRun = qs;
+  var i = 0, score = 0, answered = false, wrong = [], picks = [];
+  var body = document.getElementById('q-body'), prog = document.getElementById('q-progress'), bar = document.getElementById('q-bar');
+  function render(focusQuestion){
+    answered = false;
+    var q = qs[i];
+    prog.textContent = 'السؤال ' + (i+1) + ' من ' + qs.length;
+    bar.style.width = (i / qs.length * 100) + '%';
+    var order = shuffle(q.options.map(function(_, j){ return j; }));
+    var h = '<div class="cat-tag">' + esc(MATLAB_CATS_AR[q.cat] || q.cat) + '</div><div class="q-question"' + (ctx.fullReview ? ' tabindex="-1"' : '') + '>' + fmtInline(q.q) + '</div>';
+    if (q.diagram) h += q.diagram;
+    if (q.code) h += '<div class="code">' + esc(q.code) + '</div>';
+    if (q.typed) h += '<form class="matlab-type-form">' + matlabTypedField(i) + '<button class="btn" type="submit">تحقّق</button></form>';
+    else h += '<div id="opts">' + order.map(function(orig){
+      return '<button class="q-opt" type="button" data-orig="' + orig + '">' + fmtInline(q.options[orig]) + '</button>';
+    }).join('') + '</div>';
+    h += '<div class="ar ar-box" id="ar-q" dir="rtl" lang="ar"></div><div id="q-foot"></div>';
+    body.innerHTML = h;
+    enhanceCodeBlocks();
+    body.querySelectorAll('.q-opt').forEach(function(b){
+      b.addEventListener('click', function(){ pick(parseInt(b.getAttribute('data-orig'), 10)); });
+    });
+    if (q.typed) body.querySelector('form').addEventListener('submit',function(e){
+      e.preventDefault(); var input = e.currentTarget.querySelector('input');
+      if (input.value.trim()) pick(input.value.trim()); else input.focus();
+    });
+    if (focusQuestion && ctx.fullReview){
+      var heading = body.querySelector('.q-question'), header = document.getElementById('site-head');
+      heading.style.scrollMarginTop = ((header ? header.offsetHeight : 0) + 12) + 'px';
+      heading.focus({preventScroll:true});
+      heading.scrollIntoView({block:'start',behavior:'instant'});
+    }
+  }
+  function pick(origIdx){
+    if (answered) return; answered = true;
+    var q = qs[i], ok = matlabIsCorrect(q, origIdx);
+    if (ok) score++; else wrong.push(q);
+    if (ctx.fullReview) picks.push(origIdx);
+    body.querySelectorAll('.q-opt').forEach(function(b){
+      b.disabled = true;
+      var o = parseInt(b.getAttribute('data-orig'), 10);
+      if (o === q.answer) b.classList.add('correct');
+      else if (o === origIdx) b.classList.add('wrong');
+    });
+    if (q.ar){ var ab = document.getElementById('ar-q'); ab.textContent = q.ar; ab.classList.add('show'); }
+    var foot = document.getElementById('q-foot');
+    if (q.typed){
+      body.querySelectorAll('form input, form button').forEach(function(el){el.disabled = true;});
+      var model = document.createElement('p'); model.className = 'matlab-type-result'; model.setAttribute('role','status');
+      model.textContent = (ok ? '✓ ' : '✗ ') + q.model; model.lang = 'en'; model.dir = 'ltr'; foot.appendChild(model);
+    }
+    var nb = document.createElement('button');
+    nb.className = 'btn'; nb.style.marginTop = '10px';
+    nb.textContent = (i + 1 < qs.length) ? 'السؤال التالي' : 'إنهاء التدريب';
+    nb.addEventListener('click', function(){ if (i + 1 < qs.length){ i++; render(true); } else finish(); });
+    foot.appendChild(nb);
+  }
+  function finish(){
+    bar.style.width = '100%';
+    if (qs === firstRun) onFinish(score, wrong);
+    var h = '<div class="q-result"><div class="q-score">' + score + ' / ' + qs.length + '</div>' +
+      '<p>' + Math.round(score / qs.length * 100) + '%</p><div class="q-result-actions" style="margin-top:10px">';
+    if (wrong.length) h += '<button class="btn" id="redo-wrong" type="button">أعِد الأسئلة الغلط (' + wrong.length + ')</button> ';
+    if (ctx.fullReview) h += '<button class="btn ghost" id="jump-to-set-review" type="button">راجع الإجابات</button> ';
+    h += '<a class="btn ghost" href="' + ctx.back + '">' + ctx.backLabel + '</a> <a class="btn ghost" href="#/matlab/module/' + ctx.mid + '">صفحة الوحدة</a></div></div>';
+    if (ctx.fullReview) {
+      prog.textContent = 'اكتمل التدريب';
+      h += '<h3 dir="rtl" lang="ar" style="text-align:right">مراجعة إجاباتك</h3><div class="q-review" id="set-review" tabindex="-1">' + qs.map(function(q, j){
+        var picked = picks[j], ok = matlabIsCorrect(q, picked);
+        return '<div class="item"><strong style="color:var(--' + (ok ? 'ok' : 'bad') + ')">' + (ok ? '✓ صحيح' : '✗ غلط') + '</strong> · <strong>' + (j+1) + '. ' + fmtInline(q.q) + '</strong>' +
+          (q.diagram || '') + (q.code ? '<div class="code">' + esc(q.code) + '</div>' : '') +
+          '<div>إجابتك: ' + (q.typed ? '<bdi>' + esc(picked) + '</bdi>' : fmtInline(q.options[picked])) + '</div>' +
+          (ok ? '' : '<div>الصحيح: ' + (q.typed ? '<bdi>' + esc(q.model) + '</bdi>' : fmtInline(q.options[q.answer])) + '</div>') +
+          '<p class="ar" dir="rtl" lang="ar">' + esc(q.ar) + '</p></div>';
+      }).join('') + '</div>';
+    }
+    body.innerHTML = h;
+    if (ctx.fullReview) {
+      enhanceCodeBlocks(); window.scrollTo(0, 0);
+      document.getElementById('jump-to-set-review').addEventListener('click', function(){ var review = document.getElementById('set-review'); review.scrollIntoView({block:'start'}); review.focus({preventScroll:true}); });
+    }
+    var rb = document.getElementById('redo-wrong');
+    if (rb) rb.addEventListener('click', function(){ qs = shuffle(wrong); wrong = []; picks = []; i = 0; score = 0; render(true); });
+  }
+  render();
+}
+
+/* Block icon recall and grouped course mock. Icons are original study drawings. */
+function matlabIcon(mark, detail, hasIn, hasOut){
+  return '<svg class="matlab-block-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 176 76" role="img" aria-label="' + esc(detail) + '">' +
+    '<path d="' + (hasIn ? 'M4 38H39 ' : '') + (hasOut ? 'M137 38H172' : '') + '" fill="none" stroke="#26241f" stroke-width="2"/>' +
+    '<rect x="39" y="8" width="98" height="60" rx="2" fill="#fffefa" stroke="#26241f" stroke-width="2"/>' + mark + '</svg>';
+}
+function matlabIconText(body, y, size){return '<text x="88" y="' + y + '" text-anchor="middle" fill="#26241f" font-size="' + size + '">' + body + '</text>';}
+function matlabIconPath(d){ return '<path d="' + d + '" fill="none" stroke="#26241f" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>'; }
+function matlabBlockBank(){
+  var m = [
+    ['Integrator',['integrator','continuous integrator'],matlabIconText('1/s',46,24),'A block with one input, one output, and the mark 1 over s.',true,true,'1/s بيمثّل التكامل في مجال لابلاس مع شرط ابتدائي صفري.'],
+    ['Derivative',['derivative','continuous derivative'],matlabIconText('du/dt',45,21),'A block with one input, one output, and the mark d u over d t.',true,true,'العلامة du/dt معناها مشتقة الدخل بالنسبة للزمن.'],
+    ['State-Space',['state space','state-space'],matlabIconText('ẋ = Ax + Bu',32,13)+matlabIconText('y = Cx + Du',53,13),'Two equations: x dot equals A x plus B u, and y equals C x plus D u.',true,true,'الأيقونة بتعرض معادلة الحالة ومعادلة الخرج.'],
+    ['Transfer Fcn',['transfer fcn','transfer function'],matlabIconText('num(s)',32,16)+matlabIconPath('M58 39H118')+matlabIconText('den(s)',56,16),'The numerator polynomial in s is drawn above the denominator polynomial in s.',true,true,'البلوك بيمثّل نسبة كثيرة حدود البسط إلى كثيرة حدود المقام.'],
+    ['Sum',['sum','add'],matlabIconPath('M54 27H68 M61 20V34 M54 50H68 M81 38H114'), 'Two ports marked plus and minus feed a single output.',false,true,'إشارات المنافذ بتحدّد الجمع والطرح.'],
+    ['Product',['product','multiply'],matlabIconText('×',48,31),'A rectangular block marked with a multiplication cross, with inputs and one output.',true,true,'علامة الضرب بتحدّد البلوك البجمع المدخلات بالضرب، ما بالجمع.'],
+    ['Sine Wave',['sine wave','sinewave'],matlabIconPath('M53 39C66 13 75 13 88 39S110 65 123 39'),'A continuous smooth wave with one crest and trough and no input port.',false,true,'المنحنى الناعم الدوري هنا بيرمز لمصدر الموجة الجيبية.'],
+    ['Step',['step'],matlabIconPath('M54 52H88V25H122'),'An output icon with a low flat line, one vertical jump, and a high flat line.',false,true,'خط ثابت وبعدو قفزة واحدة ثم مستوى ثابت جديد.'],
+    ['Scope',['scope'], '<rect x="57" y="19" width="62" height="37" rx="5" fill="none" stroke="#26241f" stroke-width="2"/>','There is an input but no output; the icon is a blank rounded oscilloscope screen.',true,false,'الأيقونة الشبيهة بالشاشة بتمثّل عرض شكل الإشارة عبر الزمن.'],
+    ['Constant',['constant'],matlabIconText('5',47,27),'A source with no input and the fixed number 5 at the center.',false,true,'الرقم الثابت جوه الأيقونة بيشير لقيمة الخرج الثابتة.']
+  ];
+  return m.map(function(row){
+    var icon = matlabIcon(row[2],row[3],row[4],row[5]);
+    if (row[0] === 'Sum') icon = icon.replace('<path d="M137', '<path d="M4 27H39 M4 50H39" stroke="#26241f" stroke-width="2"/><path d="M137');
+    if (row[0] === 'Product') icon = icon.replace('M4 38H39','M4 27H39 M4 50H39');
+    return {q:'Type the Simulink block name shown by this icon.', typed:row[1], model:row[0], options:[], diagram:icon, cat:'block', mockPart:'block', ar:row[6]};
+  });
+}
+function matlabMock(){
+  /* All questions stay in three fixed sections; within each, order is shuffled. */
+  var tf = MODULES[6].questions.filter(function(q){return q.cat === 'tf';});
+  var lists = [[42,63,98],[23,37,73],[24,66,89],[27,63,71],[12,65,83],[37,44,93],[8,9,10,17,18,19,30,39,49,64,79,89]];
+  var mcq = lists.flatMap(function(rows, i){return rows.map(function(pos){return MODULES[i].questions[pos-1];});});
+  function tag(q,k){return Object.assign({},q,{mockPart:k});}
+  var questions = tf.map(function(q){return tag(q,'tf');}).concat(matlabBlockBank(),mcq.map(function(q){return tag(q,'mcq');}));
+  if (tf.length !== 10 || mcq.length !== 30 || mcq.some(function(q){return q.options.length !== 4;})) return null;
+  return {id:'mock', mock:true, examRevision:'course-mock-v1', questions:questions};
+}
+var MATLAB_MOCK_PARTS = {tf:'True or False', block:'Name the Block', mcq:'Multiple Choice'};
+function matlabIsCorrect(q, value){
+  // Accept one optional standalone 'block' suffix, then compare the full name.
+  function normalize(s){return s.toLowerCase().trim().replace(/\s+block$/,'').replace(/[\s_-]+/g,'');}
+  return q.typed ? typeof value === 'string' && q.typed.some(function(a){return normalize(a) === normalize(value);}) : value === q.answer;
+}
+function matlabTypedField(i){
+  return '<label class="matlab-type-label">Block name<input class="matlab-type-input" type="text" name="eq' + i + '" dir="ltr" maxlength="64" autocomplete="off" autocapitalize="off" spellcheck="false"></label>';
+}
+function matlabBlockPracticeView(){
+  return '<nav class="back"><a href="#/matlab/module/7">المحاضرة ٧</a> · <a href="#/matlab/quiz">مركز الاختبارات</a></nav>' +
+    '<section><h2 dir="rtl" lang="ar">كتابة أسماء بلوكات Simulink · محاضرة ٧</h2><p dir="rtl" lang="ar">اكتب اسم كل بلوك بالإنجليزي من غير اختيارات. بعد كل إجابة بتشوف الاسم والشرح.</p>' +
+    '<div id="q-progress" class="q-progress" dir="rtl"></div><div class="p-bar" style="margin-bottom:16px"><div id="q-bar"></div></div><div id="q-body"></div></section>';
+}
+function matlabBlockPracticeEngine(){
+  runQuestionList(matlabBlockBank(),function(){},{back:'#/matlab/quiz', backLabel:'مركز الاختبارات', mid:7, fullReview:true});
+}
+
+/* ---------- full module exam ---------- */
+function examView(m){
+  if (qCount(m) < 50){
+    return '<nav class="back"><a href="#/matlab/module/' + m.id + '">الوحدة ' + m.id + '</a></nav>' +
+      '<section dir="rtl" lang="ar"><h2 dir="rtl" lang="ar">اختبار الوحدة ' + m.id + '</h2>' +
+      '<div class="q-banner">الاختبار بيفتح بعد توفر 50 سؤال. بنك الوحدة الآن: ' + qCount(m) + '/50.</div></section>';
+  }
+  return (m.mock ? '<nav class="back"><a href="#/matlab/quiz">مركز الاختبارات</a></nav>' : '<nav class="back"><a href="#/matlab/module/' + m.id + '">الوحدة ' + m.id + '</a></nav>') +
+    '<section class="exam-sec' + (m.mock ? ' matlab-mock' : m.setTitles ? ' m5-practice' : '') + '"><h2 dir="rtl" lang="ar">' + (m.mock ? 'اختبار شامل · MATLAB وSimulink' : 'اختبار الوحدة ' + m.id) + '</h2>' +
+    '<div class="q-banner" dir="rtl" lang="ar"><strong>⏱ مؤقت الـ60 دقيقة بيبدأ فور فتح الاختبار.</strong> لو عندك محاولة جارية، بتكمل بالوقت المتبقي. ' +
+      (m.mock ? 'فيه 10 صح وخطأ، 10 كتابة اسم بلوك، و30 اختيار من متعدد. اكتب أسماء البلوكات بالإنجليزي. ' : 'الاختبار 50 سؤال، وترتيب الأسئلة والخيارات بيتغيّر. ') +
+      'الإجابات والوقت بيتحفظوا في الجهاز ده، وبتشوف التصحيح بعد التسليم.</div>' +
+    '<div class="qstrip" id="qstrip" aria-label="التنقل بين أسئلة الاختبار"></div>' +
+    '<div id="exam-body"></div>' +
+    '<div class="exam-bar" dir="rtl" lang="ar"><span class="timer" id="timer" dir="ltr" aria-label="الوقت المتبقي"></span>' +
+    '<span id="answered-count" style="color:var(--muted);font-size:.9rem"></span>' +
+    '<button class="btn" id="exam-submit" type="button" style="margin-inline-start:auto">سلّم الاختبار</button></div></section>';
+}
+var examTimer = null;
+/* Each seed uses five questions per topic, fixed cognitive and T/F counts, chart
+   coverage, and conflict masks. Randomise candidates before constraint search. */
+function blueprintOrder(bank, bp){
+  var types = Object.keys(bp.track), shapes = Object.keys(bp.charts);
+  var mask = Object.create(null);
+  bp.exclude.forEach(function(g, n){ g.forEach(function(id){ mask[id] = (mask[id] || 0) | (1 << n); }); });
+  var bins = [], K = bp.perSet, totalGroups = bank.length / 10;
+  for (var g = 0; g < totalGroups; g++){
+    var allowed = [], start = g * 10;
+    (function add(begin, ids, bits, tf, tracks, diagrams){
+      if (ids.length === K){ allowed.push({ids: ids, tf: tf, t: tracks, d: diagrams, bits: bits}); return; }
+      for (var n = begin; n <= start + 10 - (K - ids.length); n++){
+        var q = bank[n], group = mask[q.id] || 0, ti = types.indexOf(q.track), di = shapes.indexOf(q.diagramKind);
+        if ((bits & group) || ti < 0) continue;
+        var t = tracks.slice(), d = diagrams.slice(); t[ti]++;
+        if (di >= 0) d[di]++;
+        add(n + 1, ids.concat(n), bits | group, tf + (q.cat === 'tf' ? 1 : 0), t, d);
+      }
+    })(start, [], 0, 0, types.map(function(){return 0;}), shapes.map(function(){return 0;}));
+    if (!allowed.length) return null;
+    bins.push(shuffle(allowed));
+  }
+  /* Hardest coverage first; suffix minima/maxima prune impossible paths. */
+  bins.sort(function(a,b){
+    function priority(cs){return cs.reduce(function(v,c){return Math.max(v,c.d[1]*100+c.d[0]*10+c.d[2]);},0);}
+    return priority(b)-priority(a);
+  });
+  var stats = bins.map(function(cs){
+    var values = cs.map(function(c){return [c.tf].concat(c.t,c.d);});
+    return {min:values[0].map(function(_,j){return Math.min.apply(null, values.map(function(v){return v[j];}));}),
+      max:values[0].map(function(_,j){return Math.max.apply(null, values.map(function(v){return v[j];}));})};
+  });
+  var targets = [bp.tf].concat(types.map(function(k){return bp.track[k];}),shapes.map(function(k){return bp.charts[k];}));
+  var exact = 1 + types.length, impossible = new Set();
+  var mn = [targets.map(function(){return 0;})], mx = [mn[0]];
+  for (var s = bins.length - 1; s >= 0; s--){
+    mn.unshift(mn[0].map(function(v,j){return v+stats[s].min[j];}));
+    mx.unshift(mx[0].map(function(v,j){return v+stats[s].max[j];}));
+  }
+  function search(depth, left, bits){
+    for (var j = 0; j < left.length; j++){
+      if (left[j] > mx[depth][j] || (j < exact && left[j] < mn[depth][j])) return null;
+    }
+    if (depth === bins.length) return [];
+    var key = depth + ':' + left.join(',') + ':' + bits;
+    if (impossible.has(key)) return null;
+    var cs = bins[depth];
+    for (var n = 0; n < cs.length; n++){
+      var c = cs[n]; if (bits & c.bits) continue;
+      var v = [c.tf].concat(c.t,c.d);
+      var remaining = left.map(function(x,j){return j < exact ? x-v[j] : Math.max(0,x-v[j]);});
+      var chosen = search(depth+1,remaining,bits|c.bits);
+      if (chosen) return c.ids.concat(chosen);
+    }
+    impossible.add(key);
+    return null;
+  }
+  var ids = search(0, targets, 0);
+  return ids ? shuffle(ids) : null;
+}
+
+function matlabExamRevision(m){ return m.examRevision || (m.blueprint ? m.blueprint.revision : null); }
+function moduleExamOrder(m){
+  if (m.mock) return Object.keys(MATLAB_MOCK_PARTS).flatMap(function(k){
+    return shuffle(m.questions.map(function(q,i){return q.mockPart===k ? i : -1;}).filter(function(i){return i>=0;}));
+  });
+  if (m.blueprint?.forms?.length) return shuffle(shuffle(m.blueprint.forms)[0]);
+  if (m.blueprint) return blueprintOrder(m.questions, m.blueprint);
+  var order = shuffle(m.questions.map(function(_, i){ return i; }));
+  var quota = m.examTopicQuota;
+  if (!quota) return order.slice(0, 50);
+  var topic = [], other = [];
+  order.forEach(function(i){ (m.questions[i].examTopic === quota.topic ? topic : other).push(i); });
+  var low = Math.max(quota.min, 50 - other.length), high = Math.min(quota.max, topic.length);
+  if (high < low) return null;
+  var take = low + Math.floor(Math.random() * (high - low + 1));
+  return shuffle(topic.slice(0, take).concat(other.slice(0, 50 - take)));
+}
+function newAttempt(m){
+  var order = moduleExamOrder(m);
+  if (!order) return null;
+  var optOrder = {};
+  order.forEach(function(qi){ optOrder[qi] = shuffle(m.questions[qi].options.map(function(_, j){ return j; })); });
+  return {order: order, optOrder: optOrder, answers: {}, flags: {}, bank: m.questions.length, revision: matlabExamRevision(m), endsAt: Date.now() + EXAM_MINUTES * 60000};
+}
+function examEngine(m){
+  var qs = m.questions;
+  if (qs.length < 50) return;
+  var p = prog();
+  var attempt = p.examAttempt[m.id];
+  var changedBank = attempt && (attempt.bank !== qs.length || (attempt.revision || null) !== matlabExamRevision(m));
+  if (!attempt || !attempt.order || attempt.order.length !== 50 || attempt.bank !== m.questions.length || changedBank) attempt = null;
+  var expiredOnLoad = attempt && Date.now() >= attempt.endsAt;
+  if (!attempt) { attempt = newAttempt(m); }
+  if (!attempt){ document.getElementById('exam-body').textContent = 'تعذّر تجهيز نموذج الاختبار. نتائجك السابقة ما اتغيّرت.'; document.querySelector('.exam-bar').hidden = true; return; }
+  if (changedBank) { var alert = document.createElement('p'); alert.className = 'q-banner'; alert.dir = 'rtl'; alert.lang = 'ar'; alert.textContent = 'بنك الأسئلة اتحدّث. دي محاولة جديدة؛ نتائجك المكتملة ما اتغيّرت.'; document.querySelector('.exam-sec .q-banner').after(alert); }
+  var submitted = false;
+
+  function saveAttempt(){
+    var pp = prog(); pp.examAttempt[m.id] = attempt; saveProg(pp);
+  }
+  function clearAttempt(){
+    var pp = prog(); delete pp.examAttempt[m.id]; saveProg(pp);
+  }
+  function answeredCount(){ return Object.keys(attempt.answers).length; }
+
+  var body = document.getElementById('exam-body');
+  body.innerHTML = attempt.order.map(function(qi, pos){
+    var q = qs[qi];
+    var h = '';
+    if (m.mock && (pos === 0 || q.mockPart !== qs[attempt.order[pos-1]].mockPart)){
+      h += '<h3 class="matlab-mock-part" dir="ltr" lang="en">' + ({tf:'A. ',block:'B. ',mcq:'C. '})[q.mockPart] + MATLAB_MOCK_PARTS[q.mockPart] + '</h3>';
+    }
+    h += '<div class="exam-q" id="eq' + pos + '" style="border-top:1px solid var(--line);padding:12px 0">' +
+      (m.mock ? '' : '<div class="cat-tag">' + esc(MATLAB_CATS_AR[q.cat] || q.cat) + '</div>') +
+      '<fieldset><legend>' + (pos+1) + '. ' + fmtInline(q.q) +
+      '<button class="flag-btn" lang="ar" type="button" data-pos="' + pos + '">⚑ راجع لاحقاً</button></legend>';
+    if (q.diagram) h += q.diagram;
+    if (q.code) h += '<div class="code">' + esc(q.code) + '</div>';
+    if (q.typed) h += matlabTypedField(pos);
+    else h += attempt.optOrder[qi].map(function(orig){
+      return '<label style="display:block;margin-bottom:4px;cursor:pointer"><input type="radio" name="eq' + pos + '" value="' + orig + '"> ' + fmtInline(q.options[orig]) + '</label>';
+    }).join('');
+    return h + '</fieldset></div>';
+  }).join('');
+  enhanceCodeBlocks();
+
+  /* restore saved answers + flags */
+  Object.keys(attempt.answers).forEach(function(pos){
+    var q = qs[attempt.order[pos]], value = attempt.answers[pos];
+    if (!q) return;
+    if (q.typed){
+      var typed = body.querySelector('input[type=text][name="eq' + pos + '"]');
+      if (typed && typeof value === 'string') typed.value = value;
+    } else if (Number.isInteger(value)){
+      var inp = body.querySelector('input[name="eq' + pos + '"][value="' + value + '"]');
+      if (inp) inp.checked = true;
+    }
+  });
+  Object.keys(attempt.flags).forEach(function(pos){
+    if (attempt.flags[pos]){
+      var fb = body.querySelector('.flag-btn[data-pos="' + pos + '"]');
+      if (fb) fb.classList.add('on');
+    }
+  });
+
+  var strip = document.getElementById('qstrip');
+  /* keep the sticky strip flush under the real header height */
+  function syncHeaderHeight(){
+    var hd = document.getElementById('site-head');
+    if (hd) document.documentElement.style.setProperty('--hdr', hd.offsetHeight + 'px');
+  }
+  syncHeaderHeight();
+  window.addEventListener('resize', syncHeaderHeight);
+  function renderStrip(){
+    strip.innerHTML = attempt.order.map(function(qi, pos){
+      var cls = (attempt.answers[pos] != null ? 'ans' : '') + (attempt.flags[pos] ? ' flag' : '');
+      return '<button type="button" class="' + cls.trim() + '" data-pos="' + pos + '">' + (pos+1) + '</button>';
+    }).join('');
+    strip.querySelectorAll('button').forEach(function(b){
+      b.addEventListener('click', function(){
+        var el = document.getElementById('eq' + b.getAttribute('data-pos'));
+        if (!el) return;
+        var hd = document.getElementById('site-head');
+        var y = el.getBoundingClientRect().top + window.pageYOffset - (hd ? hd.offsetHeight : 0) - strip.offsetHeight - 12;
+        window.scrollTo({top: Math.max(0, y), behavior: 'smooth'});
+      });
+    });
+    document.getElementById('answered-count').textContent = 'جاوبت ' + answeredCount() + ' من 50';
+  }
+  renderStrip();
+
+  body.addEventListener('input', function(e){
+    if (e.target.type !== 'text' || !e.target.classList.contains('matlab-type-input')) return;
+    var pos = parseInt(e.target.name.slice(2),10), v = e.target.value.trim();
+    if (v) attempt.answers[pos] = v; else delete attempt.answers[pos];
+    var button = strip.querySelector('button[data-pos="' + pos + '"]');
+    if (button) button.classList.toggle('ans', !!v);
+    document.getElementById('answered-count').textContent = 'جاوبت ' + answeredCount() + ' من 50';
+    saveAttempt();
+  });
+  body.addEventListener('change', function(e){
+    var nm = e.target.name;
+    if (e.target.type === 'radio' && nm && nm.indexOf('eq') === 0){
+      attempt.answers[parseInt(nm.slice(2), 10)] = parseInt(e.target.value, 10);
+      saveAttempt(); renderStrip();
+    }
+  });
+  body.addEventListener('click', function(e){
+    var fb = e.target.closest('.flag-btn');
+    if (!fb) return;
+    var pos = fb.getAttribute('data-pos');
+    attempt.flags[pos] = !attempt.flags[pos];
+    if (!attempt.flags[pos]) delete attempt.flags[pos];
+    fb.classList.toggle('on');
+    saveAttempt(); renderStrip();
+  });
+
+  var tEl = document.getElementById('timer');
+  function tick(){
+    var remaining = Math.max(0, Math.round((attempt.endsAt - Date.now()) / 1000));
+    var mm = Math.floor(remaining/60), ss = remaining%60;
+    tEl.textContent = '⏱ ' + mm + ':' + (ss < 10 ? '0' : '') + ss;
+    if (remaining <= 0){ clearInterval(examTimer); submit(true); }
+  }
+  examTimer = setInterval(tick, 1000); tick();
+
+  function submit(auto){
+    if (submitted) return;
+    var n = answeredCount();
+    if (!auto && n < 50){
+      if (!window.confirm('جاوبت على ' + n + ' من 50 سؤال. تسلّم الاختبار؟')) return;
+    }
+    submitted = true;
+    clearInterval(examTimer);
+    var score = 0, perCat = {};
+    attempt.order.forEach(function(qi, pos){
+      var q = qs[qi], ok = matlabIsCorrect(q, attempt.answers[pos]);
+      if (ok) score++;
+      var c = m.mock ? q.mockPart : q.cat; perCat[c] = perCat[c] || {n:0, ok:0};
+      perCat[c].n++; if (ok) perCat[c].ok++;
+    });
+    var pct = Math.round(score / 50 * 100);
+    var pp = prog();
+    if (pp.examBest[m.id] == null || pct > pp.examBest[m.id]) pp.examBest[m.id] = pct;
+    delete pp.examAttempt[m.id]; saveProg(pp);
+
+    var catRows = Object.keys(perCat).map(function(c){
+      return '<div class="progress-row"><span class="lbl">' + esc((m.mock ? MATLAB_MOCK_PARTS[c] : MATLAB_CATS_AR[c]) || c) + '</span>' +
+        '<span class="p-bar"><div style="width:' + Math.round(perCat[c].ok/perCat[c].n*100) + '%"></div></span>' +
+        '<span class="pct">' + perCat[c].ok + '/' + perCat[c].n + '</span></div>';
+    }).join('');
+    var reviewHtml = attempt.order.map(function(qi, pos){
+      var q = qs[qi];
+      var yours = attempt.answers[pos];
+      var ok = matlabIsCorrect(q, yours);
+      var reviewOrder = attempt.optOrder[qi];
+      var opts = q.typed ? '<div>Correct name: <strong><bdi>' + esc(q.model) + '</bdi></strong></div>' +
+        (yours ? '<div>Your answer: <bdi>' + esc(yours) + '</bdi></div>' : '') : reviewOrder.map(function(j){
+        var o=q.options[j];
+        var mark = '';
+        if (j === q.answer) mark = ' <strong style="color:var(--ok)">✓ صحيح</strong>';
+        else if (j === yours) mark = ' <strong style="color:var(--bad)">✗ إجابتك</strong>';
+        return '<div style="margin-inline-start:14px">' + fmtInline(o) + mark + '</div>';
+      }).join('');
+      return '<div class="item"><strong>' + (ok ? '✓' : '✗') + ' ' + (pos+1) + '. ' + fmtInline(q.q) + '</strong>' +
+        (q.diagram || '') + (q.code ? '<div class="code">' + esc(q.code) + '</div>' : '') + opts +
+        (yours == null ? '<div style="margin-inline-start:14px;color:var(--warn)">ما جاوبت</div>' : '') +
+        (q.ar ? '<div class="ar" dir="rtl" lang="ar" style="color:var(--muted);margin-top:4px">' + esc(q.ar) + '</div>' : '') +
+        '</div>';
+    }).join('');
+    document.querySelector('.exam-bar').style.display = 'none';
+    strip.style.display = 'none';
+    body.innerHTML = '<div class="q-result"><div class="q-score">' + score + ' / 50</div><p>' + pct + '%</p>' +
+      '<p>' + (pct >= 80 ? 'ممتاز.' : pct >= 50 ? 'كويس، راجع إجاباتك تحت.' : 'ارجع للشرح وبعدها جرّب تاني.') + '</p></div>' +
+      '<h3 dir="rtl" lang="ar" style="text-align:right">النتيجة حسب نوع السؤال</h3>' + catRows +
+      '<h3 dir="rtl" lang="ar" style="text-align:right;margin-top:14px">مراجعة كل الأسئلة (50)</h3><div class="q-review">' + reviewHtml + '</div>' +
+      '<div style="margin-top:14px"><a class="btn" href="' + (m.mock ? '#/matlab/mock' : '#/matlab/exam/' + m.id) + '">أعد الاختبار</a> ' +
+      (m.mock ? '<a class="btn ghost" href="#/matlab/quiz">مركز الاختبارات</a>' : '<a class="btn ghost" href="#/matlab/module/' + m.id + '">صفحة الوحدة</a>') + '</div>';
+    document.querySelector('.exam-sec .q-banner').hidden = true;
+    enhanceCodeBlocks();
+    window.scrollTo(0, 0);
+  }
+  document.getElementById('exam-submit').addEventListener('click', function(){ submit(false); });
+  if (expiredOnLoad) submit(true);
+  else saveAttempt();
+}
+
+
+
+</script>
+<script data-preview-component="js/renderers/cheatsheet.js">
+/* Cheat sheet renderer. */
+/* ---------- cheat sheet ---------- */
+function cheatsheetView(){
+  var notes = [6,7].filter(matlabLectureLock).map(function(id){
+    return '<li>المحاضرة ' + (id===6 ? '٦' : '٧') + ': ' + matlabLectureLock(id).note + '.</li>';
+  }).join('');
+  var rows = CS_SORTED.map(function(c, i){
+    if(matlabLectureLock(c.m)) return '';
+    return '<tr data-i="' + i + '"><td><code>' + esc(c.cmd) + '</code></td>' +
+      '<td><code>' + esc(c.ex) + '</code></td>' +
+      '<td class="ar" dir="rtl" lang="ar">' + esc(c.ar) + '</td><td style="white-space:nowrap;color:var(--muted);font-size:.78rem">M' + c.m + '</td></tr>';
+  }).join('');
+  return '<nav class="back"><a href="#/matlab">← Dashboard</a></nav>' +
+    '<section><h2>MATLAB Command Cheat Sheet</h2>' +
+    (notes ? '<ul class="note" dir="rtl" lang="ar">' + notes + '</ul>' : '') +
+    '<input class="cs-search" id="cs-q" type="search" placeholder="Search a command or topic… / ابحث عن أمر…">' +
+    '<div class="cs-wrap"><table class="cs-table"><thead><tr><th>Command</th><th>Example</th><th class="ar">الشرح</th><th>Module</th></tr></thead>' +
+    '<tbody id="cs-body">' + rows + '</tbody></table></div>' +
+    '<p class="note" style="margin-top:10px">Grows with every lecture.</p></section>';
+}
+function bindCheatsheet(){
+  var q = document.getElementById('cs-q');
+  if (!q) return;
+  q.addEventListener('input', function(){
+    var needle = q.value.trim().toLowerCase();
+    document.querySelectorAll('#cs-body tr').forEach(function(tr){
+      var c = CS_SORTED[parseInt(tr.getAttribute('data-i'), 10)];
+      var hay = (c.cmd + ' ' + c.ex + ' ' + c.ar).toLowerCase();
+      tr.style.display = (!needle || hay.indexOf(needle) >= 0) ? '' : 'none';
+    });
+  });
+}
+
+</script>
+<script src="js/renderers/custom-tool.js?v=20261211051551-3d4fafa"></script>
+<script data-preview-component="js/renderers/trainer.js">
+/* MATLAB command trainer — custom tool mounted at #/matlab/trainer.
+   Registered here as M37_CUSTOM_TOOLS["matlab:trainer"]; the "trainer" section entry lives
+   in data/subjects/matlab.js, so the tab and routing come from the site's own router.
+   Chrome, theme, RTL/LTR page context and tokens are the site's; progress is stored under
+   the m37:matlab:trainer:v2 key. Data: data/subjects/matlab/trainer-data.js (lectures 1–6). */
+window.M37_CUSTOM_TOOLS = window.M37_CUSTOM_TOOLS || {};
+window.M37_CUSTOM_TOOLS["matlab:trainer"] = (function(){
+"use strict";
+
+var COMMANDS = (window.M37_TRAINER_DATA && window.M37_TRAINER_DATA.commands) || [];
+var OUTPUTS  = (window.M37_TRAINER_DATA && window.M37_TRAINER_DATA.outputs)  || [];
+
+var LEC_AR = {1:"محاضرة ١", 2:"محاضرة ٢", 3:"محاضرة ٣", 4:"محاضرة ٤", 5:"محاضرة ٥", 6:"محاضرة ٦"};
+var KIND_AR = {command:"أمر", variable:"متغير جاهز", value:"قيمة جاهزة", operator:"معامل", symbol:"رمز", shortcut:"اختصار", syntax:"صيغة كتابة"};
+var TYPE_PROMPT = {command:"اكتب الأمر (أو واحد من الأوامر):", variable:"اكتب اسم المتغير:", value:"اكتب القيمة:", operator:"اكتب المعامل:", symbol:"اكتب الرمز:", shortcut:"اكتب الاختصار:", syntax:"اكتب الصيغة:"};
+var DUE_MS = 48*60*60*1000; /* الإتقان بيرجع للمراجعة بعد ٤٨ ساعة */
+var STORE_KEY = "m37:matlab:trainer:v2";
+function kindOf(c){ return KIND_AR[c.kind||"command"]; }
+var lectures = [1,2,3,4,5,6];
+function allLectures(){ return {1:true, 2:true, 3:true, 4:true, 5:true, 6:true}; }
+var lecSet = allLectures();
+
+/* ---------- التخزين ---------- */
+var store, saveFailed=false;
+try{ store = JSON.parse(localStorage.getItem(STORE_KEY) || "{}"); }catch(e){ store = {}; saveFailed=true; }
+function save(){
+  try{ localStorage.setItem(STORE_KEY, JSON.stringify(store)); }
+  catch(e){ if(!saveFailed){ saveFailed=true; var b=document.getElementById("trSaveWarn"); if(b) b.classList.remove("tr-hidden"); } }
+}
+function getS(cmd){ return store[cmd] || {tr:0, tw:0, mr:0, mw:0, ms:0}; }
+/* الكتابة (free recall) وزنها ضعف الاختياري */
+function isMastered(s){ return (s.tr*2 + s.mr) >= 3 && (s.tr + s.mr) > (s.tw + s.mw); }
+function isDue(s){ return s.ms>0 && (Date.now()-s.ms) > DUE_MS; }
+function mark(cmd, ok, typed){
+  var s = getS(cmd);
+  if(typed){ ok ? s.tr++ : s.tw++; } else { ok ? s.mr++ : s.mw++; }
+  if(ok){ if(isMastered(s)) s.ms = Date.now(); }
+  else { s.ms = 0; } /* الغلط بيسقط الإتقان */
+  store[cmd] = s; save();
+}
+function statusOf(c){
+  var s = store[c.cmd]; if(!s || !s.ms) return "open";
+  return isDue(s) ? "due" : "mastered";
+}
+
+/* ---------- اختيار العناصر ---------- */
+function unlocked(item){ return !matlabLectureLock(item.m); }
+function pool(){ return COMMANDS.filter(function(c){ return unlocked(c) && lecSet[c.m]; }); }
+function weightOf(c){
+  var st = statusOf(c);
+  if(st==="mastered") return 0.3;
+  if(st==="due") return 2;
+  var s = store[c.cmd];
+  if(s && (s.tw+s.mw) > (s.tr+s.mr)) return 4; /* الغلطان أولى */
+  return 3;
+}
+function weightedPick(list, n){
+  var out=[], rest=list.slice();
+  while(out.length<n && rest.length){
+    var tot=0, i;
+    for(i=0;i<rest.length;i++) tot+=weightOf(rest[i]);
+    var r=Math.random()*tot, acc=0, pickIx=0;
+    for(i=0;i<rest.length;i++){ acc+=weightOf(rest[i]); if(r<=acc){ pickIx=i; break; } }
+    out.push(rest.splice(pickIx,1)[0]);
+  }
+  return out;
+}
+function shuffled(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;} return a; }
+/* المشتتات: من المحاضرات المختارة، نفس النوع أولاً، ونفس المحاضرة أولاً */
+function distractors(c, n){
+  var cand = pool().filter(function(x){ return x.cmd!==c.cmd; });
+  if(cand.length<n) cand = COMMANDS.filter(function(x){ return unlocked(x) && x.cmd!==c.cmd; });
+  var scored = cand.map(function(x){
+    var sc = Math.random();
+    if((x.kind||"command")===(c.kind||"command")) sc+=2;
+    if(x.m===c.m) sc+=1;
+    return {x:x, sc:sc};
+  }).sort(function(a,b){ return b.sc-a.sc; });
+  return scored.slice(0,n).map(function(o){ return o.x; });
+}
+
+/* ---------- القبول ---------- */
+function escT(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+function norm(s){ return String(s).toLowerCase().split("(")[0].replace(/\s+/g,""); }
+function accepted(c){
+  if(c.acc) return c.acc.map(norm);
+  var out=[];
+  c.cmd.split("/").forEach(function(p){
+    p=p.trim(); if(!p) return;
+    out.push(norm(p));
+    var first=p.split(/[\s(]/)[0];
+    if(first && first!==p) out.push(norm(first));
+  });
+  return out;
+}
+
+function snippet(code){
+  return '<pre class="code tr-snippet" dir="ltr" lang="en">'+escT(code)+'</pre>';
+}
+function example(c){
+  return c.exact ? snippet(c.ex) : '<div class="tr-ex"><code>'+escT(c.ex)+'</code></div>';
+}
+
+/* ---------- الهيكل ---------- */
+var mountEl = null;
+
+function homeHtml(){ return '<div class="tr" dir="rtl" lang="ar">' +
+'<div id="trHome">' +
+  '<div class="q-banner tr-hidden" id="trSaveWarn">المتصفح ده ما بيحفظ التقدم. صدّر تقدمك من الزر تحت عشان ما يضيع.</div>' +
+  '<div class="muted" style="margin-bottom:12px">محاضرات ١ لـ ٦ — احفظ الأوامر بالتكرار، وتدرّب على أسئلة النواتج بالإنجليزي.</div>' +
+  '<section>' +
+    '<h2>إتقانك حسب المحاضرة</h2>' +
+    '<div id="trLecBars"></div>' +
+    '<div class="muted" style="margin-top:10px" id="trMastery"></div>' +
+  '</section>' +
+  '<section>' +
+    '<h2>التدريب</h2>' +
+    '<div class="muted" style="margin-bottom:8px">اختار المحاضرات اللي عايز تشتغل عليها (أي تشكيلة):</div>' +
+    '<div class="tr-chips" id="trLecChips">' +
+      lectures.map(function(l){
+        var lock = matlabLectureLock(l);
+        return '<button type="button" class="tr-chip" data-lec="'+l+'"'+ (lock ? ' disabled aria-describedby="trLock'+l+'"' : '') + '>'+LEC_AR[l]+(lock ? ' · مقفولة' : '')+'</button>';
+      }).join('') +
+      '<button type="button" class="tr-chip" data-lec="0">الكل</button>' +
+    '</div>' +
+    '<div class="tr-modes">' +
+      '<button type="button" class="tr-mode" onclick="M37Trainer.startCards()"><b>بطاقات</b><span>الأمر وشرحه، وقيّم نفسك</span></button>' +
+      '<button type="button" class="tr-mode" onclick="M37Trainer.startQuiz()"><b>اختبار سريع</b><span>١٠ أسئلة اختيار من متعدد</span></button>' +
+      '<button type="button" class="tr-mode" onclick="M37Trainer.startType()"><b>اكتب الأمر</b><span>نشوف الشرح وأنت تكتب — وزنو أكبر</span></button>' +
+      '<button type="button" class="tr-mode" onclick="M37Trainer.startWeak()"><b>ركّز على ضعفك</b><span>الغلطان والمستحق للمراجعة</span></button>' +
+      '<button type="button" class="tr-mode wide" onclick="M37Trainer.startOut()"><b>شنو الناتج؟</b><span>أسئلة النواتج بالإنجليزي · ' + OUTPUTS.filter(unlocked).length + ' سؤال</span></button>' +
+    '</div>' +
+  '</section>' +
+  (matlabLectureLock(6) ? '' : '<section>' +
+    '<details><summary>أوامر قديمة في سلايدات المحاضرة ٦</summary>' +
+    '<p><bdi dir="ltr">simple</bdi> اسم قديم للتبسيط. في MATLAB الحالي استخدم <bdi dir="ltr">simplify</bdi>.</p>' +
+    '<p>السلايدات بتعرض <bdi dir="ltr">ezplot</bdi> للرسم الرمزي. للرسم الجديد استخدم <bdi dir="ltr">fplot</bdi>.</p></details>' +
+  '</section>') + '<section>' +
+    '<h2>عناصر محتاجة مراجعة</h2>' +
+    '<ul class="tr-weak" id="trWeakList"></ul>' +
+  '</section>' +
+  '<section>' +
+    '<h2>التحكم في التقدم</h2>' +
+    '<div class="tr-tools">' +
+      '<button class="btn ghost tr-small" onclick="M37Trainer.exportProgress()">تصدير التقدم</button>' +
+      '<button class="btn ghost tr-small" onclick="document.getElementById(\'trImpFile\').click()">استيراد</button>' +
+      '<input type="file" id="trImpFile" accept=".json" style="display:none" onchange="M37Trainer.importProgress(this)">' +
+      '<button class="btn ghost tr-small" onclick="M37Trainer.resetProgress()">مسح التقدم</button>' +
+    '</div><p id="trImportError" class="q-banner tr-hidden" role="alert" lang="ar"></p>' +
+  '</section>' +
+'</div>' +
+'<div id="trStage" class="tr-hidden"></div>' +
+'</div>'; }
+
+function renderHome(){
+  document.getElementById("trHome").classList.remove("tr-hidden");
+  document.getElementById("trStage").classList.add("tr-hidden");
+  if(saveFailed) document.getElementById("trSaveWarn").classList.remove("tr-hidden");
+  var bars="", mastered=0, due=0, weak=[];
+  lectures.forEach(function(l){
+    var lock = matlabLectureLock(l);
+    if(lock){
+      bars += '<p class="note" id="trLock'+l+'"><strong>'+LEC_AR[l]+' مقفولة.</strong> '+lock.note+'.</p>';
+      return;
+    }
+    var set = COMMANDS.filter(function(c){return c.m===l;});
+    var md = set.filter(function(c){return statusOf(c)==="mastered";}).length;
+    bars += '<div class="tr-bar-row"><span class="tr-bar-nm">'+LEC_AR[l]+'</span><div class="p-bar"><div style="width:'+Math.round(md/set.length*100)+'%"></div></div><span class="tr-bar-pc">'+md+'/'+set.length+'</span></div>';
+  });
+  COMMANDS.filter(unlocked).forEach(function(c){
+    var st=statusOf(c);
+    if(st==="mastered") mastered++;
+    if(st==="due"){ due++; weak.push(c.cmd); }
+    var s=store[c.cmd];
+    if(s && !s.ms && (s.tw+s.mw)>(s.tr+s.mr)) weak.push(c.cmd);
+  });
+  document.getElementById("trLecBars").innerHTML = bars;
+  document.getElementById("trMastery").textContent =
+    mastered+" متقن من "+COMMANDS.filter(unlocked).length+" عنصر"+(due?" — "+due+" مستحق مراجعة (الإتقان بيرجع بعد ٤٨ ساعة)":"")+". الإتقان: ٣ نقاط صح — المكتوبة نقطتين والاختيارية نقطة — وأكتر من الغلطات، وأي غلطة بترجعو.";
+  var wl = document.getElementById("trWeakList");
+  wl.innerHTML = weak.length ? weak.map(function(c){return "<li>"+escT(c)+"</li>";}).join("") : "<li class='muted'>ما في عناصر ضعيفة لحد الآن — شغل مرتب</li>";
+}
+function syncChips(){
+  var all = lectures.every(function(l){return matlabLectureLock(l) || lecSet[l];});
+  document.querySelectorAll("#trLecChips .tr-chip").forEach(function(c){
+    var l = +c.dataset.lec, sel = l===0 ? all : !matlabLectureLock(l) && !!lecSet[l];
+    c.classList.toggle("on", sel);
+    c.setAttribute("aria-pressed", String(sel));
+  });
+}
+function bindChips(){
+  document.getElementById("trLecChips").addEventListener("click", function(e){
+    var b = e.target.closest(".tr-chip"); if(!b || b.disabled) return;
+    var l = +b.dataset.lec;
+    if(l===0){ lecSet = allLectures(); }
+    else{
+      var next = !lecSet[l];
+      var count = lectures.filter(function(k){return !matlabLectureLock(k) && lecSet[k];}).length;
+      if(!next && count===1) return;
+      lecSet[l] = next;
+    }
+    syncChips();
+  });
+  syncChips();
+}
+function backBtn(){ return '<button class="btn ghost" onclick="M37Trainer.renderHome()">رجوع</button>'; }
+function stage(html){
+  document.getElementById("trHome").classList.add("tr-hidden");
+  var s=document.getElementById("trStage");
+  s.classList.remove("tr-hidden", "tr-card-transition"); s.innerHTML=html;
+  window.scrollTo(0,0);
+}
+
+/* ---------- البطاقات ---------- */
+var cardDeck=[], cardIx=0, flipped=false, cardReadyAt=0;
+var CARD_TAP_MS = 400;
+function cardLocked(){ return performance.now() < cardReadyAt; }
+function startCards(){ cardDeck = weightedPick(pool(), pool().length); cardIx=0; cardReadyAt=0; showCard(); }
+function kindTag(c){
+  var st = statusOf(c);
+  var extra = st==="due" ? ' <span class="cat-tag tr-tag-due">مستحق مراجعة</span>' : (st==="mastered"?' <span class="cat-tag">متقن</span>':'');
+  return '<span class="cat-tag">'+kindOf(c)+'</span>'+extra;
+}
+function showCard(){
+  flipped=false;
+  var c = cardDeck[cardIx];
+  stage('<div class="cat-tag">'+LEC_AR[c.m]+' — بطاقة '+(cardIx+1)+' من '+cardDeck.length+'</div>'+
+    '<section class="tr-flip" onclick="M37Trainer.flipCard()" id="trFlip">'+
+      kindTag(c)+
+      '<div class="tr-cmd">'+escT(c.cmd)+'</div>'+
+      example(c)+
+      '<div class="muted" style="margin-top:10px">اضغط البطاقة عشان تشوف الشرح</div>'+
+    '</section>'+
+    '<div class="tr-row" id="trCardBtns">'+
+      (cardIx>0?'<button class="btn ghost" onclick="M37Trainer.prevCard()">السابق</button>':'')+
+      '<button class="btn" onclick="M37Trainer.nextCard()">'+(cardIx<cardDeck.length-1?'التالي':'خلصت')+'</button>'+
+      backBtn()+
+    '</div>');
+  if(cardLocked()){
+    var controls = document.getElementById("trCardBtns");
+    var stageEl = document.getElementById("trStage");
+    var buttons = controls.querySelectorAll("button");
+    stageEl.classList.add("tr-card-transition");
+    buttons.forEach(function(b){ b.disabled=true; });
+    setTimeout(function(){
+      if(controls.isConnected){
+        stageEl.classList.remove("tr-card-transition");
+        buttons.forEach(function(b){ b.disabled=false; });
+      }
+    }, Math.ceil(cardReadyAt-performance.now()));
+  }
+}
+function flipCard(){
+  if(flipped || cardLocked()) return; flipped=true;
+  var c = cardDeck[cardIx];
+  var f = document.getElementById("trFlip");
+  f.classList.add("flipped");
+  f.innerHTML =
+    kindTag(c)+
+    '<div class="tr-cmd">'+escT(c.cmd)+'</div>'+
+    '<div class="tr-ar">'+escT(c.ar)+'</div>'+
+    example(c);
+  document.getElementById("trCardBtns").innerHTML =
+    '<button class="btn" onclick="M37Trainer.cardKnow(true)">عارفو</button>'+
+    '<button class="btn ghost" onclick="M37Trainer.cardKnow(false)">ما عارفو</button>'+
+    '<button class="btn ghost" onclick="M37Trainer.nextCard()">تخطي</button>';
+}
+function cardKnow(ok){
+  if(!flipped || cardLocked()) return;
+  mark(cardDeck[cardIx].cmd, ok, false);
+  nextCard();
+}
+function nextCard(){
+  if(cardLocked()) return;
+  cardReadyAt=performance.now()+CARD_TAP_MS;
+  if(cardIx<cardDeck.length-1){ cardIx++; showCard(); } else renderHome();
+}
+function prevCard(){
+  if(!cardLocked() && cardIx>0){ cardReadyAt=performance.now()+CARD_TAP_MS; cardIx--; showCard(); }
+}
+
+/* ---------- الاختبار السريع ---------- */
+var quiz=[], quizIx=0, quizScore=0;
+function startQuiz(fromList){
+  var source = fromList ? fromList.filter(unlocked) : pool();
+  quiz = weightedPick(source, Math.min(10, source.length));
+  quizIx=0; quizScore=0; showQuiz();
+}
+function showQuiz(){
+  if(quizIx>=quiz.length){ return quizDone(); }
+  var c = quiz[quizIx];
+  var dir = Math.random()<0.5 ? 0 : 1;
+  var others = distractors(c, 3);
+  var opts, qHtml;
+  if(dir===0){
+    opts = shuffled([c].concat(others)).map(function(x){return {t:x.ar, ok:x===c, mono:false};});
+    var q0 = (c.kind && c.kind!=="command") ? 'شنو هو ده؟' : 'شنو بيعمل الأمر ده؟';
+    qHtml = '<div class="q-question">'+q0+'</div>'+kindTag(c)+'<div class="tr-cmd">'+escT(c.cmd)+'</div>';
+  }else{
+    opts = shuffled([c].concat(others)).map(function(x){return {t:x.cmd, ok:x===c, mono:true};});
+    var q1 = (c.kind && c.kind!=="command") ? 'أي واحد بيطابق الوصف ده؟' : 'أي أمر بيعمل الكلام ده؟';
+    qHtml = '<div class="q-question">'+q1+'</div><div class="tr-ar" style="margin-bottom:12px">'+escT(c.ar)+'</div>';
+  }
+  stage('<div class="cat-tag">'+LEC_AR[c.m]+' — سؤال '+(quizIx+1)+' من '+quiz.length+'</div>'+
+    '<section>'+qHtml+
+    opts.map(function(o){ return '<button class="q-opt '+(o.mono?'tr-qopt-mono':'tr-qopt-ar')+'" data-ok="'+(o.ok?1:0)+'" onclick="M37Trainer.answer(this)">'+escT(o.t)+'</button>'; }).join("")+
+    '<div class="ar-box" id="trWhy"></div>'+
+    '</section><div class="tr-row">'+backBtn()+'</div>');
+}
+function answer(btn){
+  if(!btn || btn.disabled || !btn.isConnected) return;
+  var ok = btn.dataset.ok==="1";
+  var c = quiz[quizIx];
+  mark(c.cmd, ok, false);
+  btn.parentNode.querySelectorAll(".q-opt").forEach(function(o){
+    o.disabled=true;
+    if(o.dataset.ok==="1") o.classList.add("correct");
+  });
+  if(!ok) btn.classList.add("wrong");
+  if(ok) quizScore++;
+  var why = document.getElementById("trWhy");
+  why.style.display="block";
+  why.innerHTML = '<code>'+escT(c.cmd)+'</code> — '+escT(c.ar)+example(c);
+  var nxt = document.createElement("button");
+  nxt.className="btn"; nxt.style.marginTop="12px";
+  nxt.textContent = quizIx<quiz.length-1 ? "السؤال الجاي" : "النتيجة";
+  nxt.onclick=function(){ quizIx++; showQuiz(); };
+  btn.parentNode.appendChild(nxt);
+}
+function verdict(pct){ return pct>=80 ? "ممتاز، شغل نضيف" : pct>=50 ? "كويس، راجع الغلطات وحاول تاني" : "تحتاج مراجعة — جرب البطاقات الأول"; }
+function quizDone(){
+  var pct = Math.round(quizScore/quiz.length*100);
+  stage('<section><div class="q-result">'+
+    '<div class="muted">نتيجتك</div><div class="q-score">'+quizScore+' / '+quiz.length+' ('+pct+'%)</div>'+
+    '<div class="tr-ar" style="margin-top:8px">'+verdict(pct)+'</div>'+
+    '</div></section><div class="tr-row"><button class="btn" onclick="M37Trainer.startQuiz()">جولة جديدة</button>'+backBtn()+'</div>');
+}
+
+/* ---------- اكتب الأمر ---------- */
+var typeList=[], typeIx=0, typeScore=0;
+function startType(fromList){
+  var source = fromList ? fromList.filter(unlocked) : pool();
+  typeList = weightedPick(source, Math.min(10, source.length));
+  typeIx=0; typeScore=0; showType();
+}
+function showType(){
+  if(typeIx>=typeList.length){ return typeDone(); }
+  var c = typeList[typeIx];
+  var prompt = c.prompt || TYPE_PROMPT[c.kind||"command"];
+  stage('<div class="cat-tag">'+LEC_AR[c.m]+' — '+(typeIx+1)+' من '+typeList.length+'</div>'+
+    '<section>'+kindTag(c)+(c.exact ? '' : '<div class="tr-ar">'+escT(c.ar)+'</div>')+
+    '<label for="trAns" class="tr-type-prompt">'+escT(prompt)+'</label>'+
+    (c.blank ? snippet(c.blank)+'<p class="muted">اكتب الجزء الناقص بس، ما السطر كامل.</p>' : '')+
+    '<input type="text" id="trAns" class="cs-search" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="..." onkeydown="if(event.key===\'Enter\')M37Trainer.checkType()">'+
+    '<div class="tr-row" id="trTypeActions"><button class="btn" onclick="M37Trainer.checkType()">تحقق</button>'+
+    '<button class="btn ghost" onclick="M37Trainer.skipType()">ما عارف</button></div>'+
+    '<div id="trFb" aria-live="polite" style="margin-top:12px"></div></section><div class="tr-row">'+backBtn()+'</div>');
+  setTimeout(function(){ var i=document.getElementById("trAns"); if(i && !i.disabled) i.focus(); },50);
+}
+function submitType(skip){
+  var input = document.getElementById("trAns");
+  if(!input || input.disabled || document.getElementById("trStage").classList.contains("tr-hidden")) return;
+  input.disabled = true;
+  document.querySelectorAll("#trTypeActions button").forEach(function(b){b.disabled=true;});
+  var c = typeList[typeIx];
+  /* New entries check only the declared case-sensitive vocabulary or missing bit.
+     The old command-name exercises keep their existing normalization and aliases. */
+  var ok = !skip && (c.exact ? c.exact.includes(input.value.trim()) : accepted(c).includes(norm(input.value)));
+  mark(c.cmd, ok, true);
+  if(ok) typeScore++;
+  typeFb(ok, c);
+}
+function checkType(){ submitType(false); }
+function skipType(){ submitType(true); }
+function typeFb(ok, c){
+  document.getElementById("trFb").innerHTML =
+    '<div style="color:var(--'+(ok?'ok':'bad')+');font-weight:700">'+(ok?"صح":"غلط")+'</div>'+
+    '<div class="tr-cmd">'+escT(c.blank ? c.exact[0] : c.cmd)+'</div>'+
+    (c.exact ? '<div class="tr-ar">'+escT(c.ar)+'</div>' : '')+
+    (c.reveal ? snippet(c.reveal) : example(c));
+  var nxt=document.createElement("button");
+  nxt.className="btn"; nxt.style.marginTop="10px";
+  nxt.textContent = typeIx<typeList.length-1 ? "الجاي" : "النتيجة";
+  nxt.onclick=function(){ typeIx++; showType(); };
+  document.getElementById("trFb").appendChild(nxt);
+}
+function typeDone(){
+  var pct = Math.round(typeScore/typeList.length*100);
+  stage('<section><div class="q-result">'+
+    '<div class="muted">نتيجتك</div><div class="q-score">'+typeScore+' / '+typeList.length+' ('+pct+'%)</div>'+
+    '<div class="tr-ar" style="margin-top:8px">'+verdict(pct)+'</div>'+
+    '</div></section><div class="tr-row"><button class="btn" onclick="M37Trainer.startType()">جولة جديدة</button>'+backBtn()+'</div>');
+}
+
+/* ---------- ركّز على ضعفك ---------- */
+var weakList=[];
+function startWeak(){
+  weakList = pool().filter(function(c){
+    var s=store[c.cmd];
+    return statusOf(c)==="due" || (s && !s.ms && (s.tw+s.mw)>(s.tr+s.mr));
+  });
+  if(!weakList.length){
+    stage('<section><div class="tr-ar">ما في عناصر ضعيفة أو مستحقة للمراجعة في الاختيار ده. حلك نضيف — جرب اختبار سريع.</div></section><div class="tr-row">'+backBtn()+'</div>');
+    return;
+  }
+  stage('<section><div class="tr-ar" style="margin-bottom:10px">عندك '+weakList.length+' عنصر محتاجين شغل (غلطان أو مستحق مراجعة). اختار طريقة المراجعة:</div>'+
+    '<div class="tr-row"><button class="btn" onclick="M37Trainer.startQuiz(M37Trainer.weakList)">اختبار فيهم</button>'+
+    '<button class="btn" onclick="M37Trainer.startType(M37Trainer.weakList)">اكتبهم</button>'+
+    '<button class="btn ghost" onclick="M37Trainer.startWeakCards()">بطاقاتهم</button>'+backBtn()+'</div></section>');
+}
+function startWeakCards(){ cardDeck=weightedPick(weakList,weakList.length); cardIx=0; cardReadyAt=0; showCard(); }
+
+/* ---------- تصدير واستيراد ومسح ---------- */
+function exportProgress(){
+  var blob = new Blob([JSON.stringify(store,null,1)], {type:"application/json"});
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "matlab-trainer-progress.json";
+  a.click();
+}
+function validProgress(d){
+  if(!d || typeof d!=="object" || Array.isArray(d)) return false;
+  var ids = new Set(COMMANDS.map(function(c){return c.cmd;}));
+  var fields = ["tr", "tw", "mr", "mw", "ms"];
+  return Object.keys(d).every(function(id){
+    var row = d[id];
+    return ids.has(id) && row && typeof row==="object" && !Array.isArray(row) &&
+      Object.keys(row).length===fields.length && fields.every(function(k){
+        return Object.prototype.hasOwnProperty.call(row,k) && Number.isSafeInteger(row[k]) && row[k]>=0;
+      });
+  });
+}
+function importError(message){
+  var box = document.getElementById("trImportError");
+  if(!box) return;
+  box.textContent = message;
+  box.classList.toggle("tr-hidden", !message);
+}
+var importRun=0;
+function importProgress(inp){
+  var f = inp.files && inp.files[0]; if(!f) return;
+  var run=++importRun, r = new FileReader();
+  importError("");
+  function reject(){
+    if(run===importRun) importError("الملف ده ما نسخة صالحة من تقدّم مدرب الأوامر. تقدّمك ما اتغيّر.");
+  }
+  r.onload = function(){
+    if(run!==importRun) return;
+    var d;
+    try{ d = JSON.parse(r.result); }catch(e){ reject(); return; }
+    if(!validProgress(d)){ reject(); return; }
+    if(!Object.keys(d).length && Object.keys(store || {}).length){
+      importError("الملف ده ما فيه أي تقدّم. تقدّمك الحالي ما اتغيّر.");
+      return;
+    }
+    store = d; save(); renderHome();
+  };
+  r.onerror = reject;
+  r.readAsText(f);
+  inp.value="";
+}
+function resetProgress(){
+  if(confirm("بتمسح تقدمك كلو. متأكد؟")){ store={}; save(); renderHome(); }
+}
+
+/* ---------- شنو الناتج؟ (أسئلة Output من بنك المحاضرات) ---------- */
+var outList=[], outIx=0, outScore=0;
+function outPool(){ return OUTPUTS.filter(function(o){ return unlocked(o) && lecSet[o.m]; }); }
+function startOut(fromList){
+  var src = fromList ? fromList.filter(unlocked) : outPool();
+  outList = shuffled(src).slice(0, Math.min(10, src.length));
+  outIx=0; outScore=0; showOut();
+}
+function qWithCode(q){
+  /* النص الإنجليزي، والكود بين backticks بيطلع بخط monospace */
+  return escT(q).split('`').map(function(seg,i){
+    return i%2===1 ? '<span class="tr-icode">'+seg+'</span>' : seg;
+  }).join('');
+}
+function showOut(){
+  if(outIx>=outList.length){ return outDone(); }
+  var o = outList[outIx];
+  var opts = o.opts.map(function(t,ix){ return {t:t.t, mono:t.mono || !/[؀-ۿ]/.test(t.t), ok:ix===o.a}; });
+  /* الخيارات بتتخلط لكن بتفضل نفس النوع */
+  opts = shuffled(opts);
+  stage('<div class="cat-tag">'+LEC_AR[o.m]+' — سؤال '+(outIx+1)+' من '+outList.length+'</div>'+
+    '<section>'+
+    '<div class="q-question" dir="ltr" lang="en" style="text-align:left;font-size:1.02rem">'+qWithCode(o.q)+'</div>'+
+    (o.code ? snippet(o.code) : '')+
+    opts.map(function(p){ return '<button class="q-opt '+(p.mono?'tr-qopt-mono':'tr-qopt-ar')+'" data-ok="'+(p.ok?1:0)+'" onclick="M37Trainer.answerOut(this)">'+escT(p.t)+'</button>'; }).join('')+
+    '<div class="ar-box" id="trWhyO"></div>'+
+    '</section><div class="tr-row">'+backBtn()+'</div>');
+}
+function answerOut(btn){
+  if(!btn || btn.disabled || !btn.isConnected) return;
+  var ok = btn.dataset.ok==="1";
+  var o = outList[outIx];
+  btn.parentNode.querySelectorAll(".q-opt").forEach(function(x){
+    x.disabled=true;
+    if(x.dataset.ok==="1") x.classList.add("correct");
+  });
+  if(!ok) btn.classList.add("wrong");
+  if(ok) outScore++;
+  var why = document.getElementById("trWhyO");
+  why.style.display="block";
+  why.textContent = o.ar;
+  var nxt = document.createElement("button");
+  nxt.className="btn"; nxt.style.marginTop="12px";
+  nxt.textContent = outIx<outList.length-1 ? "السؤال الجاي" : "النتيجة";
+  nxt.onclick=function(){ outIx++; showOut(); };
+  btn.parentNode.appendChild(nxt);
+}
+function outDone(){
+  var pct = Math.round(outScore/outList.length*100);
+  stage('<section><div class="q-result">'+
+    '<div class="muted">نتيجتك</div><div class="q-score">'+outScore+' / '+outList.length+' ('+pct+'%)</div>'+
+    '<div class="tr-ar" style="margin-top:8px">'+verdict(pct)+'</div>'+
+    '</div></section><div class="tr-row"><button class="btn" onclick="M37Trainer.startOut()">جولة جديدة</button>'+backBtn()+'</div>');
+}
+
+/* ---------- public API + mount ---------- */
+window.M37Trainer = {
+  renderHome: renderHome,
+  startCards: startCards, flipCard: flipCard, cardKnow: cardKnow, nextCard: nextCard, prevCard: prevCard,
+  startQuiz: startQuiz, answer: answer,
+  startType: startType, checkType: checkType, skipType: skipType,
+  startWeak: startWeak, startWeakCards: startWeakCards,
+  exportProgress: exportProgress, importProgress: importProgress, resetProgress: resetProgress,
+  startOut: startOut, answerOut: answerOut,
+  /* exposed so the weak-mode buttons can pass the current weak list */
+  get weakList(){ return weakList; }
+};
+
+return function mount(el){
+  mountEl = el;
+  el.innerHTML = homeHtml();
+  bindChips();
+  renderHome();
+};
+})();
+
+</script>
+<script src="js/renderers/home.js?v=20261211051551-3d4fafa"></script>
+<script data-preview-component="js/app.js">
+/* Mechanics 37 - SPA shell: theme, shared header/footer, hash router (#/subject-id/section-id).
+   Tabs are generated from each subject's sections array - nothing is hardcoded per subject. */
+(function(){
+"use strict";
+
+/* ---------- theme (persisted) ---------- */
+var root = document.documentElement;
+function isDark(){
+  var t = root.getAttribute('data-theme');
+  if (t) return t === 'dark';
+  var saved = M37Store.getTheme();
+  if (saved) return saved === 'dark';
+  return window.matchMedia('(prefers-color-scheme: dark)').matches;
+}
+function syncThemeBtn(){
+  var b = document.getElementById('theme-toggle');
+  if (!b) return;
+  var d = isDark();
+  var sun = b.querySelector('.ic-sun'), moon = b.querySelector('.ic-moon');
+  if (sun) sun.style.display = d ? 'block' : 'none';
+  if (moon) moon.style.display = d ? 'none' : 'block';
+  b.setAttribute('aria-pressed', d ? 'true' : 'false');
+}
+document.addEventListener('click', function(e){
+  var b = e.target && e.target.closest ? e.target.closest('#theme-toggle') : null;
+  if (!b) return;
+  var d = !isDark();
+  root.setAttribute('data-theme', d ? 'dark' : 'light');
+  M37Store.setTheme(d ? 'dark' : 'light');
+  syncThemeBtn();
+});
+if (window.matchMedia) window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', syncThemeBtn);
+(function initTheme(){
+  var saved = M37Store.getTheme();
+  if (saved) root.setAttribute('data-theme', saved);
+})();
+
+/* ---------- emblem hydration (single shared copy in js/assets.js) ---------- */
+function hydrateEmblems(scope){
+  (scope || document).querySelectorAll('img[data-emblem]').forEach(function(img){
+    img.src = window.M37_EMBLEM;
+  });
+}
+
+var THEME_BTN = '<button class="theme-btn" id="theme-toggle" type="button" aria-label="تبديل الوضع الفاتح والداكن" aria-pressed="false"><svg class="ic-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="ic-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M19.4 4.6l-1.8 1.8M6.4 17.6l-1.8 1.8"/></svg><span class="theme-mobile-label" aria-hidden="true" lang="ar">المظهر</span></button>';
+
+function brandHtml(sub){
+  return '<a class="brand" href="#/" aria-label="صفحة ميكانيكا ٣٧"><span class="brand-emblem"><img src="" data-emblem alt="شعار دفعة ميكانيكا ٣٧"></span>' +
+    '<span><span class="brand-name">صفحة ميكانيكا ٣٧</span><br>' +
+    '<span class="brand-sub"><span class="latin">SUST <span class="sep">|</span> MECHANICS</span><span class="brand-context"> · ' + sub + '</span></span></span></a>';
+}
+
+var MOBILE_MENU = '<button class="mobile-nav-btn" type="button" aria-expanded="false" aria-controls="mobile-nav-panel" lang="ar"><span aria-hidden="true">☰</span> القائمة</button>';
+function headerPanel(html){return MOBILE_MENU+'<div class="mobile-nav-panel" id="mobile-nav-panel">'+html+'</div>';}
+
+/* ---------- home header ---------- */
+function homeHeaderHtml(){
+  return '<div class="wrap topbar-in">' +
+    brandHtml('مواد السمستر في مكان واحد') +
+    headerPanel('<span class="count-badge" id="count-badge" role="status"></span>'+THEME_BTN) +
+  '</div>';
+}
+
+/* ---------- subject header: tabs generated from subject.sections ---------- */
+function subjectHeaderHtml(subj){
+  var isMatlab = subj.id === 'matlab';
+  var ddMenu = '';
+  var tabs = subj.sections.map(function(sec){
+    if (sec.type === 'modules'){
+      var items = (subj.modules || []).map(function(m){
+        return '<a href="#/' + subj.id + '/module/' + m.id + '"' + (isMatlab ? '' : m.navLabel ? ' dir="rtl" lang="ar"' : '') + '>' + (isMatlab && typeof matlabLectureTitle === 'function' ? matlabLectureTitle(m) : esc(m.navLabel || m.title)) + '</a>';
+      }).join('');
+      /* menu lives outside the scrolling nav strip: overflow-x on the strip would clip it on mobile */
+      ddMenu = '<span class="dd-menu" id="dd-menu" role="menu">' + items + '</span>';
+      return '<span class="dd"><button class="dd-btn" id="dd-btn" type="button" aria-haspopup="true" aria-expanded="false">' + esc(sec.title) + ' ▾</button></span>';
+    }
+    var href = (sec.id === 'dashboard') ? '#/' + subj.id : '#/' + subj.id + '/' + sec.id;
+    return '<a href="' + href + '">' + esc(sec.title) + '</a>';
+  }).join('');
+  return '<div class="wrap topbar-in">' +
+    brandHtml(esc(subj.title)) +
+    headerPanel('<nav class="topnav"' + (isMatlab ? ' lang="ar" aria-label="التنقل في مقرر MATLAB"' : ' aria-label="Subject navigation"') + '>' + tabs +
+      '<a href="#/">اللوحة الرئيسية</a>' +
+    '</nav>' + ddMenu + THEME_BTN) +
+  '</div>';
+}
+
+var chromeListeners;
+function bindDropdown(){
+  if(chromeListeners) chromeListeners.abort();
+  chromeListeners=new AbortController();
+  var listeners={signal:chromeListeners.signal};
+  var toggle=head.querySelector('.mobile-nav-btn'), panel=head.querySelector('.mobile-nav-panel');
+  var b=head.querySelector('#dd-btn'), m=head.querySelector('#dd-menu');
+  function closeModules(){if(b){m.classList.remove('open');b.setAttribute('aria-expanded','false');}}
+  function closePanel(){toggle.setAttribute('aria-expanded','false');closeModules();}
+  toggle.addEventListener('click',function(){
+    if(toggle.getAttribute('aria-expanded')==='true') closePanel();
+    else toggle.setAttribute('aria-expanded','true');
+  },listeners);
+  if(b) b.addEventListener('click', function(){
+    var open=m.classList.toggle('open');
+    if(open && window.matchMedia('(min-width:1021px)').matches){
+      var hr=head.getBoundingClientRect(), br=b.getBoundingClientRect();
+      m.style.top=(br.bottom-hr.top)+'px';
+      m.style.insetInlineStart=(getComputedStyle(m).direction==='rtl' ? hr.right-br.right : br.left-hr.left)+'px';
+    }else{
+      m.style.top='';m.style.insetInlineStart='';
+    }
+    b.setAttribute('aria-expanded',String(open));
+  },listeners);
+  document.addEventListener('click',function(e){
+    if(!head.contains(e.target) || panel.contains(e.target) && e.target.closest('a')) closePanel();
+    else if(b && !b.contains(e.target) && !m.contains(e.target)) closeModules();
+  },listeners);
+  document.addEventListener('keydown',function(e){
+    if(e.key!=='Escape') return;
+    if(b && m.classList.contains('open')){closeModules();b.focus();}
+    else if(toggle.getAttribute('aria-expanded')==='true'){closePanel();toggle.focus();}
+  },listeners);
+}
+
+/* ---------- shared chrome helpers ---------- */
+var head = document.getElementById('site-head');
+var app = document.getElementById('app');
+var HOME_TITLE = 'صفحة ميكانيكا ٣٧ | SUST Mechanics — Batch 37';
+
+function setChrome(mode, subj){
+  head.className = 'topbar ' + mode;
+  app.className = 'wrap ' + mode;
+  if (subj) {head.dataset.subject = subj.id; app.dataset.subject = subj.id;}
+  else {delete head.dataset.subject; delete app.dataset.subject;}
+  head.innerHTML = (mode === 'm37home') ? homeHeaderHtml() : subjectHeaderHtml(subj);
+  hydrateEmblems(head);
+  syncThemeBtn();
+  bindDropdown();
+}
+
+function go(html, t){
+  app.innerHTML = html;
+  document.title = t ? t + ' | Mechanics 37' : HOME_TITLE;
+  window.scrollTo(0,0);
+  markScrollable();
+}
+
+/* ---------- home route ---------- */
+function goHome(){
+  setChrome('m37home');
+  document.documentElement.lang = 'ar';
+  document.documentElement.dir = 'rtl';
+  go(homeView());
+  document.title = HOME_TITLE;
+  hydrateEmblems(app);
+  initHome();
+}
+
+/* ---------- subject routing ---------- */
+function routeSubject(subj, parts){
+  setChrome('m37hub', subj);
+  document.documentElement.lang = 'en';
+  document.documentElement.dir = 'ltr';
+  if (typeof subj.render === 'function'){
+    /* a subject may draw its own views (parts = route segments after the subject id) */
+    var out = subj.render(parts);
+    if (out){ go(out.html, out.title); return; }
+    location.replace('#/' + subj.id); return;
+  }
+  var sec = parts[0] || 'dashboard';
+  if(subj.id === 'matlab'){
+    var lockedId = sec === 'block-names' || sec === 'mock' ? 7 :
+      /^(module|practice|exam)$/.test(sec) ? parseInt(parts[1], 10) : 0;
+    var lockedModule = matlabLectureLock(lockedId) && modById(lockedId);
+    if(lockedModule){
+      var lockTitle = sec === 'block-names' ? 'تدريب أسماء البلوكات · محاضرة ٧' : sec === 'mock' ? 'الاختبار الشامل' : matlabLectureTitle(lockedModule);
+      var lockMessage = sec === 'mock' ? 'الاختبار بفتح مع المحاضرة ٧ يوم الأحد ٢٧ ديسمبر ٢٠٢٦' : '';
+      go(matlabLockView(lockedId, lockTitle, lockMessage), lockedModule.navLabel);
+      afterRender(); return;
+    }
+  }
+  if (sec === 'dashboard'){ go(dashboardView(), 'لوحة المقرر'); afterRender(); return; }
+  if (sec === 'module' && parts[1]){
+    var m = modById(parseInt(parts[1], 10));
+    if (m){ go(moduleView(m), m.navLabel || m.title); afterRender(); bindMarkRead(m); bindFlashcards(); return; }
+  }
+  if (sec === 'quiz'){ go(quizCenterView(), 'مركز الاختبارات'); afterRender(); return; }
+  if (sec === 'practice' && parts[1]){
+    var m2 = modById(parseInt(parts[1], 10));
+    if (m2){
+      if (parts[2] != null){ go(runPractice(m2, parseInt(parts[2], 10)), 'التدريب ' + (parseInt(parts[2], 10)+1) + ' · الوحدة ' + m2.id); afterRender(); practiceEngine(m2, parseInt(parts[2], 10)); }
+      else { go(practiceHomeView(m2), 'تدريبات الوحدة ' + m2.id); afterRender(); }
+      return;
+    }
+  }
+  if (sec === 'block-names'){ go(matlabBlockPracticeView(), 'كتابة أسماء البلوكات'); afterRender(); matlabBlockPracticeEngine(); return; }
+  if (sec === 'mock'){
+    var mock = matlabMock();
+    if (mock) { go(examView(mock), 'اختبار شامل'); afterRender(); examEngine(mock); }
+    else { go(quizCenterView(), 'مركز الاختبارات'); afterRender(); }
+    return;
+  }
+  if (sec === 'exam' && parts[1]){
+    var m3 = modById(parseInt(parts[1], 10));
+    if (m3){ go(examView(m3), 'اختبار الوحدة ' + m3.id); afterRender(); examEngine(m3); return; }
+  }
+  if (sec === 'cheatsheet'){ go(cheatsheetView(), 'ملخص الأوامر'); afterRender(); bindCheatsheet(); return; }
+  var secDef = subj.sections.find(function(s){ return s.id === sec; });
+  if (secDef && secDef.type === 'custom'){ go(customToolView(subj, secDef), secDef.title); afterRender(); mountCustomTool(subj, secDef); return; }
+  location.replace('#/' + subj.id);
+}
+
+/* ---------- router ---------- */
+function route(){
+  if (window.examTimer){ clearInterval(examTimer); examTimer = null; }
+  var h = location.hash.replace(/^#\/?/, '');
+  /* legacy hub hashes from the pre-SPA site */
+  var legacy = h.match(/^(m|practice|exam|quiz|cheatsheet)(\/|$)(.*)$/);
+  if (legacy){
+    var rest = legacy[3] ? '/' + legacy[3] : '';
+    var mapped = (legacy[1] === 'm' ? 'module' : legacy[1]) + rest;
+    location.replace('#/matlab/' + mapped);
+    return;
+  }
+  var parts = h.split('/').filter(function(x){ return x; });
+  if (!parts.length){ goHome(); return; }
+  var entry = window.M37_REGISTRY.byId(parts[0]);
+  if (!entry || !entry.open){ location.replace('#/'); return; }
+  var data = window['M37_SUBJECT_' + entry.id.toUpperCase().replace(/-/g, '_')];
+  if (!data || !data.sections){ location.replace('#/'); return; }
+  var subj = Object.assign({}, entry, data);
+  routeSubject(subj, parts.slice(1));
+}
+
+/* same-page in-app links (href equals current hash) fire no hashchange - re-run the router so they still work (e.g. exam-result Retake) */
+document.addEventListener('click', function(e){
+  var a = e.target && e.target.closest ? e.target.closest('a[href^="#/"]') : null;
+  if (a && a.getAttribute('href') === location.hash){ e.preventDefault(); route(); }
+});
+window.addEventListener('hashchange', route);
+var releaseTimer, releaseMark;
+function checkMatlabReleases(){
+  clearTimeout(releaseTimer);
+  var pending = [6,7].map(matlabLectureLock).filter(Boolean);
+  var marker = pending.length;
+  if(releaseMark!==undefined && marker!==releaseMark && app.dataset.subject==='matlab'){
+    var section = location.hash.split('/')[2] || 'dashboard';
+    var trainerHome = section==='trainer' && app.querySelector('#trHome:not(.tr-hidden)');
+    if(trainerHome || /^(dashboard|quiz|cheatsheet)$/.test(section) || app.querySelector('.matlab-locked-page')) route();
+  }
+  releaseMark = marker;
+  if(pending.length) releaseTimer = setTimeout(checkMatlabReleases, Math.min(2147483647,Math.max(0,pending[0].at-Date.now())));
+}
+window.addEventListener('pageshow', checkMatlabReleases);
+document.addEventListener('visibilitychange', function(){ if(!document.hidden) checkMatlabReleases(); });
+route();
+checkMatlabReleases();
+})();
+
+
+
+</script>
+</body>
+</html>
