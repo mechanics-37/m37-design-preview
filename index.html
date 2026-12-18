@@ -69,6 +69,14 @@
   .m37hub[data-subject="heat-mass-transfer"] .hm3-note { border:1px solid var(--line); border-radius:8px; margin:10px 0; }
   .m37hub[data-subject="heat-mass-transfer"] .hm3-note summary { cursor:pointer; padding:10px; min-height:44px; }
   .m37hub[data-subject="heat-mass-transfer"] .hm3-note > div { padding:0 10px 10px; }
+
+  .hm3-authored :is(ol,ul){padding-inline-start:1.25em; margin:8px 0 15px;}
+  .hm3-authored li{margin-block:5px; overflow-wrap:anywhere;}
+  .hm3-authored .hm3-unit{white-space:nowrap;}
+  .hm3-authored .hm3-inline{font-variant-numeric:tabular-nums;}
+  .hm3-authored .hm3-math math{font-size:1.12em;}
+  .hm3-authored .hm3-math .hm3-ladder{display:grid; grid-template-columns:max-content minmax(0,1fr); gap:5px 4px; align-items:center;}
+  @media(max-width:369px){.hm3-authored .hm3-math math{font-size:.98em;}}
 </style>
 </head>
 <body>
@@ -80,7 +88,7 @@
     <div class="latin" dir="ltr">SUST | MECHANICS — BATCH 37</div>
   </div>
 </footer>
-<script>window.M37_VERSION="20261218152000-heat3-style";</script>
+<script>window.M37_VERSION="20261218155600-heat3-authored";</script>
 <script>
 /* Footer date comes from the deploy stamp (window.M37_VERSION), so it updates itself on every deploy. */
 (function(){
@@ -109,8 +117,8 @@
 <script src="data/subjects/engineering-design-2.js?v=20261211051551-3d4fafa"></script>
 <script src="data/subjects/engineering-design-2/module2.js?v=20261211051551-3d4fafa"></script>
 <script src="data/subjects/heat-mass-transfer/module1.js?v=hmt2-coverage-20261216"></script>
-<script src="data/subjects/heat-mass-transfer/module3.js?v=20261218152000-heat3-style"></script>
-<script src="data/subjects/heat-mass-transfer.js?v=20261218152000-heat3-style"></script>
+<script src="data/subjects/heat-mass-transfer/module3.js?v=20261218155600-heat3-authored"></script>
+<script src="data/subjects/heat-mass-transfer.js?v=20261218155600-heat3-authored"></script>
 <script src="js/renderers/explanations.js?v=20261217141300-matlab-review"></script>
 <script src="js/renderers/content.js?v=20261218070100-matlab-trainer-empty-backup"></script>
 <script src="js/renderers/flashcards.js?v=20261211051551-3d4fafa"></script>
