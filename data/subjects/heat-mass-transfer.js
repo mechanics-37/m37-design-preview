@@ -15,7 +15,7 @@ window.M37_SUBJECT_HEAT_MASS_TRANSFER = (function(){
      guide:"lecture-2.html", lessons:[]},
     {id:3, title:"Mass Transfer", lecture:"Lecture 3", arTitle:"انتقال الكتلة",
      // Lecture 3 PDF: pp. 2–9, 10–14, 15–18.
-     lessons:[{en:"Diffusion, Bulk Flow and Mass Convection",ar:"انتقال الكتلة وأمثلته"},{en:"Fick’s Law and Mass-Convection Rate",ar:"التشابه بين انتقال الحرارة والكتلة"},{en:"Mixture Composition and Partial Pressure",ar:"الانتشار وتركيب الخليط"}]},
+     lessons:[{en:"Mass Transfer and Examples",ar:"انتقال الكتلة وأمثلته"},{en:"Analogy Between Heat and Mass Transfer",ar:"التشابه بين انتقال الحرارة والكتلة"},{en:"Diffusion Mass Transfer and Mixture Composition",ar:"الانتشار وتركيب الخليط"}]},
     {id:4, title:"Convection Mass Transfer", lecture:"Lecture 4", arTitle:"انتقال الكتلة بالحمل",
      // Lecture 4 PDF: pp. 5–11, 12–15, 16–22, 23–30, 31–63.
      lessons:[{en:"Velocity, Thermal and Concentration Boundary Layers",ar:"طبقات الحدود: السرعة والحرارة والتركيز"},{en:"Physical Significance of the Dimensionless Parameters",ar:"المعنى الفيزيائي للأعداد اللابُعدية"},{en:"The Heat and Mass Transfer Analogy",ar:"التشابه بين انتقال الحرارة والكتلة"},{en:"Evaporative Cooling",ar:"التبريد التبخيري"},{en:"Mass Convection Relations",ar:"علاقات انتقال الكتلة بالحمل"}]}
@@ -152,7 +152,7 @@ window.M37_SUBJECT_HEAT_MASS_TRANSFER = (function(){
   function runIntro(m, i, part){
     var c = cont(m, i), n = setQuestions(c, part).length, p = loadP(), key = 'S' + m.id + '-' + i + '-' + part;
     return '<div class="hmt2-run" data-m="' + m.id + '" data-l="' + i + '" data-part="' + part + '">' +
-      '<p class="note">' + countText(n) + (m.id===3 && part==='calculation' ? ' · three options each' : ' · four options each') + ' · untimed · worked solution after each answer' + (part === 'calculation' ? ' · have your lecture formulas and a calculator ready' : '') + ' ' + scoreBadge(m, key, p) + '</p>' +
+      '<p class="note">' + countText(n) + ' · four options each · untimed · worked solution after each answer' + (part === 'calculation' ? ' · have your lecture formulas and a calculator ready' : '') + ' ' + scoreBadge(m, key, p) + '</p>' +
       '<button class="btn hmt2-start" type="button">' + (p[currentKey(m, key)] ? 'Practice again' : 'Start') + '</button></div>';
   }
   function focusBelowHeader(el){
@@ -584,48 +584,6 @@ window.M37_SUBJECT_HEAT_MASS_TRANSFER = (function(){
       drawer('جرّب قراءة الرسم',reading)+drawer('قبل ما تبدأ الحل',guide(s.before,true))+
       drawer('استرجاع وتطبيق · مسألتان',s.recall.map(guided).join(''))+done+'</div>';
   }
-  /* Lecture 3 keeps all new reading, worked-bank and practice routes inside the batch app. */
-  function mass3Links(m,i){
-    var c=cont(m,i), paths='';
-    ['concept','calculation'].forEach(function(part){
-      var count=setQuestions(c,part).length;
-      if(count) paths+=pLink(m,i,part,labels[part],count);
-    });
-    return paths;
-  }
-  function mass3Title(m){
-    return '<h2 dir="ltr" lang="en">'+esc(m.lecture+': '+m.title)+'</h2><p class="hmt2-title-ar" dir="rtl" lang="ar">'+esc(m.arTitle)+'</p>';
-  }
-  function mass3Dashboard(m){
-    var p=loadP(), pct=modulePct(m,p), href=moduleHref(m), bank=examBank(m);
-    var cards=m.lessons.map(function(l,i){
-      var state=lessonBadge(m,p,i);
-      return '<li><a class="card hmt2-lecture-card hmt2-active" href="'+lessonHref(m,i)+'" dir="ltr">'+
-        '<div class="hmt2-map-label"><span class="hmt2-cta">الدرس '+arNum(i+1)+'</span><span class="badge '+(state.ok?'ready':'wait')+'">'+state.text+'</span></div><h3 lang="en">'+esc(l.en)+'</h3><span class="hmt2-card-ar" dir="rtl">'+esc(l.ar)+'</span></a></li>';
-    }).join('');
-    var questionCard='<li><a class="card hmt2-lecture-card hmt2-active" href="'+href+'/questions" dir="ltr"><div class="hmt2-map-label"><span class="hmt2-cta">مسائل وفهم</span></div><h3 lang="en">Worked Questions</h3><span class="hmt2-card-ar" dir="rtl">أسئلة بالعربي مع الحلول، مرتبة حسب الدرس</span></a></li>';
-    var timed=bank?'<section class="hmt2-sample hm3-timed" dir="rtl" lang="ar"><h3 id="hmt2-sample">التدريب المؤقّت للمحاضرة</h3><p class="hmt2-sample-scope">'+sampleScope(bank)+'</p><p class="note">الأسئلة بالإنجليزي، والشرح بعد التسليم. الموقّت يبدأ بعد ما تضغط Start، وتقدر تواصل المحاولة لو رجعت قبل نهاية الزمن.</p><a class="btn" href="'+ROOT+'/fullquiz/'+m.id+'">افتح التدريب المؤقّت</a>'+(p[currentKey(m,'E'+m.id)]!=null?' <span class="badge ready">أفضل نتيجة: <bdi>'+p[currentKey(m,'E'+m.id)]+'%</bdi></span>':'')+'</section>':'';
-    return '<nav class="back hmt2-back" dir="rtl" lang="ar"><a href="'+ROOT+'">→ كل المحاضرات</a></nav><section class="hm3-module">'+mass3Title(m)+
-      '<div class="progress-row hmt2-module-progress" dir="rtl" lang="ar"><span class="lbl">تقدّم المحاضرة</span><span class="p-bar" aria-hidden="true"><div style="width:'+pct+'%"></div></span><span class="pct" dir="ltr">'+pct+'%</span></div></section><ol class="hmt2-map hm3-cards" dir="rtl" lang="ar" aria-label="دروس المحاضرة والأسئلة">'+cards+questionCard+'</ol>'+timed;
-  }
-  function mass3Reading(m,i){
-    var l=m.lessons[i], d=window.M37_HMT2_L3.readings[i];
-    return '<nav class="back hmt2-back" dir="rtl" lang="ar"><a href="'+moduleHref(m)+'">→ فهرس المحاضرة ٣</a></nav><section class="hm3-reading-title" dir="rtl" lang="ar"><h2 dir="ltr" lang="en">'+esc(l.en)+'</h2><p class="hmt2-title-ar">'+esc(l.ar)+'</p></section><article class="hm3-reading hm3-authored" dir="rtl" lang="ar">'+d.html+
-      '<section class="hm3-reading-block hm3-next hmt2-teaching"><h3>الخطوة الجاية</h3>'+doneBtn(m,i,'read','علّم الدرس كمقروء')+
-      '<div class="hm3-next-links"><a class="btn" href="'+moduleHref(m)+'/questions/'+(i+1)+'">الأسئلة المحلولة للدرس</a>'+(i+1<m.lessons.length?'<a class="btn ghost" href="'+lessonHref(m,i+1)+'">الدرس الجاي</a>':'<a class="btn ghost" href="'+moduleHref(m)+'">فهرس المحاضرة</a>')+'</div>'+mass3Links(m,i)+'</section></article>';
-  }
-  function mass3Worked(m,which){
-    var groups=window.M37_HMT2_L3.worked, href=moduleHref(m), base=href+'/questions';
-    var nav='<nav class="hm3-bank-nav" aria-label="فلترة الأسئلة حسب الدرس"><a href="'+base+'"'+(which===null?' aria-current="page"':'')+'>كل الأسئلة</a>'+m.lessons.map(function(l,i){return '<a href="'+base+'/'+(i+1)+'"'+(which===i?' aria-current="page"':'')+'>الدرس '+arNum(i+1)+'</a>';}).join('')+'</nav>';
-    var sections=groups.map(function(list,i){
-      if(which!==null && which!==i) return '';
-      var html=list.map(function(q,j){
-        return '<article class="hm3-worked"><p class="hm3-stem"><strong>'+arNum(i+1)+'.'+arNum(j+1)+'. </strong>'+storyInline(q.q)+'</p><ol>'+q.o.map(function(o,k){return '<li'+(k===q.a?' class="hm3-key"':'')+'>'+storyInline(o)+(k===q.a?' <span class="hm3-key-label">✓ الإجابة</span>':'')+'</li>';}).join('')+'</ol><p class="hm3-worked-why">'+storyInline(q.w)+'</p></article>';
-      }).join('');
-      return '<section class="hm3-worked-group"><h3>'+arNum(i+1)+'. '+esc(m.lessons[i].ar)+'</h3>'+html+'<div class="hm3-next-links"><a class="btn ghost" href="'+lessonHref(m,i)+'">اقرأ الدرس</a></div>'+mass3Links(m,i)+'</section>';
-    }).join('');
-    return '<nav class="back hmt2-back" dir="rtl" lang="ar"><a href="'+href+'">→ فهرس المحاضرة ٣</a></nav><section class="hm3-bank" dir="rtl" lang="ar"><h2>أسئلة المحاضرة ٣ مع الحلول</h2><p>حاول تختار الإجابة قبل قراءة التوضيح. دي للمراجعة؛ التدريب الإنجليزي والمؤقّت ليهم روابط منفصلة.</p>'+nav+'</section><div dir="rtl" lang="ar">'+sections+'</div>';
-  }
   function moduleView(m){
     var back = '<nav class="back hmt2-back" dir="rtl" lang="ar"><a href="' + ROOT + '">→ كل المحاضرات</a></nav>';
     var title = '<h2 dir="ltr" lang="en">' + esc(m.lecture + ': ' + m.title) + '</h2><p class="hmt2-title-ar" dir="rtl" lang="ar">' + esc(m.arTitle) + '</p>';
@@ -689,13 +647,6 @@ window.M37_SUBJECT_HEAT_MASS_TRANSFER = (function(){
           if (m.guide && (!parts[2] || (m.id === 2 && parts[2] === 'lesson'))){
             location.replace(new URL(m.guide, location.href).href);
             return {html:'<p dir="rtl"><a href="'+m.guide+'">افتح فهرس المحاضرة</a></p>', title:m.title};
-          }
-          if(m.id===3 && hasContent(m)){
-            var k=parseInt(parts[3],10)-1;
-            if(parts[2]==='lesson' && /^[1-3]$/.test(parts[3])) return {html:mass3Reading(m,k),title:m.lessons[k].en};
-            if(parts[2]==='questions') return {html:mass3Worked(m,/^[1-3]$/.test(parts[3])?k:null),title:'Worked Questions: Mass Transfer'};
-            if(parts[2]==='sample') focusRoute('hmt2-sample');
-            return {html:mass3Dashboard(m),title:'Lecture 3: Mass Transfer'};
           }
           if (hasContent(m) && parts[2] === 'lesson' && /^[1-9][0-9]*$/.test(parts[3]) && +parts[3] <= m.lessons.length) focusRoute('hmt2-lesson-' + parts[3]);
           else if (hasContent(m) && parts[2] === 'sample') focusRoute('hmt2-sample');
