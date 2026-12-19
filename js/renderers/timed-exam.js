@@ -66,7 +66,10 @@ var M37TimedExam = (function(){
         (canSave?'إجاباتك والوقت بيتحفظوا على الجهاز دا.':'الحفظ على الجهاز غير متاح. المحاولة بتستمر في الصفحة المفتوحة.')+'</p></div>';
       if(q.typed&&typeof val==='string')one('.timed-answer').value=val;
       enhanceCodeBlocks();tick();
-      if(scroll&&!completed)focus('.hmc-question .hmc-heading',true);
+      if(scroll&&!completed){
+        one('.hmc-practice').scrollIntoView({block:'start',behavior:'instant'});
+        focus('.hmc-question .hmc-heading',false);
+      }
     }
     function refreshStatus(){
       one('.hmc-answered').textContent='أجبت عن '+ar(count())+' من '+ar(n);
