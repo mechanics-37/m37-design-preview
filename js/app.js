@@ -44,10 +44,10 @@ function hydrateEmblems(scope){
 
 var THEME_BTN = '<button class="theme-btn" id="theme-toggle" type="button" aria-label="تبديل الوضع الفاتح والداكن" aria-pressed="false"><svg class="ic-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="ic-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M19.4 4.6l-1.8 1.8M6.4 17.6l-1.8 1.8"/></svg><span class="theme-mobile-label" aria-hidden="true" lang="ar">المظهر</span></button>';
 
-function brandHtml(sub){
+function brandHtml(sub, heat){
   return '<a class="brand" href="#/" aria-label="صفحة ميكانيكا ٣٧"><span class="brand-emblem"><img src="" data-emblem alt="شعار دفعة ميكانيكا ٣٧"></span>' +
     '<span><span class="brand-name">صفحة ميكانيكا ٣٧</span><br>' +
-    '<span class="brand-sub"><span class="latin">SUST <span class="sep">|</span> MECHANICS</span><span class="brand-context"> · ' + sub + '</span></span></span></a>';
+    '<span class="brand-sub"><span class="latin">SUST <span class="sep">|</span> MECHANICS</span>' + (heat ? '<span class="brand-context"> · ' + sub + '</span>' : ' · ' + sub) + '</span></span></a>';
 }
 
 var MOBILE_MENU = '<button class="mobile-nav-btn" type="button" aria-expanded="false" aria-controls="mobile-nav-panel" lang="ar"><span aria-hidden="true">☰</span> القائمة</button>';
@@ -57,18 +57,20 @@ function headerPanel(html){return MOBILE_MENU+'<div class="mobile-nav-panel" id=
 function homeHeaderHtml(){
   return '<div class="wrap topbar-in">' +
     brandHtml('مواد السمستر في مكان واحد') +
-    headerPanel('<span class="count-badge" id="count-badge" role="status"></span>'+THEME_BTN) +
+    '<span class="count-badge" id="count-badge" role="status"></span>' +
+    THEME_BTN +
   '</div>';
 }
 
 /* ---------- subject header: tabs generated from subject.sections ---------- */
 function subjectHeaderHtml(subj){
-  var isMatlab = subj.id === 'matlab';
+  var heat=subj.id==='heat-mass-transfer', isMatlab=subj.id==='matlab';
   var ddMenu = '';
   var tabs = subj.sections.map(function(sec){
     if (sec.type === 'modules'){
       var items = (subj.modules || []).map(function(m){
-        return '<a href="#/' + subj.id + '/module/' + m.id + '"' + (isMatlab ? '' : m.navLabel ? ' dir="rtl" lang="ar"' : '') + '>' + (isMatlab && typeof matlabLectureTitle === 'function' ? matlabLectureTitle(m) : esc(m.navLabel || m.title)) + '</a>';
+        if (isMatlab) return '<a href="#/' + subj.id + '/module/' + m.id + '">' + ( typeof matlabLectureTitle === 'function' ? matlabLectureTitle(m) : esc(m.navLabel || m.title)) + '</a>';
+        return '<a href="#/' + subj.id + '/module/' + m.id + '"' + (m.navLabel ? ' dir="rtl" lang="ar"' : '') + '>' + esc(m.navLabel || ('Module ' + m.id + ': ' + m.title)) + '</a>';
       }).join('');
       /* menu lives outside the scrolling nav strip: overflow-x on the strip would clip it on mobile */
       ddMenu = '<span class="dd-menu" id="dd-menu" role="menu">' + items + '</span>';
@@ -77,20 +79,43 @@ function subjectHeaderHtml(subj){
     var href = (sec.id === 'dashboard') ? '#/' + subj.id : '#/' + subj.id + '/' + sec.id;
     return '<a href="' + href + '">' + esc(sec.title) + '</a>';
   }).join('');
+  var nav='<nav class="topnav"'+(isMatlab ? ' lang="ar" aria-label="التنقل في مقرر MATLAB"' : ' aria-label="Subject navigation"')+'>'+tabs+'<a href="#/">اللوحة الرئيسية</a></nav>'+ddMenu+THEME_BTN;
   return '<div class="wrap topbar-in">' +
-    brandHtml(esc(subj.title)) +
-    headerPanel('<nav class="topnav"' + (isMatlab ? ' lang="ar" aria-label="التنقل في مقرر MATLAB"' : ' aria-label="Subject navigation"') + '>' + tabs +
-      '<a href="#/">اللوحة الرئيسية</a>' +
-    '</nav>' + ddMenu + THEME_BTN) +
+    brandHtml(esc(subj.title),heat || isMatlab) +
+    ((heat || isMatlab) ? headerPanel(nav) : nav) +
   '</div>';
 }
 
 var chromeListeners;
+function bindLegacyDropdown(){
+  var b = document.getElementById('dd-btn'), m = document.getElementById('dd-menu');
+  if (!b) return;
+  var listeners={signal:chromeListeners.signal};
+  b.addEventListener('click', function(e){
+    e.stopPropagation();
+    var open = m.classList.toggle('open');
+    if (open && window.matchMedia('(min-width:1021px)').matches){
+      /* desktop: anchor the menu exactly under its button (it no longer lives inside .dd) */
+      var hr = head.getBoundingClientRect(), br = b.getBoundingClientRect();
+      m.style.top = (br.bottom - hr.top) + 'px';
+      m.style.insetInlineStart = (getComputedStyle(m).direction === 'rtl') ? (hr.right - br.right) + 'px' : (br.left - hr.left) + 'px';
+    } else {
+      m.style.top = ''; m.style.insetInlineStart = '';
+    }
+    b.setAttribute('aria-expanded', open ? 'true' : 'false');
+  },listeners);
+  document.addEventListener('click', function(){ m.classList.remove('open'); b.setAttribute('aria-expanded', 'false'); },listeners);
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape'){ m.classList.remove('open'); b.setAttribute('aria-expanded', 'false'); b.focus(); }
+  },listeners);
+}
+
 function bindDropdown(){
   if(chromeListeners) chromeListeners.abort();
   chromeListeners=new AbortController();
   var listeners={signal:chromeListeners.signal};
   var toggle=head.querySelector('.mobile-nav-btn'), panel=head.querySelector('.mobile-nav-panel');
+  if (!toggle) return bindLegacyDropdown();
   var b=head.querySelector('#dd-btn'), m=head.querySelector('#dd-menu');
   function closeModules(){if(b){m.classList.remove('open');b.setAttribute('aria-expanded','false');}}
   function closePanel(){toggle.setAttribute('aria-expanded','false');closeModules();}
@@ -126,7 +151,7 @@ var app = document.getElementById('app');
 var HOME_TITLE = 'صفحة ميكانيكا ٣٧ | SUST Mechanics — Batch 37';
 
 function setChrome(mode, subj){
-  head.className = 'topbar ' + mode;
+  head.className = 'topbar ' + mode + (subj?.id==='heat-mass-transfer' ? ' hmt2-chrome' : '');
   app.className = 'wrap ' + mode;
   if (subj) {head.dataset.subject = subj.id; app.dataset.subject = subj.id;}
   else {delete head.dataset.subject; delete app.dataset.subject;}
@@ -166,6 +191,17 @@ function routeSubject(subj, parts){
     location.replace('#/' + subj.id); return;
   }
   var sec = parts[0] || 'dashboard';
+  if(subj.id === 'matlab'){
+    var lockedId = sec === 'block-names' || sec === 'mock' ? 7 :
+      /^(module|practice|exam)$/.test(sec) ? parseInt(parts[1], 10) : 0;
+    var lockedModule = matlabLectureLock(lockedId) && modById(lockedId);
+    if(lockedModule){
+      var lockTitle = sec === 'block-names' ? 'تدريب أسماء البلوكات · محاضرة ٧' : sec === 'mock' ? 'الاختبار الشامل' : matlabLectureTitle(lockedModule);
+      var lockMessage = sec === 'mock' ? 'الاختبار بفتح مع المحاضرة ٧ يوم الأحد ٢٧ ديسمبر ٢٠٢٦' : '';
+      go(matlabLockView(lockedId, lockTitle, lockMessage), lockedModule.navLabel);
+      afterRender(); return;
+    }
+  }
   if (sec === 'dashboard'){ go(dashboardView(), 'لوحة المقرر'); afterRender(); return; }
   if (sec === 'module' && parts[1]){
     var m = modById(parseInt(parts[1], 10));
@@ -225,7 +261,23 @@ document.addEventListener('click', function(e){
   if (a && a.getAttribute('href') === location.hash){ e.preventDefault(); route(); }
 });
 window.addEventListener('hashchange', route);
+var releaseTimer, releaseMark;
+function checkMatlabReleases(){
+  clearTimeout(releaseTimer);
+  var pending = [6,7].map(matlabLectureLock).filter(Boolean);
+  var marker = pending.length;
+  if(releaseMark!==undefined && marker!==releaseMark && app.dataset.subject==='matlab'){
+    var section = location.hash.split('/')[2] || 'dashboard';
+    var trainerHome = section==='trainer' && app.querySelector('#trHome:not(.tr-hidden)');
+    if(trainerHome || /^(dashboard|quiz|cheatsheet)$/.test(section) || app.querySelector('.matlab-locked-page')) route();
+  }
+  releaseMark = marker;
+  if(pending.length) releaseTimer = setTimeout(checkMatlabReleases, Math.min(2147483647,Math.max(0,pending[0].at-Date.now())));
+}
+window.addEventListener('pageshow', checkMatlabReleases);
+document.addEventListener('visibilitychange', function(){ if(!document.hidden) checkMatlabReleases(); });
 route();
+checkMatlabReleases();
 })();
 
 
