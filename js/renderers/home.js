@@ -18,9 +18,18 @@ function trackTag(s){
   var label = (t.id === 'general') ? 'عامة' : t.title;
   return '<span class="track-tag">' + label + '</span>';
 }
+function subjectProgressBars(s){
+  var d = window['M37_SUBJECT_' + String(s.id).toUpperCase().replace(/[^A-Z0-9]/g, '_')];
+  var rows = d && typeof d.progressRows === 'function' ? d.progressRows() : [{label:'التقدّم',pct:subjectProgressPct(s.id)}];
+  return rows.map(function(row){
+    if (row.pct == null) return '';
+    var label = String(row.label).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];});
+    var pct = Math.max(0, Math.min(100, Math.round(row.pct)));
+    return '<span class="feat-prog"><span class="prog-lbl">' + label + '</span><span class="p-bar" aria-hidden="true"><span class="p-fill" style="width:' + pct + '%"></span></span><span class="pct" dir="ltr">' + pct + '%</span></span>';
+  }).join('');
+}
 function openCardHtml(s){
-  var pct = subjectProgressPct(s.id);
-  var bar = (pct == null) ? '' : '<span class="feat-prog"><span class="prog-lbl">التقدّم</span><span class="p-bar"><span class="p-fill" style="width:' + pct + '%"></span></span><span class="pct">' + pct + '%</span></span>';
+  var bar = subjectProgressBars(s);
   return '<a class="open-card" href="#/' + s.id + '">' +
     trackTag(s) +
     '<h3>' + s.title + '</h3>' +
@@ -57,10 +66,77 @@ function trackPickHtml(){
       '</div>' +
     '</div></div>';
 }
+/* Optional home-screen help. No install dialog without a visitor click. */
+var homeInstallPrompt = null, homeInstallHidden = false, homeInstallBusy = false, homeInstallStepsOpen = false;
+var HOME_INSTALL_KEY = 'm37:ui:install-hint:v1';
+function homeInstallPlatform(){
+  var ua = navigator.userAgent || '';
+  if(/iPhone|iPad|iPod/i.test(ua) || (/Mac/i.test(navigator.platform || '') && navigator.maxTouchPoints > 1)) return 'ios';
+  return /Android/i.test(ua) ? 'android' : '';
+}
+function homeInstallStandalone(){
+  return navigator.standalone === true || !!(window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+}
+function homeInstallDismissed(){
+  try{ return homeInstallHidden || localStorage.getItem(HOME_INSTALL_KEY) === '1'; }
+  catch(e){ return homeInstallHidden; }
+}
+function homeInstallHtml(){
+  var platform = homeInstallPlatform();
+  if(!platform || homeInstallStandalone() || homeInstallDismissed()) return '';
+  var apple = platform === 'ios';
+  var nativeButton = !apple && homeInstallPrompt && !homeInstallBusy;
+  var steps = apple
+    ? '<p>في <bdi lang="en">Safari</bdi> اضغط «مشاركة» (أيقونة المربّع والسهم الطالع). لو ما ظاهرة، افتح قائمة الصفحة واختار «مشاركة».</p><p>انزل في قائمة المشاركة لحد «إضافة إلى الشاشة الرئيسية». فعّل «فتح كتطبيق ويب» لو ظهر، وبعدها اضغط «إضافة».</p>'
+    : '<p>في <bdi lang="en">Chrome</bdi> اضغط قائمة الثلاث نقاط جنب شريط العنوان، ثم «التثبيت وإنشاء اختصار»، وبعدها «تثبيت».</p><p>في الإصدارات الأقدم، اختار «إضافة إلى الشاشة الرئيسية». لو ظهر «إنشاء اختصار»، اختارو واضغط «إضافة».</p>';
+  return '<aside class="home-install-hint" aria-labelledby="home-install-title">' +
+    '<h2 id="home-install-title">ثبّت موقع الدفعة في الشاشة الرئيسية</h2>' +
+    '<div class="home-install-actions">' + (nativeButton ? '<button type="button" class="home-install-native" data-install-action="prompt">ثبّت الموقع</button>' : '') +
+    '<button type="button" class="home-install-toggle" data-install-action="steps" aria-controls="home-install-steps" aria-label="' + (apple ? 'خطوات الآيفون' : 'خطوات التثبيت اليدوي') + '" aria-expanded="' + homeInstallStepsOpen + '">' + (apple ? 'خطوات الآيفون' : 'الخطوات') + '</button>' +
+    '<button type="button" data-install-action="dismiss" aria-label="إخفاء تنبيه التثبيت">إخفاء</button></div>' +
+    '<div id="home-install-steps" class="home-install-steps"' + (homeInstallStepsOpen ? '' : ' hidden') + '>' + steps + '</div></aside>';
+}
+function homeInstallSlot(){ return '<div id="home-install-slot">' + homeInstallHtml() + '</div>'; }
+function refreshHomeInstall(){
+  var slot = document.getElementById('home-install-slot');
+  if(!slot) return;
+  var focused = slot.contains(document.activeElement) && document.activeElement.getAttribute('data-install-action');
+  slot.innerHTML = homeInstallHtml();
+  if(focused){
+    var target = slot.querySelector('[data-install-action="'+focused+'"]') || slot.querySelector('button') || document.querySelector('#home-root button, #home-root .open-card');
+    if(target) target.focus({preventScroll:true});
+  }
+}
+function dismissHomeInstall(){
+  homeInstallHidden = true;
+  try{ localStorage.setItem(HOME_INSTALL_KEY,'1'); }catch(e){}
+  refreshHomeInstall();
+}
+function askHomeInstall(){
+  if(homeInstallBusy || !homeInstallPrompt) return;
+  var event = homeInstallPrompt;
+  homeInstallPrompt = null;
+  homeInstallBusy = true;
+  function done(choice){
+    homeInstallBusy = false;
+    if(choice && choice.outcome==='accepted') dismissHomeInstall();
+    else refreshHomeInstall();
+  }
+  try{ Promise.resolve(event.prompt()).then(function(choice){return choice || event.userChoice;}).then(done,function(){done(null);}); }
+  catch(e){ done(null); }
+}
+window.addEventListener('beforeinstallprompt', function(e){
+  if(homeInstallPlatform()!=='android') return;
+  e.preventDefault();
+  homeInstallPrompt = e;
+  refreshHomeInstall();
+});
+window.addEventListener('appinstalled', function(){ homeInstallPrompt = null; dismissHomeInstall(); });
+
 function homeView(){
   var reg = window.M37_REGISTRY;
   var tr = M37Store.getTrack();
-  if (!tr) return '<div id="home-root">' + trackPickHtml() + '</div>';
+  if (!tr) return '<div id="home-root">' + trackPickHtml() + homeInstallSlot() + '</div>';
   var subs = reg.subjects.filter(function(s){ return s.track === 'general' || s.track === tr; });
   var open = subs.filter(function(s){ return s.open; });
   var soon = subs.filter(function(s){ return !s.open; });
@@ -69,7 +145,7 @@ function homeView(){
     open.map(openCardHtml).join('') + '</section>' : '';
   var soonSec = soon.length ? '<div class="divider" id="subjects-title"><span class="tick steel"></span><span class="divider-label">قريباً · قيد التجهيز</span></div>' +
     '<section aria-labelledby="subjects-title"><div class="grid">' + soon.map(soonCardHtml).join('') + '</div></section>' : '';
-  return '<div id="home-root">' + trackPickHtml() + openSec + soonSec + '</div>';
+  return '<div id="home-root">' + trackPickHtml() + homeInstallSlot() + openSec + soonSec + '</div>';
 }
 function bindTrack(){
   var root = document.getElementById('home-root');
@@ -77,6 +153,14 @@ function bindTrack(){
   root.__bound = true;
   root.addEventListener('click', function(e){
     var t0 = e.target;
+    var install = t0 && t0.closest ? t0.closest('[data-install-action]') : null;
+    if(install){
+      var installAction = install.getAttribute('data-install-action');
+      if(installAction==='prompt') askHomeInstall();
+      else if(installAction==='steps'){ homeInstallStepsOpen = !homeInstallStepsOpen; refreshHomeInstall(); }
+      else dismissHomeInstall();
+      return;
+    }
     var dots = t0 && t0.closest ? t0.closest('.track-dots') : null;
     if (dots){
       var pop = dots.parentElement.querySelector('.track-menu-pop');
