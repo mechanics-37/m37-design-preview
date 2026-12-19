@@ -47,7 +47,8 @@ window.M37_SUBJECT_HEAT_MASS_TRANSFER = (function(){
   function normalize(g,raw){
     const s=raw&&typeof raw==='object'?raw:{}, answers={};
     for(const q of g.items){ const a=s.answers && s.answers[q[0]]; if(Number.isInteger(a)&&a>=0&&a<4) answers[q[0]]=a; }
-    return {answers, at:Number.isInteger(s.at)?Math.min(g.items.length-1,Math.max(0,s.at)):0, submitted:s.submitted===true, best:Number.isInteger(s.best)?Math.min(g.items.length,Math.max(0,s.best)):null};
+    const flags=g.exam?Object.fromEntries(g.items.filter(q=>s.flags?.[q[0]]===true).map(q=>[q[0],true])):null;
+    return {answers, ...(flags?{flags}:{}), at:Number.isInteger(s.at)?Math.min(g.items.length-1,Math.max(0,s.at)):0, submitted:s.submitted===true, best:Number.isInteger(s.best)?Math.min(g.items.length,Math.max(0,s.best)):null};
   }
   function read(m,g){return normalize(g,readRaw(m,g));}
   function save(m,g,s){
@@ -104,6 +105,26 @@ window.M37_SUBJECT_HEAT_MASS_TRANSFER = (function(){
         return '<li><a href="'+TOPIC(m.id,g.id)+'" class="hmc-topic"><span class="hmc-topic-n" aria-hidden="true">'+ar(g.id)+'</span><div>'+en('h3',g.title)+'<p>'+count(n)+(prog.best!==null?' · أفضل نتيجة <bdi dir="ltr">'+prog.best+'/'+n+'</bdi>':'')+'</p></div><span class="hmc-topic-action">'+(prog.submitted?'النتيجة':answered?'واصل':'ابدأ')+'</span></a></li>';
       }).join('')+'</ol>');
   }
+  function flagLabel(s){const n=Object.keys(s.flags).length;return n?' · '+ar(n)+' معلّم':'';}
+  function jumpGrid(g,s){
+    return g.items.map((q,i)=>{
+      const current=s.at===i, answered=s.answers[q[0]]!==undefined, flagged=s.flags[q[0]]===true;
+      return '<button class="hmc-jump'+(answered?' is-answered':'')+'" type="button" data-hmc-action="jump" data-pos="'+i+'"'+(current?' aria-current="step"':'')+
+        ' aria-label="السؤال '+ar(i+1)+'، '+(answered?'مجاب':'بدون إجابة')+(flagged?'، معلّم للمراجعة':'')+'"><bdi>'+ar(i+1)+'</bdi>'+
+        (flagged?'<span class="hmc-jump-mark" aria-hidden="true">⚑</span>':'')+'</button>';
+    }).join('');
+  }
+  function examTools(g,s){
+    return '<div class="hmc-exam-tools"><details class="hmc-jump-panel"><summary>أرقام الأسئلة<span class="hmc-flag-count">'+flagLabel(s)+'</span></summary>'+
+      '<p class="hmc-jump-key"><span class="hmc-key-answered">مجاب</span><span>⚑ للمراجعة</span></p><nav class="hmc-jump-grid" aria-label="انتقل إلى سؤال">'+jumpGrid(g,s)+'</nav></details>'+
+      '<button type="button" class="btn ghost hmc-flag" data-hmc-action="flag" aria-pressed="'+Boolean(s.flags[g.items[s.at][0]])+'"><span aria-hidden="true">⚑</span> راجع لاحقاً</button></div>';
+  }
+  function updateExamTools(box,g,s){
+    if(!g.exam)return;
+    box.querySelector('.hmc-jump-grid').innerHTML=jumpGrid(g,s);
+    box.querySelector('.hmc-flag-count').textContent=flagLabel(s);
+    box.querySelector('.hmc-flag').setAttribute('aria-pressed',Boolean(s.flags[g.items[s.at][0]]));
+  }
   function exercise(m,g,s){
     const n=g.items.length;
     if(s.submitted){
@@ -118,7 +139,7 @@ window.M37_SUBJECT_HEAT_MASS_TRANSFER = (function(){
     }
     const q=g.items[s.at], count=Object.keys(s.answers).length;
     return '<div class="hmc-practice"><div class="hmc-tracker"><p>السؤال '+ar(s.at+1)+' من '+ar(n)+'</p><p role="status" class="hmc-answered">أجبت عن '+ar(count)+' من '+ar(n)+'</p></div><progress class="hmc-progress" value="'+count+'" max="'+n+'" aria-label="الأسئلة المجاب عنها"></progress>'+
-      '<fieldset class="hmc-question" lang="en" dir="ltr" data-qid="'+q[0]+'"><legend class="hmc-heading" tabindex="-1">'+esc(q[2])+'</legend><div class="hmc-options">'+q[3].map((o,j)=>'<label class="hmc-option"><input type="radio" name="hmc-choice" value="'+j+'"'+(s.answers[q[0]]===j?' checked':'')+'><span class="hmc-letter" aria-hidden="true">'+ABC[j]+'</span><span>'+esc(o)+'</span></label>').join('')+'</div></fieldset>'+
+      (g.exam?examTools(g,s):'')+'<fieldset class="hmc-question" lang="en" dir="ltr" data-qid="'+q[0]+'"><legend class="hmc-heading" tabindex="-1">'+esc(q[2])+'</legend><div class="hmc-options">'+q[3].map((o,j)=>'<label class="hmc-option"><input type="radio" name="hmc-choice" value="'+j+'"'+(s.answers[q[0]]===j?' checked':'')+'><span class="hmc-letter" aria-hidden="true">'+ABC[j]+'</span><span>'+esc(o)+'</span></label>').join('')+'</div></fieldset>'+
       '<div class="hmc-actions"><button class="btn ghost" type="button" data-hmc-action="prev"'+(s.at===0?' disabled':'')+'>السابق</button><button class="btn" type="button" data-hmc-action="next"'+(s.at===n-1?' disabled':'')+'>التالي</button><button class="btn ghost hmc-submit" type="button" data-hmc-action="submit">سلّم الإجابات</button></div>'+
       '<div class="hmc-confirm" hidden><p>في <bdi>'+ar(n-count)+'</bdi> سؤال بدون إجابة. تسلّم كدا؟</p><button type="button" class="btn" data-hmc-action="confirm">سلّم</button> <button type="button" class="btn ghost" data-hmc-action="cancel">ارجع للأسئلة</button></div>'+
       '<p class="hmc-note hmc-save">'+(storageOk?'اختياراتك بتتحفظ على الجهاز دا.':'الحفظ على الجهاز غير متاح هنا.')+'</p></div>';
@@ -164,6 +185,7 @@ window.M37_SUBJECT_HEAT_MASS_TRANSFER = (function(){
     const n=Object.keys(s.answers).length;
     box.querySelector('.hmc-answered').textContent='أجبت عن '+ar(n)+' من '+ar(g.items.length);
     box.querySelector('.hmc-progress').value=n;
+    updateExamTools(box,g,s);
     box.querySelector('.hmc-confirm').hidden=true;
     if(!storageOk)box.querySelector('.hmc-save').textContent='الحفظ على الجهاز غير متاح هنا.';
   });
@@ -173,10 +195,21 @@ window.M37_SUBJECT_HEAT_MASS_TRANSFER = (function(){
     const {box,g,s}=run, action=el.dataset.hmcAction, n=g.items.length;
     if(action==='retake'){
       if(!s.submitted)return;
-      if(g.exam)g.items=draw(run.m.id);
+      if(g.exam){g.items=draw(run.m.id);s.flags={};}
       s.answers={};s.at=0;s.submitted=false;paint(run,true);return;
     }
     if(s.submitted){paint(run,false,false);return;}
+    if(action==='flag'&&g.exam){
+      const id=g.items[s.at][0];
+      if(s.flags[id])delete s.flags[id];else s.flags[id]=true;
+      save(run.m,g,s);updateExamTools(box,g,s);
+      box.querySelector('.hmc-confirm').hidden=true;
+      if(!storageOk)box.querySelector('.hmc-save').textContent='الحفظ على الجهاز غير متاح هنا.';
+      return;
+    }
+    if(action==='jump'&&g.exam){
+      const index=Number(el.dataset.pos);if(Number.isInteger(index)&&index>=0&&index<n){s.at=index;paint(run,true);}return;
+    }
     if(action==='prev'||action==='next'){
       s.at=Math.min(n-1,Math.max(0,s.at+(action==='next'?1:-1)));paint(run,true);return;
     }
