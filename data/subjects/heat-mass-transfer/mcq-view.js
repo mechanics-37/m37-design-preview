@@ -3,36 +3,24 @@ window.M37_SUBJECT_HEAT_MASS_TRANSFER = (function(){
   'use strict';
   const BANK=window.M37_HMT2_MCQ_BANK, ROOT='#/heat-mass-transfer', ABC='ABCD';
   const STORE='m37:hmt2:mcq:v1';
-  const OLD_STORE='m37:hmt2:progress', OLD_GUIDE='m37:hmt2:lecture2:continuous:v1';
   const GROUP_TOTAL=BANK.reduce((n,m)=>n+m.groups.length,0);
-  const OLD_GUIDE_CHECKS='storage contact fins ports local mixed shell wall ua limiting foul temperature ends cmin method select recovery'.split(' ');
-  const OLD_GUIDE_PROBLEMS=['wall','balance','lmtd','ntu'];
-  const OLD_MODULES=[[1,'lecture1-coverage-2',[2,2,3,2,3,3]],[3,'heat-lecture3-v3',[2,3,3]]];
-  const OLD_REV='lecture1-rewrite-1';
+  const GENERAL_COUNT=50, LECTURE_COUNT=15, EXAM=ROOT+'/exam';
+  const LECTURE_EXAM=n=>ROOT+'/module/'+n+'/exam';
+  const BY_LECTURE=BANK.map(m=>m.groups.flatMap(g=>g.items));
+  const BY_ID=new Map(BY_LECTURE.flat().map(q=>[q[0],q]));
   function readObject(key){
     try { const v=JSON.parse(localStorage.getItem(key)); return v&&typeof v==='object'&&!Array.isArray(v)?v:{}; }
     catch(_){return {};}
   }
-  function checkedScore(value){return Number.isFinite(value)?Math.max(0,Math.min(100,value)):0;}
-  function previousProgress(){
-    // Preserve the prior course card's measure. Do not load the retired lesson content or write any old keys.
-    const p=readObject(OLD_STORE), guide=readObject(OLD_GUIDE);
-    const readings=Array.from({length:6},(_,i)=>!!p['2-'+i+'-read']).filter(Boolean).length;
-    const guideDone=OLD_GUIDE_CHECKS.filter(k=>guide.checks&&guide.checks[k]).length+OLD_GUIDE_PROBLEMS.filter(k=>guide.problems&&guide.problems[k]).length;
-    let sum=Math.round(Math.max(readings/6,guideDone/21)*100), found=readings+guideDone>0;
-    for(const [module,rev,counts] of OLD_MODULES){
-      const timed='E'+module, current=p[timed+':'+rev], past=Math.max(checkedScore(p[timed]),checkedScore(p[timed+':'+OLD_REV]));
-      let done=checkedScore(current)/100, older=past/100;
-      if(Number.isFinite(current)||Number.isFinite(p[timed])||Number.isFinite(p[timed+':'+OLD_REV]))found=true;
-      counts.forEach((count,i)=>{
-        const completed=k=>!!p[module+'-'+i+'-'+k];
-        done+=['read','concept','calculation'].slice(0,count).filter(completed).length;
-        older+=['read','quiz','extra'].filter(completed).length;
-      });
-      if(done||older)found=true;
-      sum+=Math.max(Math.round(done/(1+counts.reduce((a,b)=>a+b,0))*100),Math.round(older/(1+counts.length*3)*100));
-    }
-    return found?Math.round(sum/4):null;
+  function shuffle(rows){
+    const a=rows.slice();
+    for(let n=a.length-1;n>0;n--){const k=Math.floor(Math.random()*(n+1));[a[n],a[k]]=[a[k],a[n]];}
+    return a;
+  }
+  function draw(scope){
+    if(scope)return shuffle(BY_LECTURE[scope-1]).slice(0,LECTURE_COUNT);
+    const extra=new Set(shuffle([0,1,2,3]).slice(0,2));
+    return shuffle(BY_LECTURE.flatMap((rows,i)=>shuffle(rows).slice(0,12+Number(extra.has(i)))));
   }
   function groupDone(){return BANK.reduce((n,m)=>n+scores(m).seen,0);}
   function currentProgress(){return Math.round(100*groupDone()/GROUP_TOTAL);}
@@ -44,23 +32,44 @@ window.M37_SUBJECT_HEAT_MASS_TRANSFER = (function(){
   const transient=new Map();
   let storageOk=true;
   const gid=(m,g)=>m.id+'.'+g.id;
-  const groupKey=(m,g)=>STORE+':group:'+gid(m,g);
-  function read(m,g){
+  const groupKey=(m,g)=>g.exam ? STORE+':exam:'+(m.id||'all') : STORE+':group:'+gid(m,g);
+  function readRaw(m,g){
     const key=groupKey(m,g);
     let raw=transient.get(key);
     if(!transient.has(key)){
       try {
         const item=localStorage.getItem(key);
-        raw=item===null?readObject(STORE)[gid(m,g)]:JSON.parse(item);
+        raw=item===null?(g.exam?null:readObject(STORE)[gid(m,g)]):JSON.parse(item);
       } catch(_){storageOk=false;}
     }
+    return raw;
+  }
+  function normalize(g,raw){
     const s=raw&&typeof raw==='object'?raw:{}, answers={};
     for(const q of g.items){ const a=s.answers && s.answers[q[0]]; if(Number.isInteger(a)&&a>=0&&a<4) answers[q[0]]=a; }
     return {answers, at:Number.isInteger(s.at)?Math.min(g.items.length-1,Math.max(0,s.at)):0, submitted:s.submitted===true, best:Number.isInteger(s.best)?Math.min(g.items.length,Math.max(0,s.best)):null};
   }
+  function read(m,g){return normalize(g,readRaw(m,g));}
   function save(m,g,s){
     const key=groupKey(m,g);
-    try {localStorage.setItem(key,JSON.stringify(s));transient.delete(key);} catch(_) {storageOk=false;transient.set(key,s);}
+    try {localStorage.setItem(key,JSON.stringify(g.exam?{...s,draw:g.items.map(q=>q[0])}:s));transient.delete(key);} catch(_) {storageOk=false;transient.set(key,s);}
+  }
+  function examRun(scope){
+    const m=scope?BANK[scope-1]:{id:0}, g={id:0,exam:true};
+    const raw=readRaw(m,g), ids=raw&&raw.draw, n=scope?LECTURE_COUNT:GENERAL_COUNT;
+    const valid=Array.isArray(ids)&&ids.length===n&&new Set(ids).size===n&&ids.every(id=>BY_ID.has(id)&&(!scope||Number(id[1])===scope))&&
+      (scope||[1,2,3,4].every(lec=>[12,13].includes(ids.filter(id=>Number(id[1])===lec).length)));
+    g.items=valid?ids.map(id=>BY_ID.get(id)):draw(scope);
+    const s=normalize(g,valid?raw:null);
+    if(!valid)save(m,g,s);
+    return {m,g,s};
+  }
+  function examLink(scope){
+    const m={id:scope}, g={exam:true}, s=readRaw(m,g);
+    const heading=scope?'امتحان المحاضرة':'الامتحان العام';
+    const caption=scope?ar(LECTURE_COUNT)+' سؤال من المحاضرة دي':ar(GENERAL_COUNT)+' سؤال من المحاضرات الأربع';
+    const action=s?.submitted?'شوف النتيجة':s?.draw?'واصل الامتحان':'ابدأ الامتحان';
+    return '<a class="hmc-exam-link" href="'+(scope?LECTURE_EXAM(scope):EXAM)+'"><span><strong>'+heading+'</strong><small>'+caption+'</small></span><span class="hmc-exam-action">'+action+'</span></a>';
   }
   function scores(m){
     return m.groups.reduce((a,g)=>{a.total+=g.items.length;if(read(m,g).best!==null){a.done+=g.items.length;a.seen++;}return a;},{total:0,done:0,seen:0});
@@ -76,11 +85,10 @@ window.M37_SUBJECT_HEAT_MASS_TRANSFER = (function(){
   function count(n){return '<bdi>'+ar(n)+'</bdi> سؤال';}
   function en(tag,title,attrs=''){return '<'+tag+' lang="en" dir="ltr"'+attrs+'>'+esc(title)+'</'+tag+'>';}
   function course(){
-    const previous=previousProgress();
     return shell('<header class="hmc-hero"><p class="hmc-kicker">بنك الأسئلة</p>' + en('h1','Heat and Mass Transfer II') +
       '<p class="hmc-sub">انتقال الحرارة والكتلة ٢</p><p class="hmc-note">ضع دائرة: اختار إجابة واحدة. التصحيح والشرح بالعربي بعد التسليم.</p>'+
       '<div class="hmc-stats"><span><b>'+ar(BANK.length)+'</b> محاضرات</span><span><b>'+ar(TOTAL)+'</b> سؤال</span></div></header>'+
-      '<section class="hmc-course-progress" aria-label="التقدّم"><p>بنك الأسئلة الجديد: <b>'+ar(groupDone())+'</b> من <b>'+ar(GROUP_TOTAL)+'</b> مجموعات مكتملة</p>'+(previous===null?'':'<p>تقدّمك السابق: <bdi dir="ltr">'+previous+'%</bdi>، محفوظ هنا ومنفصل من البنك الجديد.</p>')+'</section>'+
+      '<section class="hmc-course-progress" aria-label="التقدّم"><p>بنك الأسئلة: <b>'+ar(groupDone())+'</b> من <b>'+ar(GROUP_TOTAL)+'</b> مجموعات مكتملة</p></section>'+examLink(0)+
       '<h2 class="hmc-section-title">اختار المحاضرة</h2><ol class="hmc-grid">'+BANK.map(m=>{
         const s=scores(m);
         return '<li><a class="hmc-card" href="'+MODULE(m.id)+'"><div class="hmc-card-meta"><span>'+label(m)+'</span><span>'+count(s.total)+'</span></div>'+en('h3',m.title)+'<p>'+esc(m.ar)+'</p><div class="hmc-card-foot"><span>افتح الأسئلة</span><span>'+(s.seen?ar(s.seen)+' من '+ar(m.groups.length)+' مجموعات':'')+'</span></div></a></li>';
@@ -89,6 +97,7 @@ window.M37_SUBJECT_HEAT_MASS_TRANSFER = (function(){
   function lecture(m){
     const s=scores(m);
     return shell(back('→ كل المحاضرات',ROOT)+'<header class="hmc-hero compact"><p class="hmc-kicker">'+label(m)+'</p>'+en('h1',m.title)+'<p class="hmc-sub">'+esc(m.ar)+'</p><div class="hmc-stats"><span>'+count(s.total)+'</span><span>'+'أكملت '+ar(s.seen)+' من '+ar(m.groups.length)+' مجموعات</span></div></header>'+
+      examLink(m.id)+
       '<h2 class="hmc-section-title">مجموعات الأسئلة</h2><ol class="hmc-topics">'+m.groups.map(g=>{
         const prog=read(m,g), n=g.items.length, answered=Object.keys(prog.answers).length;
         return '<li><a href="'+TOPIC(m.id,g.id)+'" class="hmc-topic"><span class="hmc-topic-n" aria-hidden="true">'+ar(g.id)+'</span><div>'+en('h3',g.title)+'<p>'+count(n)+(prog.best!==null?' · أفضل نتيجة <bdi dir="ltr">'+prog.best+'/'+n+'</bdi>':'')+'</p></div><span class="hmc-topic-action">'+(prog.submitted?'النتيجة':answered?'واصل':'ابدأ')+'</span></a></li>';
@@ -98,10 +107,12 @@ window.M37_SUBJECT_HEAT_MASS_TRANSFER = (function(){
     const n=g.items.length;
     if(s.submitted){
       const correct=g.items.filter(q=>s.answers[q[0]]===q[4]).length;
-      return '<header class="hmc-result"><div><p class="hmc-kicker">النتيجة</p><h2 class="hmc-heading" tabindex="-1"><bdi dir="ltr">'+correct+' / '+n+'</bdi></h2></div><button type="button" class="btn ghost" data-hmc-action="retake">أعد المجموعة</button></header>'+
+      const answered=Object.keys(s.answers).length;
+      const details=g.exam?'<ul class="hmc-exam-summary" aria-label="تفاصيل النتيجة"><li>صح: '+ar(correct)+'</li><li>خطأ: '+ar(answered-correct)+'</li><li>بدون إجابة: '+ar(n-answered)+'</li></ul>':'';
+      return '<header class="hmc-result"><div><p class="hmc-kicker">النتيجة</p><h2 class="hmc-heading" tabindex="-1"><bdi dir="ltr">'+correct+' / '+n+'</bdi></h2></div><button type="button" class="btn ghost" data-hmc-action="retake">'+(g.exam?'امتحان جديد':'أعد المجموعة')+'</button></header>'+details+
         '<h3 class="hmc-section-title">مراجعة الإجابات</h3><div class="hmc-review">'+g.items.map((q,i)=>{
           const a=s.answers[q[0]], ok=a===q[4];
-          return '<details class="hmc-review-item" data-qid="'+q[0]+'"><summary><span class="hmc-review-meta"><span class="hmc-verdict '+(ok?'right':'miss')+'">'+(ok?'صح':a===undefined?'ما جاوبت':'خطأ')+'</span></span>'+en('span',(i+1)+'. '+q[2])+'</summary><div class="hmc-review-body"><p class="hmc-review-answer"><strong>الإجابة الصحيحة: </strong>'+en('bdi',ABC[q[4]]+'. '+q[3][q[4]])+'</p>'+(a!==undefined&&!ok?'<p class="hmc-your-answer">إجابتك: '+en('bdi',ABC[a]+'. '+q[3][a])+'</p>':'')+'<p class="hmc-explain">'+prettyArabic(q[5])+'</p><small>المحاضرة '+ar(m.id)+' · الشرائح <bdi dir="ltr">'+esc(q[1])+'</bdi></small></div></details>';
+          return '<details class="hmc-review-item" data-qid="'+q[0]+'"><summary><span class="hmc-review-meta"><span class="hmc-verdict '+(ok?'right':'miss')+'">'+(ok?'صح':a===undefined?'ما جاوبت':'خطأ')+'</span></span>'+en('span',(i+1)+'. '+q[2])+'</summary><div class="hmc-review-body"><p class="hmc-review-answer"><strong>الإجابة الصحيحة: </strong>'+en('bdi',ABC[q[4]]+'. '+q[3][q[4]])+'</p>'+(a!==undefined&&!ok?'<p class="hmc-your-answer">إجابتك: '+en('bdi',ABC[a]+'. '+q[3][a])+'</p>':'')+'<p class="hmc-explain">'+prettyArabic(q[5])+'</p><small>المحاضرة '+ar(Number(q[0][1]))+' · الشرائح <bdi dir="ltr">'+esc(q[1])+'</bdi></small></div></details>';
         }).join('')+'</div>';
     }
     const q=g.items[s.at], count=Object.keys(s.answers).length;
@@ -114,8 +125,17 @@ window.M37_SUBJECT_HEAT_MASS_TRANSFER = (function(){
   function practice(m,g){
     return shell(back('→ مجموعات المحاضرة '+ar(m.id),MODULE(m.id))+'<header class="hmc-hero compact"><p class="hmc-kicker">'+label(m)+' · المجموعة '+ar(g.id)+'</p>'+en('h1',g.title)+'</header><div class="hmc-run" data-lecture="'+m.id+'" data-group="'+g.id+'">'+exercise(m,g,read(m,g))+'</div>');
   }
+  function examView(scope){
+    const {m,g,s}=examRun(scope);
+    const title=scope?'امتحان المحاضرة '+ar(scope):'الامتحان العام';
+    return shell(back(scope?'→ مجموعات المحاضرة '+ar(scope):'→ كل المحاضرات',scope?MODULE(scope):ROOT)+
+      '<header class="hmc-hero compact"><p class="hmc-kicker">'+(scope?esc(label(m)):'المحاضرات الأربع')+'</p><h1>'+title+'</h1>'+(scope?en('p',m.title,' class="hmc-sub"'):'')+
+      '<p class="hmc-note">'+ar(g.items.length)+' سؤال · التصحيح والشرح بعد التسليم.</p></header><div class="hmc-run" data-exam="'+scope+'">'+exercise(m,g,s)+'</div>');
+  }
   function resolveRun(el){
-    const box=el.closest('.hmc-run'), m=box&&BANK[+box.dataset.lecture-1], g=m&&m.groups[+box.dataset.group-1];
+    const box=el.closest('.hmc-run');if(!box)return null;
+    if(box.dataset.exam!==undefined)return {box,...examRun(Number(box.dataset.exam))};
+    const m=BANK[+box.dataset.lecture-1], g=m&&m.groups[+box.dataset.group-1];
     return g && {box,m,g,s:read(m,g)};
   }
   function paint(run, jump, persist=true){
@@ -152,6 +172,7 @@ window.M37_SUBJECT_HEAT_MASS_TRANSFER = (function(){
     const {box,g,s}=run, action=el.dataset.hmcAction, n=g.items.length;
     if(action==='retake'){
       if(!s.submitted)return;
+      if(g.exam)g.items=draw(run.m.id);
       s.answers={};s.at=0;s.submitted=false;paint(run,true);return;
     }
     if(s.submitted){paint(run,false,false);return;}
@@ -176,15 +197,12 @@ window.M37_SUBJECT_HEAT_MASS_TRANSFER = (function(){
     sections:[{id:'dashboard',title:'بنك الأسئلة',type:'dashboard'},{id:'modules',title:'المحاضرات',type:'modules'}],
     modules:BANK.map(m=>({id:m.id,title:'Lecture '+m.id+': '+m.title})),
     progress:currentProgress,
-    progressRows(){
-      const old=previousProgress();
-      const rows=[{label:'بنك الأسئلة',pct:currentProgress()}];
-      if(old!==null)rows.push({label:'التقدّم السابق',pct:old});
-      return rows;
-    },
+    progressRows(){return [{label:'بنك الأسئلة',pct:currentProgress()}];},
     render(p){
       if(!p.length||p[0]==='dashboard')return {html:course(),title:'Heat and Mass Transfer II'};
+      if(p.length===1&&p[0]==='exam')return {html:examView(0),title:'الامتحان العام'};
       const m=/^[1-4]$/.test(p[1])&&BANK[+p[1]-1];if(!m)return null;
+      if(p[0]==='module'&&p[2]==='exam'&&p.length===3)return {html:examView(m.id),title:'امتحان المحاضرة '+ar(m.id)};
       if(p[0]==='module'&&p[2]==='group'&&p.length===4&&/^[1-7]$/.test(p[3])&&m.groups[+p[3]-1]){
         const g=m.groups[+p[3]-1];return {html:practice(m,g),title:g.title};
       }
