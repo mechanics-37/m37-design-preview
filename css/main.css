@@ -751,3 +751,6 @@ html,body{overflow-x:hidden}
 .m37hub .m37-timed .timed-breakdown{margin-top:12px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
 .m37hub .m37-timed .timed-breakdown summary{min-height:44px;padding-block:9px;cursor:pointer;font-weight:700}
 .m37hub .m37-timed .hmc-question :is(svg,img),.m37hub .m37-timed .hmc-review-body :is(svg,img){max-inline-size:100%;height:auto}
+
+.m37hub #ed2-lesson-3 .exp :is(span,bdi)[dir=ltr]{display:inline-block;unicode-bidi:isolate;white-space:nowrap}
+.m37hub .matlab-quiz-back a{display:inline-flex;align-items:center;min-height:44px}
