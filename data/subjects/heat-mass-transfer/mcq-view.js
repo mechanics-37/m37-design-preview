@@ -105,7 +105,7 @@ window.M37_SUBJECT_HEAT_MASS_TRANSFER = (function(){
         return '<li><a href="'+TOPIC(m.id,g.id)+'" class="hmc-topic"><span class="hmc-topic-n" aria-hidden="true">'+ar(g.id)+'</span><div>'+en('h3',g.title)+'<p>'+count(n)+(prog.best!==null?' · أفضل نتيجة <bdi dir="ltr">'+prog.best+'/'+n+'</bdi>':'')+'</p></div><span class="hmc-topic-action">'+(prog.submitted?'النتيجة':answered?'واصل':'ابدأ')+'</span></a></li>';
       }).join('')+'</ol>');
   }
-  function flagLabel(s){const n=Object.keys(s.flags).length;return n?' · '+ar(n)+' معلّم':'';}
+  function flagLabel(s){const n=Object.keys(s.flags).length;return n?ar(n)+' ⚑':'';}
   function jumpGrid(g,s){
     return g.items.map((q,i)=>{
       const current=s.at===i, answered=s.answers[q[0]]!==undefined, flagged=s.flags[q[0]]===true;
