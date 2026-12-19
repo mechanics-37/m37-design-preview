@@ -72,3 +72,5 @@
 .hmc-token{white-space:nowrap;}
 @media(max-width:560px){.hmc-grid{grid-template-columns:minmax(0,1fr);}}
 @media(max-width:359px){.hmc-topic{column-gap:7px;}.hmc-actions .hmc-submit{margin-inline-start:0;}.hmc-practice{padding:10px;}}
+
+.hmc-course-progress{margin-top:12px;padding:9px 14px;border:1px solid var(--line);border-radius:9px;background:var(--hmc-surface);color:var(--ink-2);font-size:.86rem;line-height:1.5}.hmc-course-progress p{margin:2px 0}.hmc-course-progress b{color:var(--gold)}
