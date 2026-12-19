@@ -734,7 +734,7 @@ html,body{overflow-x:hidden}
 /* Shared timed exam: Heat layout with a compact sticky countdown. */
 .m37hub .m37-timed .timed-clock{position:sticky;top:var(--timed-header,60px);z-index:2;display:flex;align-items:center;justify-content:space-between;gap:9px;min-height:40px;padding:4px 11px;margin:0 0 8px;background:var(--surface);border:1px solid var(--line);border-radius:8px;font-size:.86rem;color:var(--muted)}
 .m37hub .m37-timed .timed-left{font-variant-numeric:tabular-nums;color:var(--ink);font-weight:750;font-size:1rem}
-.m37hub .m37-timed .hmc-question .hmc-heading{scroll-margin-top:calc(var(--timed-header,60px) + 50px)}
+.m37hub .m37-timed .hmc-practice{scroll-margin-top:calc(var(--timed-header,60px) + 50px)}
 .m37hub .m37-timed .timed-intro ul{padding-inline-start:1.3em;margin:9px 0 13px}
 .m37hub .m37-timed .timed-intro h2{font-size:1.08rem}
 .m37hub .m37-timed .timed-intro .hmc-note,.m37hub .m37-timed .timed-save{margin:7px 0}
@@ -751,3 +751,6 @@ html,body{overflow-x:hidden}
 .m37hub .m37-timed .timed-breakdown{margin-top:12px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
 .m37hub .m37-timed .timed-breakdown summary{min-height:44px;padding-block:9px;cursor:pointer;font-weight:700}
 .m37hub .m37-timed .hmc-question :is(svg,img),.m37hub .m37-timed .hmc-review-body :is(svg,img){max-inline-size:100%;height:auto}
+
+.m37hub #ed2-lesson-3 .exp :is(span,bdi)[dir=ltr]{display:inline-block;unicode-bidi:isolate;white-space:nowrap}
+.m37hub .matlab-quiz-back a{display:inline-flex;align-items:center;min-height:44px}
