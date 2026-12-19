@@ -64,7 +64,7 @@ function homeHeaderHtml(){
 
 /* ---------- subject header: tabs generated from subject.sections ---------- */
 function subjectHeaderHtml(subj){
-  var heat=subj.id==='heat-mass-transfer', isMatlab=subj.id==='matlab';
+  var heat=subj.id==='heat-mass-transfer', isMatlab=subj.id==='matlab', compact=heat||isMatlab||subj.id==='engineering-design-2';
   var ddMenu = '';
   var tabs = subj.sections.map(function(sec){
     if (sec.type === 'modules'){
@@ -81,8 +81,8 @@ function subjectHeaderHtml(subj){
   }).join('');
   var nav='<nav class="topnav"'+(isMatlab ? ' lang="ar" aria-label="التنقل في مقرر MATLAB"' : ' aria-label="Subject navigation"')+'>'+tabs+'<a href="#/">اللوحة الرئيسية</a></nav>'+ddMenu+THEME_BTN;
   return '<div class="wrap topbar-in">' +
-    brandHtml(esc(subj.title),heat || isMatlab) +
-    ((heat || isMatlab) ? headerPanel(nav) : nav) +
+    brandHtml(esc(subj.title),compact) +
+    (compact ? headerPanel(nav) : nav) +
   '</div>';
 }
 
@@ -187,7 +187,7 @@ function routeSubject(subj, parts){
   if (typeof subj.render === 'function'){
     /* a subject may draw its own views (parts = route segments after the subject id) */
     var out = subj.render(parts);
-    if (out){ go(out.html, out.title); return; }
+    if (out){ go(out.html, out.title); if(out.mount)out.mount(); return; }
     location.replace('#/' + subj.id); return;
   }
   var sec = parts[0] || 'dashboard';
@@ -235,7 +235,7 @@ function routeSubject(subj, parts){
 
 /* ---------- router ---------- */
 function route(){
-  if (window.examTimer){ clearInterval(examTimer); examTimer = null; }
+  M37TimedExam.stop();
   var h = location.hash.replace(/^#\/?/, '');
   /* legacy hub hashes from the pre-SPA site */
   var legacy = h.match(/^(m|practice|exam|quiz|cheatsheet)(\/|$)(.*)$/);
@@ -266,6 +266,7 @@ function checkMatlabReleases(){
   clearTimeout(releaseTimer);
   var pending = [6,7].map(matlabLectureLock).filter(Boolean);
   var marker = pending.length;
+  if(releaseMark!==undefined && marker!==releaseMark && !app.dataset.subject){goHome();}
   if(releaseMark!==undefined && marker!==releaseMark && app.dataset.subject==='matlab'){
     var section = location.hash.split('/')[2] || 'dashboard';
     var trainerHome = section==='trainer' && app.querySelector('#trHome:not(.tr-hidden)');
