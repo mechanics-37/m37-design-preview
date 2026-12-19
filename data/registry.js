@@ -6,7 +6,7 @@ window.M37_REGISTRY = (function(){
     var schedule = "محاضرة مباشرة كل جمعة";
     if (!Array.isArray(modules) || typeof moduleHasContent !== "function") return schedule;
     var digits = function(n){ return String(n).replace(/\d/g, function(d){ return "٠١٢٣٤٥٦٧٨٩"[d]; }); };
-    return digits(modules.filter(moduleHasContent).length) + " وحدات جاهزة من " + digits(modules.length) + " · " + schedule;
+    return digits(modules.filter(function(m){return moduleHasContent(m)&&!matlabLectureLock(m.id);}).length) + " وحدات جاهزة من " + digits(modules.length) + " · " + schedule;
   }
   var subjects = [
     {"id": "matlab", "track": "general", "title": "تطبيقات الحاسوب (ماتلاب)", "en": "COMPUTER APPLICATIONS — MATLAB", "dataName": "تطبيقات الحاسوب ماتلاب computer applications matlab", "open": true, get desc(){ return matlabDescription(); }},
