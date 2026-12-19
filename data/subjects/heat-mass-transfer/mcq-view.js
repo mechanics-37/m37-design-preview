@@ -52,7 +52,8 @@ window.M37_SUBJECT_HEAT_MASS_TRANSFER = (function(){
   function read(m,g){return normalize(g,readRaw(m,g));}
   function save(m,g,s){
     const key=groupKey(m,g);
-    try {localStorage.setItem(key,JSON.stringify(g.exam?{...s,draw:g.items.map(q=>q[0])}:s));transient.delete(key);} catch(_) {storageOk=false;transient.set(key,s);}
+    const attempt=g.exam?{...s,draw:g.items.map(q=>q[0])}:s;
+    try {localStorage.setItem(key,JSON.stringify(attempt));transient.delete(key);} catch(_) {storageOk=false;transient.set(key,attempt);}
   }
   function examRun(scope){
     const m=scope?BANK[scope-1]:{id:0}, g={id:0,exam:true};
