@@ -24,7 +24,7 @@ function quizCenterView(){
   var l7 = matlabLectureLock(7);
   var badge = l7 ? ' · مقفول' : '';
   var locked = l7 ? ' ghost m37-locked' : '';
-  return '<nav class="back"><a href="#/matlab">لوحة المقرر</a></nav>' +
+  return '<nav class="back matlab-quiz-back"><a href="#/matlab">لوحة المقرر</a></nav>' +
     '<section dir="rtl" lang="ar"><h2>مركز الاختبارات</h2>' +
     '<p>في كل وحدة <strong>مجموعات تدريب</strong>، كل مجموعة فيها 10 أسئلة مع شرح بعد الإجابة، و<strong>اختبار موقّت</strong> من 50 سؤال من بنك الوحدة مع تقرير بعد التسليم. ترتيب الأسئلة والخيارات بيتغيّر مع كل محاولة.</p></section>' +
     '<div class="matlab-quiz-actions" dir="rtl" lang="ar"><a class="btn' + locked + '" href="#/matlab/mock">اختبار شامل (50 سؤال)' + badge + '</a> ' +
