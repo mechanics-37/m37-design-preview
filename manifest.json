@@ -4,33 +4,33 @@
   "description": "مواد السمستر كلها في مكان واحد: شرح، بنك أسئلة، وامتحانات تفاعلية.",
   "lang": "ar",
   "dir": "rtl",
-  "start_url": "/mechanics-37/",
-  "scope": "/mechanics-37/",
+  "start_url": "/m37-design-preview/",
+  "scope": "/m37-design-preview/",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#f6f3ec",
   "theme_color": "#26241f",
   "icons": [
     {
-      "src": "icon.svg?v=20261226093622-96e342e",
+      "src": "icon.svg?v=20261226145642-95841d6",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
     },
     {
-      "src": "icon-192.png?v=20261226093622-96e342e",
+      "src": "icon-192.png?v=20261226145642-95841d6",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icon-512.png?v=20261226093622-96e342e",
+      "src": "icon-512.png?v=20261226145642-95841d6",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icon-maskable-512.png?v=20261226093622-96e342e",
+      "src": "icon-maskable-512.png?v=20261226145642-95841d6",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"

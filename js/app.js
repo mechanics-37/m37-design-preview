@@ -56,7 +56,7 @@ function headerPanel(html){return MOBILE_MENU+'<div class="mobile-nav-panel" id=
 /* ---------- home header ---------- */
 function homeHeaderHtml(){
   return '<div class="wrap topbar-in">' +
-    brandHtml('مواد السمستر في مكان واحد') +
+    brandHtml('مواد السمستر في مكان واحد',true) +
     '<span class="count-badge" id="count-badge" role="status"></span>' +
     THEME_BTN +
   '</div>';
@@ -64,22 +64,26 @@ function homeHeaderHtml(){
 
 /* ---------- subject header: tabs generated from subject.sections ---------- */
 function subjectHeaderHtml(subj){
-  var heat=subj.id==='heat-mass-transfer', isMatlab=subj.id==='matlab', compact=heat||isMatlab||subj.id==='engineering-design-2';
+  var heat=subj.id==='heat-mass-transfer', isMatlab=subj.id==='matlab', compact=heat||isMatlab||subj.id==='engineering-design-2'||subj.id==='engineering-economics'||subj.id==='vibrations';
   var ddMenu = '';
   var tabs = subj.sections.map(function(sec){
     if (sec.type === 'modules'){
       var items = (subj.modules || []).map(function(m){
         if (isMatlab) return '<a href="#/' + subj.id + '/module/' + m.id + '">' + ( typeof matlabLectureTitle === 'function' ? matlabLectureTitle(m) : esc(m.navLabel || m.title)) + '</a>';
-        return '<a href="#/' + subj.id + '/module/' + m.id + '"' + (m.navLabel ? ' dir="rtl" lang="ar"' : '') + '>' + esc(m.navLabel || ('Module ' + m.id + ': ' + m.title)) + '</a>';
+        return '<a href="#/' + subj.id + '/module/' + m.id + '"' + (m.navLabel ? ' dir="rtl" lang="ar"' : '') + '>' + esc(m.navLabel || ('الوحدة ' + M37UI.digits(m.id) + ': ' + m.title)) + '</a>';
       }).join('');
       /* menu lives outside the scrolling nav strip: overflow-x on the strip would clip it on mobile */
       ddMenu = '<span class="dd-menu" id="dd-menu" role="menu">' + items + '</span>';
       return '<span class="dd"><button class="dd-btn" id="dd-btn" type="button" aria-haspopup="true" aria-expanded="false">' + esc(sec.title) + ' ▾</button></span>';
     }
     var href = (sec.id === 'dashboard') ? '#/' + subj.id : '#/' + subj.id + '/' + sec.id;
+    if(isMatlab&&sec.id==='block-names'){
+      var lock=matlabLectureLock(7);
+      return '<a href="'+href+'" class="site-block-entry'+(lock?' is-locked':'')+'">أسماء البلوكات<span class="site-nav-lock"'+(lock?'':' hidden')+'>غير متاح</span></a>';
+    }
     return '<a href="' + href + '">' + esc(sec.title) + '</a>';
   }).join('');
-  var nav='<nav class="topnav"'+(isMatlab ? ' lang="ar" aria-label="التنقل في مقرر MATLAB"' : ' aria-label="Subject navigation"')+'>'+tabs+'<a href="#/">اللوحة الرئيسية</a></nav>'+ddMenu+THEME_BTN;
+  var nav='<nav class="topnav" lang="ar" aria-label="التنقّل في المقرر">'+tabs+'<a href="#/">اللوحة الرئيسية</a></nav>'+ddMenu+THEME_BTN;
   return '<div class="wrap topbar-in">' +
     brandHtml(esc(subj.title),compact) +
     (compact ? headerPanel(nav) : nav) +
@@ -94,7 +98,7 @@ function bindLegacyDropdown(){
   b.addEventListener('click', function(e){
     e.stopPropagation();
     var open = m.classList.toggle('open');
-    if (open && window.matchMedia('(min-width:1021px)').matches){
+    if (open && window.matchMedia('(min-width:1161px)').matches){
       /* desktop: anchor the menu exactly under its button (it no longer lives inside .dd) */
       var hr = head.getBoundingClientRect(), br = b.getBoundingClientRect();
       m.style.top = (br.bottom - hr.top) + 'px';
@@ -125,7 +129,7 @@ function bindDropdown(){
   },listeners);
   if(b) b.addEventListener('click', function(){
     var open=m.classList.toggle('open');
-    if(open && window.matchMedia('(min-width:1021px)').matches){
+    if(open && window.matchMedia('(min-width:1161px)').matches){
       var hr=head.getBoundingClientRect(), br=b.getBoundingClientRect();
       m.style.top=(br.bottom-hr.top)+'px';
       m.style.insetInlineStart=(getComputedStyle(m).direction==='rtl' ? hr.right-br.right : br.left-hr.left)+'px';
@@ -164,7 +168,7 @@ function setChrome(mode, subj){
 function go(html, t){
   app.innerHTML = html;
   document.title = t ? t + ' | Mechanics 37' : HOME_TITLE;
-  window.scrollTo(0,0);
+  window.scrollTo({top:0,left:0,behavior:'instant'});
   markScrollable();
 }
 
@@ -187,7 +191,7 @@ function routeSubject(subj, parts){
   if (typeof subj.render === 'function'){
     /* a subject may draw its own views (parts = route segments after the subject id) */
     var out = subj.render(parts);
-    if (out){ go(out.html, out.title); if(out.mount)out.mount(); return; }
+    if (out){ go(out.html, out.title); if(out.mount)out.mount(chromeListeners.signal); return; }
     location.replace('#/' + subj.id); return;
   }
   var sec = parts[0] || 'dashboard';
@@ -197,8 +201,8 @@ function routeSubject(subj, parts){
     var lockedModule = matlabLectureLock(lockedId) && modById(lockedId);
     if(lockedModule){
       var lockTitle = sec === 'block-names' ? 'تدريب أسماء البلوكات · محاضرة ٧' : sec === 'mock' ? 'الاختبار الشامل' : matlabLectureTitle(lockedModule);
-      var lockMessage = sec === 'mock' ? 'الاختبار بفتح مع المحاضرة ٧ يوم الأحد ٢٧ ديسمبر ٢٠٢٦' : '';
-      go(matlabLockView(lockedId, lockTitle, lockMessage), lockedModule.navLabel);
+      var lockMessage = sec === 'mock' ? matlabLectureLock(7).note : '';
+      go(matlabLockView(lockedId, lockTitle, lockMessage,sec==='mock'||sec==='block-names'), lockedModule.navLabel);
       afterRender(); return;
     }
   }
@@ -239,6 +243,12 @@ function route(){
   var token=++routeVersion;
   window.M37TimedExam?.stop();
   var h = location.hash.replace(/^#\/?/, '');
+  /* Preserve links from the original Vibrations lesson and unit indexes. */
+  var vibLegacy=h.match(/^lesson-([1-6])-([1-9]\d*)(\/.*)?$/) || h.match(/^unit-([1-6])$/);
+  if(vibLegacy){
+    location.replace('#/vibrations/'+(vibLegacy[2]?'lesson/'+vibLegacy[1]+'/'+vibLegacy[2]+(vibLegacy[3]||''):'module/'+vibLegacy[1]));
+    return;
+  }
   /* legacy hub hashes from the pre-SPA site */
   var legacy = h.match(/^(m|practice|exam|quiz|cheatsheet)(\/|$)(.*)$/);
   if (legacy){
@@ -255,19 +265,24 @@ function route(){
     if(token!==routeVersion)return;
     var data=window['M37_SUBJECT_'+entry.id.toUpperCase().replace(/-/g,'_')];
     if(!data||!data.sections){showLoadError();return;}
-    if(entry.id==='matlab')hydrateMatlabContent();
-    routeSubject(Object.assign({},entry,data),parts.slice(1));
+    try{
+      if(entry.id==='matlab')hydrateMatlabContent();
+      routeSubject(Object.assign({},entry,data),parts.slice(1));
+    }catch(err){
+      console.error('Course view could not start',err);
+      showLoadError();
+    }
   }
   function showLoadError(){
     if(token!==routeVersion)return;
-    go('<section dir="rtl" lang="ar"><p role="alert">ما قدرنا نحمّل المقرر. اتأكد من الاتصال وجرّب تاني.</p><button class="btn" type="button" id="retry-course-load">أعد المحاولة</button> <a href="#/">اللوحة الرئيسية</a></section>',entry.title);
+    go('<section dir="rtl" lang="ar"><p role="alert">تعذّر تحميل المقرر. تحقّق من الاتصال وأعد المحاولة.</p><button class="btn" type="button" id="retry-course-load">أعد المحاولة</button> <a href="#/">اللوحة الرئيسية</a></section>',entry.title);
     document.getElementById('retry-course-load').addEventListener('click',route,{once:true});
   }
   var sections=parts.slice(1);
   if(M37CourseLoader.ready(entry.id,sections)){showSubject();return;}
   document.documentElement.lang='ar';document.documentElement.dir='rtl';
   setChrome('m37home');
-  go('<section dir="rtl" lang="ar"><h1>'+esc(entry.title)+'</h1><p role="status">المقرر بيتحمّل…</p></section>',entry.title);
+  go('<section dir="rtl" lang="ar"><h1>'+esc(entry.title)+'</h1><p role="status">جارٍ تحميل المقرر…</p></section>',entry.title);
   M37CourseLoader.load(entry.id,sections).then(showSubject,showLoadError);
 }
 
@@ -284,6 +299,7 @@ function checkMatlabReleases(){
   var marker = pending.length;
   if(releaseMark!==undefined && marker!==releaseMark && /^#?\/?$/.test(location.hash)){goHome();}
   if(releaseMark!==undefined && marker!==releaseMark && app.dataset.subject==='matlab'){
+    var block=head.querySelector('.site-block-entry');if(block){var locked=!!matlabLectureLock(7);block.classList.toggle('is-locked',locked);block.querySelector('.site-nav-lock').hidden=!locked;}
     var section = location.hash.split('/')[2] || 'dashboard';
     var trainerHome = section==='trainer' && app.querySelector('#trHome:not(.tr-hidden)');
     if(trainerHome || /^(dashboard|quiz|cheatsheet)$/.test(section) || app.querySelector('.matlab-locked-page')) route();
@@ -296,5 +312,4 @@ document.addEventListener('visibilitychange', function(){ if(!document.hidden) c
 route();
 checkMatlabReleases();
 })();
-
 

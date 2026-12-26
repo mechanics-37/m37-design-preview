@@ -11,7 +11,7 @@ function subjectProgressBars(s){
     if (row.pct == null) return '';
     var label = String(row.label).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];});
     var pct = Math.max(0, Math.min(100, Math.round(row.pct)));
-    return '<span class="feat-prog"><span class="prog-lbl">' + label + '</span><span class="p-bar" aria-hidden="true"><span class="p-fill" style="width:' + pct + '%"></span></span><span class="pct" dir="ltr">' + pct + '%</span></span>';
+    return '<span class="feat-prog"><span class="prog-lbl">' + label + '</span><span class="p-bar" aria-hidden="true"><span class="p-fill" style="width:' + pct + '%"></span></span><span class="pct" dir="ltr">' + M37UI.pct(pct) + '</span></span>';
   }).join('');
 }
 function openCardHtml(s){
@@ -24,19 +24,19 @@ function openCardHtml(s){
     '<span class="enter">ادخل المادة ←</span></a>';
 }
 function soonCardHtml(s){
-  return '<article class="card soon-card" data-name="' + s.dataName + '">' +
+  return '<article class="card soon-card site-lock" data-name="' + s.dataName + '">' +
     '<div class="card-top"><span class="icon-box">' + s.icon + '</span>' +
     '<span class="card-tags">' + trackTag(s) + '<span class="status soon">قريباً</span></span></div>' +
     '<h3>' + s.title + '</h3>' +
     '<div class="en latin" dir="ltr" style="text-align:right">' + s.en + '</div>' +
-    '<div class="soon-note">لسه ما اترفع ليها محتوى</div></article>';
+    '<div class="soon-note">لم يُنشر محتوى هذا المقرر بعد</div></article>';
 }
 function trackPickHtml(){
   var reg = window.M37_REGISTRY;
   var tr = M37Store.getTrack();
   if (!tr){
     return '<section class="track-pick" aria-labelledby="pick-title">' +
-      '<h2 id="pick-title">اختار تخصصك</h2>' +
+      '<h2 id="pick-title">اختر تخصصك</h2>' +
       '<div class="track-btns">' +
         reg.tracks.filter(function(t){ return t.id !== 'general'; }).map(function(t){
           return '<button type="button" class="track-btn" data-track="' + t.id + '"><span class="tb-ar">' + t.title + '</span><span class="tb-en latin" dir="ltr">' + t.en + '</span></button>';
@@ -123,12 +123,15 @@ window.addEventListener('appinstalled', function(){ homeInstallPrompt = null; di
 
 var HOME_LAYOUT_KEY = 'm37:ui:home-course-layout:v1';
 function homeCourseLayout(){
-  try{ return localStorage.getItem(HOME_LAYOUT_KEY) === 'column' ? 'column' : 'grid'; }
-  catch(e){ return 'grid'; }
+  try{
+    var saved = localStorage.getItem(HOME_LAYOUT_KEY);
+    return saved === 'grid' || saved === 'column' ? saved : 'responsive';
+  }catch(e){ return 'responsive'; }
 }
 function homeLayoutControls(){
   var layout = homeCourseLayout();
   return '<div class="home-layout-toggle" role="group" aria-label="طريقة عرض كروت المواد">' +
+    (layout === 'responsive' ? '<span class="home-layout-auto">حسب الشاشة</span>' : '') +
     '<button type="button" data-home-layout="grid" aria-pressed="' + (layout === 'grid') + '">شبكة</button>' +
     '<button type="button" data-home-layout="column" aria-pressed="' + (layout === 'column') + '">عمود واحد</button></div>';
 }
@@ -138,6 +141,9 @@ function setHomeCourseLayout(value){
   var root = document.getElementById('home-root');
   if(!root) return;
   root.classList.toggle('course-layout-column', layout === 'column');
+  root.classList.toggle('course-layout-grid', layout === 'grid');
+  var autoLabel = root.querySelector('.home-layout-auto');
+  if(autoLabel) autoLabel.hidden = true;
   root.querySelectorAll('[data-home-layout]').forEach(function(button){
     button.setAttribute('aria-pressed', String(button.getAttribute('data-home-layout') === layout));
   });
@@ -146,7 +152,8 @@ function setHomeCourseLayout(value){
 function homeView(){
   var reg = window.M37_REGISTRY;
   var tr = M37Store.getTrack();
-  var layoutClass = homeCourseLayout() === 'column' ? ' course-layout-column' : '';
+  var layout = homeCourseLayout();
+  var layoutClass = layout === 'column' ? ' course-layout-column' : layout === 'grid' ? ' course-layout-grid' : '';
   if (!tr) return '<div id="home-root" class="home-layout-root' + layoutClass + '">' + trackPickHtml() + homeInstallSlot() + '</div>';
   var subs = reg.subjects.filter(function(s){ return s.track === 'general' || s.track === tr; });
   var open = subs.filter(function(s){ return s.open; });
@@ -207,6 +214,7 @@ function initHome(){
 
   /* ---- Finals countdown badge (top bar): whole-day count, refreshed while the app stays open ---- */
   var finalDay = new Date(2027, 0, 23);
+  var alternateDay = new Date(2027, 2, 14);
   function updateBadge(){
     var b = document.getElementById("count-badge");
     if (!b) return;
@@ -214,7 +222,17 @@ function initHome(){
     var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
     var days = Math.round((finalDay - today) / 86400000);
     if (days < 0) days = 0;
-    b.textContent = "الفاينل بعد " + toAr(days) + " يوماً";
+    var alternateDays = Math.max(0, Math.round((alternateDay - today) / 86400000));
+    if (b.getAttribute("data-days") === String(days) &&
+        b.getAttribute("data-alternate-days") === String(alternateDays)) return;
+    b.setAttribute("data-days", String(days));
+    b.setAttribute("data-alternate-days", String(alternateDays));
+    b.setAttribute("aria-label", "الفاينل بعد " + toAr(days) + " يوماً");
+    /* The number sits in a small reel: uses the existing glitch to show the alternate date count (visual only). */
+    b.innerHTML = '<span aria-hidden="true">الفاينل بعد </span>' +
+      '<span class="cd-num" aria-hidden="true"><span class="cd-reel">' +
+      '<i>' + toAr(days) + '</i><i>' + toAr(alternateDays) + '</i>' +
+      '</span></span><span aria-hidden="true"> يوماً</span>';
   }
   updateBadge();
   if (window.__countTimer) clearInterval(window.__countTimer);
